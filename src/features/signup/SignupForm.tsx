@@ -29,7 +29,6 @@ type Values = {
   visibility: 'privado' | 'comunidad'
   message: string
   acceptRules: boolean
-  acceptPrivacy: boolean
 }
 type FieldName = keyof Values
 type Errors = Partial<Record<FieldName, string>>
@@ -38,7 +37,7 @@ const initialValues: Values = {
   firstName: '', lastName: '', birthDate: '', email: '', password: '', confirm: '',
   program: '',
   nameStyle: 'short', avatarColor: avatarColors[0]!.id, visibility: 'privado',
-  message: '', acceptRules: false, acceptPrivacy: false,
+  message: '', acceptRules: false,
 }
 
 const steps = [
@@ -106,7 +105,6 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
     }
     if (index === 2) {
       if (!v.acceptRules) next.acceptRules = 'Acepta las normas de la comunidad para enviar la solicitud.'
-      if (!v.acceptPrivacy) next.acceptPrivacy = 'Acepta el aviso de privacidad para enviar la solicitud.'
     }
     return next
   }
@@ -163,7 +161,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
           firstName: values.firstName.trim(), lastName: values.lastName.trim(), birthDate: values.birthDate,
           email: values.email.trim(), className: values.program as typeof schoolClasses[number],
           displayName: shownName, avatarColor: color.value, visibility: isMinor ? 'privado' : values.visibility,
-          message: values.message.trim(), acceptRules: values.acceptRules, acceptPrivacy: values.acceptPrivacy,
+          message: values.message.trim(), acceptRules: values.acceptRules, acceptPrivacy: false,
         }, submissionKey.current)
         setSubmitted({ ...request, ...receipt })
         google?.onSubmitted()
@@ -317,10 +315,6 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
               Acepto las normas de la comunidad de CAI.
             </Checkbox>
             <FieldError id={`${id}-acceptRules-error`} message={err('acceptRules')} />
-            <Checkbox {...fieldProps('acceptPrivacy')} checked={values.acceptPrivacy} onChange={(checked) => set('acceptPrivacy', checked)}>
-              He leído el aviso de privacidad <span className={s.optional}>(texto pendiente de redactar con CAI)</span>.
-            </Checkbox>
-            <FieldError id={`${id}-acceptPrivacy-error`} message={err('acceptPrivacy')} />
           </div>
         </div>
       )}

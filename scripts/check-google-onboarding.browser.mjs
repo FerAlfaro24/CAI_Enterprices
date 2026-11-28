@@ -75,7 +75,6 @@ async function checkGoogleOnboarding(page, { baseURL = 'http://127.0.0.1:4180', 
     await form.getByRole('button', { name: 'Continuar', exact: true }).click()
     await form.getByRole('button', { name: 'Continuar', exact: true }).click()
     await form.locator('[name="acceptRules"]').check()
-    await form.locator('[name="acceptPrivacy"]').check()
     await form.getByRole('button', { name: 'Enviar solicitud', exact: true }).click()
     await page.getByRole('heading', { name: 'Tu solicitud está en revisión', exact: true }).waitFor()
     await page.reload()

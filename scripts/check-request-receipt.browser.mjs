@@ -38,7 +38,6 @@ export async function checkRequestReceipt(browser, { baseURL, email, password, f
       await form.getByRole('button', { name: 'Continuar', exact: true }).click()
       await form.getByRole('button', { name: 'Continuar', exact: true }).click()
       await form.locator('[name=acceptRules]').check()
-      await form.locator('[name=acceptPrivacy]').check()
       if (mode === 'failed-google') await api(admin, '/__qa/fail-next', {})
       const pending = p.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith(mode === 'normal' ? '/requests' : '/google/profile'))
       await form.getByRole('button', { name: 'Enviar solicitud', exact: true }).click()
@@ -46,13 +45,13 @@ export async function checkRequestReceipt(browser, { baseURL, email, password, f
       check(response.status() === 201, 'La solicitud se guarda en ' + mode)
       if (mode === 'normal') {
         await p.getByRole('heading', { name: '¡Solicitud enviada!', exact: true }).waitFor()
-        await p.getByRole('status').filter({ hasText: 'Recibimos tu solicitud en CAI' }).waitFor()
+        await p.getByRole('status').filter({ hasText: /correo/i }).waitFor()
         const request = response.request()
         await api(c, '/requests', request.postDataJSON(), request.headers()['idempotency-key'])
       } else {
         await p.getByRole('heading', { name: 'Tu solicitud está en revisión', exact: true }).waitFor()
-        await p.getByRole('button', { name: 'Consultar estado', exact: true }).click()
-        await p.getByRole('status').filter({ hasText: mode === 'google' ? 'Recibimos tu solicitud en CAI' : 'no pudimos enviar el correo' }).waitFor()
+        await p.reload()
+        await p.getByRole('status').filter({ hasText: mode === 'google' ? /correo/i : 'No pudimos enviar la confirmación' }).waitFor()
         check(await p.getByRole('button', { name: 'Entrar a mi espacio', exact: true }).count() === 0, 'El acuse no activa el acceso en ' + mode)
       }
       if (mode !== 'failed-google') {

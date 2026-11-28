@@ -6,3 +6,44 @@
 .option :focus-visible { outline: 3px solid var(--app-focus); outline-offset: 3px; }
 .actions { display: grid; gap: 12px; margin-top: 24px; }
 .email { overflow-wrap: anywhere; }
+.reviewPage { min-height: 100dvh; padding: clamp(20px, 4vw, 56px) 20px; font-family: "Figtree", system-ui, sans-serif; color: var(--app-ink); background: radial-gradient(ellipse at 50% 0, #2055d912, transparent 65%), var(--app-canvas); line-height: 1.55; }
+.reviewPage * { box-sizing: border-box; }
+.reviewShell { max-width: 660px; margin: auto; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 16px; color: var(--app-muted); text-decoration: none; font-size: 14px; }
+.reviewPage :focus-visible { outline: 3px solid var(--app-focus); outline-offset: 4px; }
+.reviewCard { overflow: hidden; background: var(--app-paper); border: 1px solid var(--app-line); border-radius: 28px; box-shadow: 0 20px 65px #06152b12; }
+.reviewHeader { padding: clamp(24px, 5vw, 42px) clamp(24px, 5vw, 42px) 24px; }
+.reviewIcon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 22px; border-radius: 21px; background: #ffda571c; color: #927014; border: 1px solid #d6ab382e; }
+.eyebrow { margin: 0 0 12px; color: var(--app-link); font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+.reviewHeader h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); letter-spacing: -.045em; line-height: 1.08; font-weight: 750; }
+.reviewLead { max-width: 490px; margin: 18px 0 0; color: var(--app-muted); font-size: 15px; }
+.folio { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 18px clamp(24px, 5vw, 42px); background: #2055d908; border-block: 1px solid var(--app-line); }
+.folio > span:first-child { font-size: 12px; color: var(--app-muted); }
+.folio strong { font-size: 19px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.pending { margin-left: auto; padding: 5px 10px; border: 1px solid #c395282e; border-radius: 999px; background: #f6c54012; color: #86610e; font-size: 11px; font-weight: 650; }
+.reviewSteps { display: grid; gap: 24px; list-style: none; margin: 0; padding: 28px clamp(24px, 5vw, 42px); }
+.reviewSteps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; }
+.reviewSteps li > span { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--app-line); border-radius: 50%; color: var(--app-muted); }
+.reviewSteps li > .complete { background: #16845012; color: #187548; border-color: #16845030; }
+.reviewSteps li > .current { background: #2055d912; color: var(--app-link); border-color: #2055d940; }
+.reviewSteps h2 { margin: 3px 0 5px; font-size: 15px; font-weight: 700; }
+.reviewSteps p { margin: 0; font-size: 13px; color: var(--app-muted); }
+.mailNote { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; margin: 0 clamp(24px, 5vw, 42px) 26px; border: 1px solid var(--app-line); border-radius: 14px; color: var(--app-muted); }
+.mailNote svg { flex-shrink: 0; margin-top: 2px; color: var(--app-link); }
+.mailNote p { margin: 0; font-size: 12px; }
+.reviewFooter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px clamp(24px, 5vw, 42px); border-top: 1px solid var(--app-line); }
+.reviewFooter > span { font-size: 11px; color: var(--app-muted); }
+.reviewFooter button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--app-line); border-radius: 12px; background: transparent; color: var(--app-ink); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; }
+.reviewFooter button:hover { background: #2055d90d; }
+.reviewFooter button:disabled { opacity: .6; cursor: wait; }
+.reviewError { color: #b42330; margin: 0 24px 20px; }
+:global([data-theme='dark']) .reviewIcon, :global([data-theme='dark']) .pending { color: #ffda75; }
+:global([data-theme='dark']) .reviewSteps li > .complete { color: #8ddfb1; }
+:global([data-theme='dark']) .reviewError { color: #ffacb5; }
+@media (max-width: 480px) {
+  .reviewPage { padding: 16px 12px 28px; }
+  .reviewCard { border-radius: 22px; }
+  .folio .pending { margin: 4px 0 0; }
+  .reviewFooter { align-items: stretch; }
+  .reviewFooter button { width: 100%; }
+}
