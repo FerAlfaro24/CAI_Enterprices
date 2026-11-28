@@ -56,6 +56,16 @@ export function readMailSettings(config: RuntimeConfig): MailSettings | undefine
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]!)
 export function accountEmailContent(message: AccountMail, origin: string) {
+  if (message.kind === 'request-received') {
+    if (message.path !== '/login' || !/^CAI-\d{4,}$/.test(message.requestId) || !address(message.to)) throw Error('Acuse de solicitud inválido.')
+    const url = new URL(message.path, origin)
+    if (url.origin !== origin) throw Error('Origen del acuse inválido.')
+    const title = 'Recibimos tu solicitud en CAI'
+    const explanation = `Tu folio es ${message.requestId}. Tu solicitud quedó guardada y está pendiente de revisión por coordinación. Este correo confirma la recepción; todavía no aprueba tu acceso.`
+    const next = 'Cuando CAI apruebe tu solicitud, recibirás otro correo con el siguiente paso: entrar con Google o elegir tu contraseña. No necesitas enviar la solicitud otra vez. Si no fuiste tú, ignora este mensaje.'
+    return { subject: title, text: `${title}\n\n${explanation}\n\n${next}\n\nVolver a CAI: ${url.href}\n\nCAI Comunidad · El inglés nos conecta`,
+      html: `<div lang="es" style="font-family:Arial,sans-serif;color:#142746;max-width:560px;margin:auto;padding:28px"><p style="font-weight:bold">CAI Comunidad · El inglés nos conecta</p><h1>${title}</h1><p style="line-height:1.6">${escapeHtml(explanation)}</p><p style="line-height:1.6">${escapeHtml(next)}</p><p><a href="${escapeHtml(url.href)}">Volver a CAI</a></p></div>` }
+  }
   const prefix = message.kind === 'activation' ? '/activar#token=' : message.kind === 'recovery' ? '/recuperar#token=' : message.kind === 'admin-recovery' ? '/recuperar-administracion#token=' : null
   if (prefix ? !message.path.startsWith(prefix) || !/^[a-f0-9]{64}$/.test(message.path.slice(prefix.length)) : message.path !== '/login') throw Error('Enlace de cuenta no permitido.')
   const url = new URL(message.path, origin)
@@ -77,7 +87,7 @@ export function smtpDelivery(settings: SmtpSettings) {
     disableFileAccess:true, disableUrlAccess:true })
   const deliver: AccountMailDelivery = async message => {
     const content = accountEmailContent(message, settings.publicOrigin)
-    const result = await transport.sendMail({ from: { name:'CAI',address:settings.from }, to:message.to, ...content,
+    const result = await transport.sendMail({ from: { name:'CAI Comunidad',address:settings.from }, to:message.to, ...content,
       disableFileAccess:true, disableUrlAccess:true, headers: { 'Auto-Submitted':'auto-generated' } })
     if (!result.accepted.some(item => String(item).toLowerCase() === message.to.toLowerCase()) || result.rejected.length) throw Error('El servicio de correo no aceptó al destinatario.')
   }
@@ -98,7 +108,7 @@ export function gmailDelivery(settings: GmailSettings, dependencies: { accessTok
     // Validar destino/enlace antes de pedir credenciales o realizar una solicitud.
     const content = accountEmailContent(message, settings.publicOrigin)
     try {
-      const mime = await new MailComposer({ from: { name: 'CAI', address: settings.from }, to: message.to,
+      const mime = await new MailComposer({ from: { name: 'CAI Comunidad', address: settings.from }, to: message.to,
         ...content, headers: { 'Auto-Submitted': 'auto-generated' }, disableFileAccess: true, disableUrlAccess: true }).compile().build()
       const token = await accessToken()
       const response = await request('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {

@@ -91,7 +91,7 @@ test('Google: datos obligatorios, aprobación, sesión y protección de cuentas'
     assert.equal((await submit(fixture, key)).status, 201)
     assert.equal((await submit(fixture)).status, 409)
     assert.equal(repo.requests().find((r) => r.id === id)!.signInMethod, 'google')
-    assert.deepEqual(await state(), { status: 'pending', requestId: id })
+    assert.deepEqual(await state(), { status: 'pending', requestId: id, receiptEmail: 'disabled' })
     assert.equal((await call('/google/continue', 'POST', {})).status, 403)
   })
   await t.test('solo la aprobación activa el acceso y mantiene los permisos de alumno', async () => {

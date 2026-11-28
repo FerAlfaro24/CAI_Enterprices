@@ -100,12 +100,12 @@ export type StudentRecordDraft = StudentRecordValues & {revision:number;reason:s
 
 export type RequestDecision = 'approve' | 'reject' | 'undo' | 'consent'
 export type LocalUser = { id: number; name: string; role: 'admin' }
-export type Receipt = { id: string; submittedAt: string; status: 'pendiente' }
+export type Receipt = { id: string; submittedAt: string; status: 'pendiente'; receiptEmail?: 'disabled' | AccountEmailStatus['state'] }
 
 export type GoogleState =
   | { status: 'anonymous' }
   | { status: 'profile'; email: string }
-  | { status: 'pending' | 'approved' | 'rejected' | 'suspended'; requestId: string }
+  | { status: 'pending' | 'approved' | 'rejected' | 'suspended'; requestId: string; receiptEmail?: Receipt['receiptEmail'] }
 
 export const publicationLimits = { titleMin: 4, titleMax: 100, bodyMin: 10, bodyMax: 1200 } as const
 export const publicationCategories = { achievement: 'Logro', experience: 'Experiencia' } as const

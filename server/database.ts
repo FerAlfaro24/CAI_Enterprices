@@ -1,3 +1,4 @@
+import { migrateRequestReceipts } from './request-receipt-migration.ts'
 import { migrateAccountEmail } from './account-email-migration.ts'
 import { migrateCommunityModeration } from './community-moderation-migration.ts'
 import { migrateNoticeHistory } from './notice-history-migration.ts'
@@ -320,6 +321,7 @@ export function migrateDatabase(db: DatabaseSync) {
   migrateSharedCommunity(db)
   migrateCommunityModeration(db)
   migrateAccountEmail(db)
+  migrateRequestReceipts(db)
   return db
 }
 

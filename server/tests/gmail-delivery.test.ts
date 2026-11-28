@@ -11,6 +11,26 @@ const policy = { mode: 'production' as const, publicOrigin: origin, trustedProxy
 const settings = { provider: 'gmail-api' as const, clientId: '12345-fixture.apps.googleusercontent.com', clientSecret: 'fictional-client-secret', refreshToken: 'fictional-refresh-token-for-tests', from: 'fixture@gmail.com', publicOrigin: origin }
 const mail: AccountMail = { to: 'student@example.test', kind: 'activation', path: '/activar#token=' + 'a'.repeat(64), expiresAt: '2026-11-30T12:00:00Z' }
 
+test('Gmail: acuse usa remitente reconocible y MIME sin tokens ni aprobación', async () => {
+  let calls = 0
+  const receipt: AccountMail = { kind: 'request-received', requestId: 'CAI-0007', to: 'student@example.test', path: '/login', expiresAt: '2026-11-30T12:00:00Z' }
+  const delivery = gmailDelivery(settings, {
+    accessToken: async () => 'fictional-access-token',
+    request: async (_url, init) => {
+      calls++
+      const raw = Buffer.from(JSON.parse(String(init?.body)).raw, 'base64url').toString('utf8')
+      assert.match(raw, /From: CAI Comunidad <fixture@gmail.com>/)
+      assert.match(raw, /Subject: Recibimos tu solicitud en CAI/)
+      assert.match(raw, /multipart\/alternative/)
+      assert.ok(raw.includes('CAI-0007') && raw.includes('/login'))
+      assert.ok(!raw.includes('token=') && !/\r\n(?:Bcc|Cc):/i.test(raw))
+      return Response.json({ id: 'receipt-message-id' })
+    },
+  })
+  await delivery.deliver(receipt)
+  assert.equal(calls, 1)
+})
+
 test('Gmail: valida configuración privada, origen y credenciales sin aceptarlas del navegador', async () => {
   assert.deepEqual(validateGmailSettings(settings, policy), settings)
   for (const change of [{ clientId: 'bad' }, { clientSecret: 'short' }, { refreshToken: 'x\r\nsecret' }, { from: 'a@gmail.com\r\nBcc:x@example.test' }, { publicOrigin: 'https://evil.example.test' }, { endpoint: 'https://evil.example.test' }, { scope: 'gmail.readonly' }]) assert.throws(() => validateGmailSettings({ ...settings, ...change }, policy))
@@ -29,7 +49,7 @@ test('Gmail: MIME completo por HTTPS, destinatario único y confirmación antes 
     assert.equal(init?.method, 'POST'); assert.equal(init?.redirect, 'error')
     assert.ok(init?.signal); assert.equal(new Headers(init?.headers).get('Authorization'), 'Bearer fictional-access-token')
     const raw = Buffer.from(JSON.parse(String(init?.body)).raw, 'base64url').toString('utf8')
-    assert.match(raw, /From: CAI <fixture@gmail.com>/); assert.match(raw, /To: student@example.test/)
+    assert.match(raw, /From: CAI Comunidad <fixture@gmail.com>/); assert.match(raw, /To: student@example.test/)
     assert.match(raw, /multipart\/alternative/); assert.match(raw, /Auto-Submitted: auto-generated/)
     assert.ok(!raw.includes(settings.refreshToken)); assert.ok(!raw.includes(settings.clientSecret)); assert.ok(!/\r\n(?:Bcc|Cc):/i.test(raw))
     assert.ok(raw.includes('https://cai.example.test/activar'))

@@ -1,3 +1,5 @@
+import type { Receipt } from '../../../server/contracts'
+import { requestReceiptMessage } from '../local-access/requestReceiptMessage'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode, type Ref } from 'react'
 import { Link } from 'react-router'
 import { isSchoolClass, schoolClasses } from '../../../shared/school-classes'
@@ -58,7 +60,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
   const [errors, setErrors] = useState<Errors>({})
   const [step, setStep] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
-  const [submitted, setSubmitted] = useState<AccessRequest | null>(null)
+  const [submitted, setSubmitted] = useState<(AccessRequest & Pick<Receipt, 'receiptEmail'>) | null>(null)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
   const submissionKey = useRef(crypto.randomUUID())
@@ -409,17 +411,18 @@ function Check({ on }: { on: boolean }) {
   )
 }
 
-function SignupSuccess({ ref, request, onRestart, local = false, google = false }: { ref: Ref<HTMLHeadingElement>; request: AccessRequest; onRestart: () => void; local?: boolean; google?: boolean }) {
+function SignupSuccess({ ref, request, onRestart, local = false, google = false }: { ref: Ref<HTMLHeadingElement>; request: AccessRequest & Pick<Receipt, 'receiptEmail'>; onRestart: () => void; local?: boolean; google?: boolean }) {
   const timeline = [
     { title: 'Solicitud recibida', text: `Folio ${request.id} · Hoy`, done: true },
     { title: 'Revisión de CAI', text: 'La coordinación verifica que el alumno esté inscrito.', done: false },
-    { title: 'Acceso a la comunidad', text: google ? 'Tras la aprobación, vuelve a entrar con la misma cuenta de Google.' : local ? 'Tras la aprobación, coordinación te compartirá el enlace para elegir tu contraseña. No se envían correos automáticos.' : 'Llegaría un aviso al correo registrado. En la demo no se envían correos.', done: false },
+    { title: 'Acceso a la comunidad', text: google ? 'Tras la aprobación, vuelve a entrar con la misma cuenta de Google.' : local ? 'Tras la aprobación, recibirás las instrucciones para elegir tu contraseña y entrar.' : 'Llegaría un aviso al correo registrado. En la demo no se envían correos.', done: false },
   ]
   return (
     <div className={s.success}>
       <span className={s['success-icon']} aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg></span>
       <h2 ref={ref} tabIndex={-1}>¡Solicitud enviada!</h2>
       <p>La solicitud <strong>{request.id}</strong> de {request.applicant?.displayName ?? request.name} quedó pendiente de revisión. {google ? 'Tu cuenta de Google quedó asociada a esta solicitud; todavía no tienes acceso de alumno.' : local ? 'CAI ya puede revisar tu solicitud. Después de aprobarla, te compartirá el enlace para elegir tu contraseña y activar tu acceso.' : 'Esto es una simulación: no se creó una cuenta real.'}</p>
+      {local && <p role="status">{requestReceiptMessage(request.receiptEmail)}</p>}
       <ol className={s.timeline} aria-label="Qué sigue">
         {timeline.map(({ title, text, done }) => (
           <li key={title} className={cx(done && s['timeline--done'])}>

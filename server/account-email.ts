@@ -4,11 +4,14 @@ import { unrestrictedStudent } from './student-restrictions.ts'
 import { HttpError } from './validation.ts'
 import type { AccountEmailStatus } from './contracts.ts'
 
-export type AccountMail = { to: string; kind: 'activation' | 'recovery' | 'google-approved' | 'admin-recovery'; path: string; expiresAt: string }
+export type AccountMail = { to: string; path: string; expiresAt: string } & (
+  | { kind: 'activation' | 'recovery' | 'google-approved' | 'admin-recovery' }
+  | { kind: 'request-received'; requestId: string }
+)
 /** Solo el servidor decide destinatario, propósito y enlace. Nunca se registra el token en claro. */
 export type AccountMailDelivery = (message: AccountMail) => Promise<void>
 type Identity = { id: number; email: string; request_revision: number; student_revision: number; password_hash: string | null; google_subject: string | null; restriction_version: number }
-type Job = { id: number; request_id: number; kind: AccountMail['kind']; state: AccountEmailStatus['state']; email_version: string; request_revision: number; student_revision: number; password_version: string | null; google_subject: string | null; restriction_version: number; actor_id: number | null; revision: number; attempts: number; created_at: number; updated_at: number }
+type Job = { id: number; request_id: number; kind: AccountEmailStatus['kind']; state: AccountEmailStatus['state']; email_version: string; request_revision: number; student_revision: number; password_version: string | null; google_subject: string | null; restriction_version: number; actor_id: number | null; revision: number; attempts: number; created_at: number; updated_at: number }
 const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 const iso = (time: number) => new Date(time).toISOString()
 const keyOf = (id: string) => {

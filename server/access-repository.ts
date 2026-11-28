@@ -28,7 +28,7 @@ function toRequest(row: RequestRow): LocalRequest {
   }
 }
 
-export function accessRepository(db: Database, onApproved?: (id:number, actor:number) => void) {
+export function accessRepository(db: Database, onApproved?: (id:number, actor:number) => void, onSubmitted?: (id:number) => void) {
   const audit = (actor: number | null, id: number, action: string) => db.prepare('INSERT INTO audit_log(actor_id, request_id, action, created_at) VALUES (?, ?, ?, ?)').run(actor, id, action, new Date().toISOString())
   return {
     submit(payload: Submission, key: string, googleSubject?: string): Receipt {
@@ -53,6 +53,7 @@ export function accessRepository(db: Database, onApproved?: (id:number, actor:nu
         const id = Number(result.lastInsertRowid)
         if (googleSubject) db.prepare('UPDATE google_identities SET request_id = ? WHERE subject = ? AND request_id IS NULL').run(id, googleSubject)
         audit(null, id, 'request.submitted')
+        onSubmitted?.(id)
         return { id: folio(id), submittedAt: created.slice(0, 10), status: 'pendiente' }
       })
     },

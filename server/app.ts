@@ -1,3 +1,4 @@
+import { requestReceipts } from './request-receipt.ts'
 import { accountEmail, type AccountMailDelivery } from './account-email.ts'
 import { communityModeration } from './community-moderation.ts'
 import { learningRepository } from './learning.ts'
@@ -60,8 +61,9 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   const log = options.log ?? (policy.mode === 'production' ? event => console.info(JSON.stringify(event)) : undefined)
   const db = openDatabase(databasePath)
   const emails = accountEmail(db, options.emailDelivery)
-  const access = accessRepository(db, emails.enabled ? emails.approved : undefined)
-  const dispatchEmail = () => setImmediate(() => { void emails.deliverPending().catch(() => console.error('No se pudo procesar la entrega de cuentas.')) })
+  const receipts = requestReceipts(db, options.emailDelivery)
+  const access = accessRepository(db, emails.enabled ? emails.approved : undefined, receipts.submitted)
+  const dispatchEmail = () => setImmediate(() => { void Promise.all([emails.deliverPending(), receipts.deliverPending()]).catch(() => console.error('No se pudo procesar la entrega de cuentas.')) })
   const auth = authRepository(db, cookies)
   const studentAuth = studentAccounts(db, cookies)
   const google = googleAccounts(db, googleOptions, cookies)
@@ -181,7 +183,10 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       response.setHeader('Set-Cookie',[...result.cookies,studentAuth.end(request),studentAuth.start(linked)])
       return json(response,200,{destination:'/community'})
     }
-    if (path === '/api/local/google/session' && method === 'GET') return json(response, 200, google.state(request))
+    if (path === '/api/local/google/session' && method === 'GET') {
+      const state = google.state(request)
+      return json(response, 200, state.status === 'pending' ? { ...state, receiptEmail: receipts.status(state.requestId) } : state)
+    }
     if (path === '/api/local/google/logout' && method === 'POST') {
       response.setHeader('Set-Cookie', [...google.end(request), studentAuth.end(request)])
       return json(response, 200, { ok: true })
@@ -194,7 +199,9 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       if (typeof data.email !== 'string' || data.email.toLowerCase() !== identity.email.toLowerCase()) throw new HttpError(400, 'Usa el correo confirmado por Google.')
       const key = request.headers['idempotency-key']
       if (typeof key !== 'string' || !/^[a-f0-9-]{36}$/i.test(key)) throw new HttpError(400, 'Falta el identificador de la solicitud.')
-      return json(response, 201, access.submit(validateSubmission(data, new Date(), config.groups()), key, identity.subject))
+      const receipt = access.submit(validateSubmission(data, new Date(), config.groups()), key, identity.subject)
+      dispatchEmail()
+      return json(response, 201, { ...receipt, receiptEmail: receipts.status(receipt.id) })
     }
     if (path === '/api/local/google/continue' && method === 'POST') {
       const identity = google.requireIdentity(request)
@@ -362,7 +369,9 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       limit(`submission:${clientAddress}`, 20, 60 * 60_000)
       const key = request.headers['idempotency-key']
       if (typeof key !== 'string' || !/^[a-f0-9-]{36}$/i.test(key)) throw new HttpError(400, 'Falta el identificador de la solicitud.')
-      return json(response, 201, access.submit(validateSubmission(await body(request), new Date(), config.groups()), key))
+      const receipt = access.submit(validateSubmission(await body(request), new Date(), config.groups()), key)
+      dispatchEmail()
+      return json(response, 201, { ...receipt, receiptEmail: receipts.status(receipt.id) })
     }
     const user = auth.session(request)
     if (!user || user.role !== 'admin') throw new HttpError(401, 'Inicia sesión para abrir la administración local.')
@@ -584,7 +593,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   server.headersTimeout = 10_000
   server.on('listening',()=>{dispatchEmail();void recovery.deliverPending().catch(()=>console.error('No se pudo procesar la entrega administrativa.'))})
   let closed = false
-  const dispose = () => { if (!closed) { closed = true; emails.stop(); recovery.stop(); db.close() } }
+  const dispose = () => { if (!closed) { closed = true; emails.stop(); receipts.stop(); recovery.stop(); db.close() } }
   server.on('close', dispose)
   server.on('error', () => { if (!server.listening) dispose() })
   return { server, db }

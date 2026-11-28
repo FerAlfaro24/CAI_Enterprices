@@ -6,6 +6,7 @@ import { validateGmailSettings } from './email-delivery.ts'
 import { prepareProductionDatabase } from './production-storage.ts'
 import { startRuntime } from './runtime-server.ts'
 import { createRailwayProxy } from './railway-proxy.ts'
+import { upgradeReceiptsAtStart } from './upgrade-request-receipts.ts'
 
 async function main() {
   // No usar disco efímero como alternativa si falta el volumen. Una sola réplica.
@@ -37,11 +38,15 @@ async function main() {
     await writeFile(passwordPath, password, { flag: 'wx', mode: 0o600 })
     await prepareProductionDatabase(config, process.env.CAI_BOOTSTRAP_EMAIL ?? '', password)
   }
+  // Railway detiene la instancia anterior antes de montar este mismo volumen.
+  // Solo una autorización explícita permite actualizar23→24, con respaldo verificado.
+  const upgrade = await upgradeReceiptsAtStart(config, process.env.CAI_UPGRADE_REQUEST_RECEIPTS)
+  if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })
   try { await new Promise<void>((done, fail) => { proxy.once('error', fail); proxy.listen(port, '0.0.0.0', () => { proxy.off('error', fail); done() }) }) }
   catch (error) { await app.stop(); throw error }
-  console.info(JSON.stringify({ event: 'railway_ready', schema: 23 }))
+  console.info(JSON.stringify({ event: 'railway_ready', schema: 24 }))
   let stopping = false
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => {
     if (stopping) return

@@ -1,3 +1,4 @@
+import { requestReceiptMessage } from './requestReceiptMessage'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { GoogleState } from '../../../server/contracts'
@@ -33,6 +34,7 @@ export function GoogleOnboardingPage() {
         <p className={s.notice}>Google confirma tu cuenta. CAI revisa por separado tu inscripción y el acceso a la comunidad.</p>
         {state && 'requestId' in state && <p>Folio <strong>{state.requestId}</strong></p>}
         {state?.status === 'anonymous' && <><p>Usa la misma cuenta de Google con la que empezaste. Si aún no tienes solicitud, te pediremos tus datos.</p><GoogleSignInButton /><Link to="/login">Entrar con contraseña</Link></>}
+        {state?.status === 'pending' && <p role="status">{requestReceiptMessage(state.receiptEmail)}</p>}
         {state?.status === 'pending' && <p>Ya recibimos tus datos. CAI comprobará tu inscripción. Podrás volver aquí con la misma cuenta de Google.</p>}
         {(state?.status === 'rejected' || state?.status === 'suspended') && <p>El acceso todavía no está disponible. Contacta con CAI e indica tu folio para revisar tu situación.</p>}
         {state?.status === 'approved' && <p>Tus datos ya fueron revisados. Puedes entrar con tu cuenta de Google sin crear otra contraseña.</p>}
