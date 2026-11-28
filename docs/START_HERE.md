@@ -1,8 +1,8 @@
 # CAI — empieza aquí
 
-**Requisito obligatorio preparado — 28-11:** [Contraseña para todo alumno](GOOGLE_REQUIRED_PASSWORD.md), rama `feat/cai-google-required-password-2026-11-28`, sobre acuse1218d5d/PR#45. Google no permite entrar sin contraseña de CAI: crearla desde correo de aprobación o primer acceso es obligatorio, mínimo8; luego ambos métodos conservan el mismo perfil. Cubre Google ya aprobado sin contraseña, sin alterar claves existentes. 381 servidor y54 UI correctas, tipos/build/lint. Preparado, **no desplegado**; requiere autorización conjunta de integración y actualización23→24 con respaldo del piloto, sin cambios en Vercel/main/release. Esta decisión sustituye cualquier descripción anterior de acceso Google sin contraseña u opción voluntaria.
+**Publicado y comprobado — 28-11:** continuar en `ops/cai-railway-pilot-2026-11-25`, con acuse por correo y contraseña de CAI obligatoria también para Google. Integración autorizada hasta `03aba45`; base24 tras respaldo23 verificado, autorización temporal retirada y bootstrap=false. CAI-0005 registrada/aprobada; acuse y aprobación recibidos en Recibidos del buzón institucional, formulario de contraseña abierto. [Despliegue, evidencia y pendientes](PILOT_DEPLOYMENT_2026-11-28.md). Google real pendiente de comprobación manual por bloqueo de permisos del navegador; no crear contraseñas por el titular. Vercel/main/release y claves existentes conservados.
 
-**Preparado, no desplegado — 28-11:** [Acuse de solicitud y Spam](REQUEST_RECEIPTS.md), rama `feat/cai-request-receipt-email-2026-11-28`, desde piloto68db653. Correo al terminar registro normal/Google, folio y revisión pendiente, sin duplicados ni acceso anticipado; remitente CAI Comunidad. 374 servidor y62 UI correctas, tipos/build/lint. Esta rama requiere esquema24; Railway sigue23. Actualización explícita con respaldo verificado y autorización exacta preparada, **no ejecutada**. No fusionar al autodeploy ni migrar el piloto sin autorización del titular. Sin reenvíos históricos o envío real nuevo; no prometer eliminación de Spam. Recuperación hospedada CAI-0003 aún pendiente, enlace27-11 vencido.
+Los estados fechados siguientes conservan evidencia histórica; ante contradicciones prevalece el informe del28-11. No repetir permisos, migración o envíos históricos.
 
 **Validación nueva — 27-11:** [Informe de pruebas](PILOT_VALIDATION_2026-11-27.md): 361 servidor y196 comprobaciones UI en recorridos completos; publicador con59 comprobaciones previas a límites/intermitencia del guion, detalle y límites registrados. En Railway: contraseña administrativa inicial rechazada, CAI-0003 ficticia registrada/aprobada y correo de activación recibido en el mismo buzón institucional. CAI-0003 activada por el titular; entrada a comunidad y sesión tras recarga comprobadas. Pendiente recuperación del alumno por correo. Corregidos textos antiguos de registro/correo. No repetir permisos, bootstrap o configuración; no aprobar CAI-0001. Mínimo administrativo8 sigue pospuesto. Aviso de privacidad final pendiente de CAI.
 
@@ -11,7 +11,7 @@
 **Continuación para entrega:** `release/cai-v1-candidate-2026-11-25`, desde la integrada `04bb0df`. Leer [RELEASE_CANDIDATE](RELEASE_CANDIDATE.md) y [HOSTING_OPTIONS](HOSTING_OPTIONS.md). No fusionar adaptador, cuentas o ejemplos ficticios de la presentación. La muestra Vercel sigue publicada aparte en `feat/demo-community-content`/PR#41. Solo opciones gratuitas; no crear cuentas, activar facturación o adoptar bases implícitamente. Cliente aprobó presentación/diseño general, no operación productiva. Top y vídeos conservan su estado pendiente.
 
 
-## Rama para continuar
+## Base integrada histórica y rama actual
 
 **`integration/cai-v1-completa-2026-11-25` es el punto integrado más completo al 25-11-2026.** Parte de `ae634d6` de Google/correo, que ya incluye la v1.0 y todos los avances funcionales posteriores. Las actualizaciones propias de la consolidación son documentales; no se vuelve a fusionar cada rama.
 
@@ -23,7 +23,7 @@
 git --version
 node --version
 npm.cmd --version
-git clone --branch integration/cai-v1-completa-2026-11-25 https://github.com/FerAlfaro24/CAI_Enterprices.git
+git clone --branch ops/cai-railway-pilot-2026-11-25 https://github.com/FerAlfaro24/CAI_Enterprices.git
 cd CAI_Enterprices
 npm.cmd ci
 code .
@@ -33,13 +33,13 @@ Node >=24.12.0 y npm >=10. Para un clon existente, comprobar `git status`, guard
 
 ## Abrir una muestra segura
 
-[RUN_LOCAL](RUN_LOCAL.md) explica cómo iniciar una fixture nueva de comunidad, separada de `.local/cai.sqlite`, con cuenta exclusivamente ficticia. No ejecutar setup o backend sobre una instalación previa para probar la rama. La versión actual requiere esquema23 en sus nuevas fixtures; las bases antiguas no retroceden al cambiar de rama.
+[RUN_LOCAL](RUN_LOCAL.md) explica cómo iniciar una fixture nueva de comunidad, separada de `.local/cai.sqlite`, con cuenta exclusivamente ficticia. No ejecutar setup o backend sobre una instalación previa para probar la rama. La rama ops actual requiere esquema24 en sus nuevas fixtures; las bases antiguas no retroceden al cambiar de rama.
 
 Rutas: `/` portada, `/registro` solicitud, `/login` alumno, `/community` comunidad protegida, `/admin` panel. El alumno necesita aprobación y acceso activado; administrar no crea una sesión de alumno. Verificar renderizado además de HTTP. El piloto Railway indicado arriba ya está publicado; los servidores de pruebas locales no se mantienen activos por tener esta documentación.
 
 ## Qué está integrado
 
-Sitio público, registro simplificado, comunidad compartida entre clases, panel completo, alumnos/expediente/equipo, publicaciones/avisos/carrusel, comentarios inmediatos y moderación, reacciones, fotos privadas/visor, perfiles, Logros con imágenes,21 insignias y Retos diarios de inglés. Backend y SQLite esquema23; Google y envío real por SMTP comprobados en muestras locales.
+Sitio público, registro simplificado, comunidad compartida entre clases, panel completo, alumnos/expediente/equipo, publicaciones/avisos/carrusel, comentarios inmediatos y moderación, reacciones, fotos privadas/visor, perfiles, Logros con imágenes,21 insignias y Retos diarios de inglés. Backend y SQLite esquema24 en ops; Google y envío real por SMTP comprobados en muestras locales.
 
 No volver a desarrollar funciones por leer los próximos pasos de un informe antiguo. [PROJECT_STATE](PROJECT_STATE.md) y los informes especializados detallan sus pruebas y límites.
 

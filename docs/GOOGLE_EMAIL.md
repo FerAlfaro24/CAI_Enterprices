@@ -1,6 +1,8 @@
 # Google y correo de acceso — F6
 
-**Requisito obligatorio preparado — 28-11:** [Contraseña para todo alumno](GOOGLE_REQUIRED_PASSWORD.md), rama `feat/cai-google-required-password-2026-11-28`, sobre acuse1218d5d/PR#45. Google no permite entrar sin contraseña de CAI: crearla desde correo de aprobación o primer acceso es obligatorio, mínimo8; luego ambos métodos conservan el mismo perfil. Cubre Google ya aprobado sin contraseña, sin alterar claves existentes. 381 servidor y54 UI correctas, tipos/build/lint. Preparado, **no desplegado**; requiere autorización conjunta de integración y actualización23→24 con respaldo del piloto, sin cambios en Vercel/main/release. Esta decisión sustituye cualquier descripción anterior de acceso Google sin contraseña u opción voluntaria.
+**Publicado y comprobado — 28-11:** continuar en `ops/cai-railway-pilot-2026-11-25`, con acuse por correo y contraseña de CAI obligatoria también para Google. Integración autorizada hasta `03aba45`; base24 tras respaldo23 verificado, autorización temporal retirada y bootstrap=false. CAI-0005 registrada/aprobada; acuse y aprobación recibidos en Recibidos del buzón institucional, formulario de contraseña abierto. [Despliegue, evidencia y pendientes](PILOT_DEPLOYMENT_2026-11-28.md). Google real pendiente de comprobación manual por bloqueo de permisos del navegador; no crear contraseñas por el titular. Vercel/main/release y claves existentes conservados.
+
+Los estados fechados siguientes conservan evidencia histórica; ante contradicciones prevalece el informe del28-11. No repetir permisos, migración o envíos históricos.
 
 ## Cierre de prueba real de Gmail — 24-11-2026
 

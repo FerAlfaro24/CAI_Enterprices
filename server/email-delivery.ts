@@ -62,7 +62,7 @@ export function accountEmailContent(message: AccountMail, origin: string) {
     if (url.origin !== origin) throw Error('Origen del acuse inválido.')
     const title = 'Recibimos tu solicitud en CAI'
     const explanation = `Tu folio es ${message.requestId}. Tu solicitud quedó guardada y está pendiente de revisión por coordinación. Este correo confirma la recepción; todavía no aprueba tu acceso.`
-    const next = 'Cuando CAI apruebe tu solicitud, recibirás otro correo con el siguiente paso: entrar con Google o elegir tu contraseña. No necesitas enviar la solicitud otra vez. Si no fuiste tú, ignora este mensaje.'
+    const next = 'Cuando CAI apruebe tu solicitud, recibirás otro correo para crear tu contraseña de CAI. Es obligatoria; después podrás entrar con Google o con tu correo y contraseña. No necesitas enviar la solicitud otra vez. Si no fuiste tú, ignora este mensaje.'
     return { subject: title, text: `${title}\n\n${explanation}\n\n${next}\n\nVolver a CAI: ${url.href}\n\nCAI Comunidad · El inglés nos conecta`,
       html: `<div lang="es" style="font-family:Arial,sans-serif;color:#142746;max-width:560px;margin:auto;padding:28px"><p style="font-weight:bold">CAI Comunidad · El inglés nos conecta</p><h1>${title}</h1><p style="line-height:1.6">${escapeHtml(explanation)}</p><p style="line-height:1.6">${escapeHtml(next)}</p><p><a href="${escapeHtml(url.href)}">Volver a CAI</a></p></div>` }
   }

@@ -2,9 +2,9 @@
 
 ## Estado
 
-Requisito expreso del titular: toda cuenta de alumno debe tener una contraseña de CAI, use o no Google para entrar. No es una opción voluntaria. Rama `feat/cai-google-required-password-2026-11-28`, sobre `feat/cai-request-receipt-email-2026-11-28`/1218d5d. Incluye el acuse de solicitud de PR#45; añade este requisito sin otra migración respecto al esquema24. **Preparado y probado, no desplegado.** Railway mantiene su comportamiento anterior y esquema23 hasta autorización de integración/publicación con respaldo.
+Requisito expreso del titular: toda cuenta de alumno debe tener una contraseña de CAI, use o no Google para entrar. No es una opción voluntaria. Rama `feat/cai-google-required-password-2026-11-28`, sobre `feat/cai-request-receipt-email-2026-11-28`/1218d5d. Incluye el acuse de solicitud de PR#45; añade este requisito sin otra migración respecto al esquema24. **Publicado con autorización del titular**, integrado en `ops/cai-railway-pilot-2026-11-25` hasta03aba45. Railway usa esquema24 después de respaldo23 verificado. [Despliegue, pruebas reales y límites](PILOT_DEPLOYMENT_2026-11-28.md).
 
-## Recorrido vigente al activarlo
+## Recorrido vigente
 
 1. Registro normal o con Google → solicitud recibida → revisión de coordinación.
 2. Aprobación por correo. Google recibe un botón Crear contraseña de CAI, enlace privado de un uso, además de Continuar con Google. La contraseña es de CAI, no cambia la de Google.
@@ -22,14 +22,14 @@ Se aplica también a Google ya aprobado sin contraseña al siguiente acceso; no 
 - Alternativa por correo: el enlace solo nace utilizable tras aceptar el proveedor el mensaje y revalidar permisos. Se revoca al reenviar/suspender y no se puede consumir dos veces. El acceso Google sigue bloqueado hasta guardar la contraseña.
 - Formulario reutilizado con mostrar/ocultar y confirmación visible. Ante respuesta incierta, retira campos y permite consultar estado, sin repetir automáticamente el cambio.
 
-## Pruebas nuevas
+## Pruebas de preparación anteriores al despliegue
 
 381 pruebas de servidor correctas, cero fallos/omitidas/canceladas. Incluyen ausencia de acceso antes de contraseña, creación directa y desde correo, aprobación/identidad, conservación de cuenta, enlace de un uso, reenvío y suspensión, falta de permiso, revocación de sesiones antiguas, carrera de suspensión/reactivación y rechazo de sobrescritura. Las fixtures de permisos de publicaciones/perfil/expediente Google ahora incluyen la contraseña exigida; sus pruebas no omiten la nueva condición.
 
 54 comprobaciones UI completas:27 Brave y27 Opera GX. Ambos recorridos (primer acceso y enlace del correo), API401/continue403 antes de contraseña, confirmación distinta sin acceso, formulario a1440/375/320, mínimo8, mismo perfil por ambos métodos, enlace no reutilizable y sin errores de consola/ejecución. Tipos/build y ESLint correctos. Google y buzón sustituidos en bases nuevas; no son pruebas de entrega Gmail real. No contar las pruebas de una variante opcional anterior como evidencia de este requisito.
 
-## Publicación pendiente
+## Publicación completada y comprobación manual pendiente
 
-Integrar junto con PR#45 requiere autorización del titular para la base23→24 y el breve reinicio de cai-piloto. Seguir [REQUEST_RECEIPTS](REQUEST_RECEIPTS.md), mantener bootstrap=false, respaldo privado verificado y autorización de actualización exacta. No desplegar esta rama sobre23 sin preparar ese paso. No cambiar Vercel, main/release o permisos Google/Gmail. Tras publicar, validar con una cuenta nueva hacia el buzón institucional autorizado y comprobar también la cuenta Google existente sin contraseña, sin crearla por el usuario.
+Integrada junto con PR#45 y desplegada con respaldo verificado23 y base24. La autorización temporal ya fue retirada; conservar bootstrap=false y el mismo volumen. No volver a migrar ni reenviar la base. Ver el [informe del28-11](PILOT_DEPLOYMENT_2026-11-28.md): acuse/aprobación y formulario real comprobados, pero selector Google bloqueado por revisión automática de permisos. El titular debe comprobar ese primer acceso y elegir personalmente su contraseña; la matriz local de ambas vías permanece como evidencia anterior.
 
 El correo de aprobación antiguo de un usuario no contendrá este botón nuevo; el primer acceso con Google permitirá completar el requisito sin reenviar toda la base. Cualquier reenvío real debe ser individual y autorizado. La recuperación hospedada previa de CAI-0003 sigue sin cierre comprobado; no repetirla implícitamente. Mínimo administrativo8 continúa pospuesto, sin modificar su política15 en este cambio.

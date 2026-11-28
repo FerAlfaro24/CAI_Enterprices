@@ -43,6 +43,7 @@ test('Acuse: solicitud guardada e idempotente, un correo sin conceder acceso', a
   const body = accountEmailContent(messages[0]!, 'https://cai.example.test')
   assert.equal(body.subject, 'Recibimos tu solicitud en CAI')
   assert.ok(body.text.includes(receipt.id) && body.text.includes('pendiente de revisión'))
+  assert.ok(body.text.includes('Es obligatoria; después podrás entrar con Google') && body.html.includes('Es obligatoria; después podrás entrar con Google'))
   assert.ok(!body.text.includes(input.birthDate) && !body.text.includes('token='))
   await f.receipts.deliverPending()
   assert.equal(messages.length, 1)
