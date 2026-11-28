@@ -16,7 +16,7 @@ Rama `ops/cai-railway-pilot-2026-11-25`, continuación de `abcbdbe`, PR #44. Pru
 - Administrador entra con la contraseña que eligió el titular; el panel muestra Resumen/Hola Coordinación/Cerrar sesión. La contraseña inicial del archivo privado previamente autorizado se probó una sola vez: **401**, sin imprimir ni guardar su valor en pruebas.
 - Se creó **CAI-0003**, alumno identificado expresamente como ficticio para QA, con un alias del mismo buzón institucional. No se alteró CAI-0002/Google ni se aprobó CAI-0001/example.test.
 - Registro normal desde la interfaz, revisión y aprobación administrativa, envío automático y recepción en Recibidos institucional comprobados. Mensaje de activación recibido27-11 a09:35 CDMX; enlace canónico /activar, privado, de un uso y con vencimiento28-11 a09:35.
-- Enlace abierto: formulario Activa tu acceso, nueva/confirmación y **8–128 caracteres sin números obligatorios**. El agente no introduce una contraseña nueva por el titular. **Pendientes:** titular completa la activación, login hospedado y posterior recuperación de este alumno; no confundir el recorrido local completo con ese cierre remoto.
+- Enlace abierto: formulario Activa tu acceso, nueva/confirmación y **8–128 caracteres sin números obligatorios**. El agente no introduce una contraseña nueva por el titular. El titular completó la activación y entrada. Observación posterior: /community con perfil Prueba C. y sesión conservada al recargar. Pendiente recuperación hospedada de este alumno; no confundir ese cierre con el recorrido local completo.
 
 ## Corrección encontrada
 
@@ -24,7 +24,7 @@ Registro y aprobación aún decían que no había correos automáticos y que tod
 
 ## Pendientes y límites
 
-1. Completar manualmente CAI-0003 y probar login/recuperación hospedados. El token consumido de recuperación administrativa todavía no se ha vuelto a probar; sí están comprobados nueva entrada y rechazo de contraseña inicial.
+1. Activación y entrada hospedadas de CAI-0003 completadas por el titular; pendiente recuperación hospedada. El token consumido de recuperación administrativa todavía no se ha vuelto a probar; sí están comprobados nueva entrada y rechazo de contraseña inicial.
 2. Mínimo administrativo de8, sin números obligatorios: autorizado pero pospuesto por el titular; **continúa15**. No implementado en esta prueba.
 3. Prueba con dos dispositivos físicos y2–3 personas; navegadores/contextos aislados no equivalen a dispositivos físicos.
 4. Incorporar material oficial al piloto, respaldo externo/restauración separada y revisión de crédito/vigencia Gmail antes del lunes30.
@@ -32,3 +32,7 @@ Registro y aprobación aún decían que no había correos automáticos y que tod
 6. Mejorar el ritmo y el manejo de visibilidad del guion de publicador para evitar falsos negativos de automatización; no afirmar resuelta la intermitencia sin nueva evidencia. Las bases de QA quedan separadas y sus procesos deben cerrarse al terminar.
 
 Evidencia resumida privada: `.local/tests/qa-20261127-results.json`; nunca contiene las claves reales ni los enlaces privados. Las capturas y bases sintéticas permanecen ignoradas. Esta revisión no implica aceptación final ni entrega al100%.
+
+## Continuación: activación y entrada comprobadas
+
+El titular completó manualmente el formulario y la entrada. Al retomar, la pestaña /login mostró No pudimos abrir esta página; no había errores recogidos por dev.logs. Una recarga abrió /community con perfil Prueba C., confirmó sesión conservada y mostró Mi cuenta con opción de vincular Google. La causa del error transitorio no está demostrada; no atribuirlo a los assets del despliegue sin evidencia. No se cambió código ni contraseña. La recuperación se prepara después de registrar este punto, sin publicar otro despliegue durante la prueba manual.
