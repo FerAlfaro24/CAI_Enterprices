@@ -1,5 +1,6 @@
 import type { Receipt } from '../../../server/contracts'
-import { requestReceiptMessage } from '../local-access/requestReceiptMessage'
+import { RequestReceiptText } from '../local-access/RequestReceiptText'
+import { BirthDatePicker } from './BirthDatePicker'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode, type Ref } from 'react'
 import { Link } from 'react-router'
 import { isSchoolClass, schoolClasses } from '../../../shared/school-classes'
@@ -113,7 +114,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
     const first = Object.keys(next)[0]
     if (!first) return
     requestAnimationFrame(() => {
-      const field = form.current?.querySelector<HTMLElement>(`[name="${first}"]`)
+      const field = form.current?.querySelector<HTMLElement>(`[name="${first === 'birthDate' ? 'birthDay' : first}"]`)
       field?.focus()
     })
   }
@@ -218,7 +219,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
           </div>
 
           <Field label="Fecha de nacimiento" htmlFor={`${id}-birthDate`} hint={age !== null && age >= 5 && age <= 99 ? `${age} años` : 'Nos ayuda a adaptar tu perfil y proteger tus datos.'} hintId={`${id}-birthDate-hint`} error={err('birthDate')} errorId={`${id}-birthDate-error`}>
-            <input {...fieldProps('birthDate', true)} type="date" max={todayIso()} value={values.birthDate} onChange={onText('birthDate')} className={s.short} />
+            <BirthDatePicker id={`${id}-birthDate`} value={values.birthDate} onChange={value => set('birthDate', value)} error={err('birthDate')} describedBy={`${id}-birthDate-hint${err('birthDate') ? ` ${id}-birthDate-error` : ''}`} />
           </Field>
 
           <Field label="Clase" htmlFor={`${id}-program`} error={err('program')} errorId={`${id}-program-error`}>
@@ -416,7 +417,7 @@ function SignupSuccess({ ref, request, onRestart, local = false, google = false 
       <span className={s['success-icon']} aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg></span>
       <h2 ref={ref} tabIndex={-1}>¡Solicitud enviada!</h2>
       <p>La solicitud <strong>{request.id}</strong> de {request.applicant?.displayName ?? request.name} quedó pendiente de revisión. {google ? 'Tu cuenta de Google quedó asociada a esta solicitud; todavía no tienes acceso de alumno.' : local ? 'CAI ya puede revisar tu solicitud. Después de aprobarla, te compartirá el enlace para elegir tu contraseña y activar tu acceso.' : 'Esto es una simulación: no se creó una cuenta real.'}</p>
-      {local && <p role="status">{requestReceiptMessage(request.receiptEmail)}</p>}
+      {local && <p role="status"><RequestReceiptText state={request.receiptEmail} /></p>}
       <ol className={s.timeline} aria-label="Qué sigue">
         {timeline.map(({ title, text, done }) => (
           <li key={title} className={cx(done && s['timeline--done'])}>

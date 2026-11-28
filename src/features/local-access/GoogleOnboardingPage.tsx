@@ -1,6 +1,6 @@
 import { GooglePasswordSetupPage } from './ActivateAccountPage'
 import { ArrowLeft, Check, Clock3, LogOut, Mail } from 'lucide-react'
-import { requestReceiptMessage } from './requestReceiptMessage'
+import { RequestReceiptText } from './RequestReceiptText'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { GoogleState } from '../../../server/contracts'
@@ -45,7 +45,7 @@ export function GoogleOnboardingPage() {
             <li aria-current="step"><span className={g.current}><Clock3 size={17} aria-hidden="true" /></span><div><h2>Revisión de coordinación</h2><p>CAI comprobará tu inscripción. Por ahora, no necesitas hacer nada más.</p></div></li>
             <li><span><Mail size={17} aria-hidden="true" /></span><div><h2>Activa tu acceso</h2><p>Cuando te aprueben, recibirás un correo para crear tu contraseña de CAI. Después podrás entrar también con Google.</p></div></li>
           </ol>
-          <aside className={g.mailNote} aria-label="Confirmación por correo"><Mail size={18} aria-hidden="true" /><p role="status">{requestReceiptMessage(state.receiptEmail)}</p></aside>
+          <aside className={g.mailNote} aria-label="Confirmación por correo"><Mail size={18} aria-hidden="true" /><p role="status"><RequestReceiptText state={state.receiptEmail} /></p></aside>
           {error && <p role="alert" className={g.reviewError}>{error}</p>}
           <footer className={g.reviewFooter}><span>Conserva tu folio para cualquier consulta.</span><button type="button" disabled={busy} onClick={() => { void logout() }}><LogOut size={16} aria-hidden="true" />{busy ? 'Cerrando sesión…' : 'Cerrar sesión de CAI'}</button></footer>
         </section>

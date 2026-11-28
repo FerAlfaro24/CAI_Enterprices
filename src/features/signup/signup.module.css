@@ -97,6 +97,15 @@
 /* ---------- Campos ---------- */
 .form { display: block; }
 .fields { display: grid; gap: 20px; }
+.birthDate { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--canvas); }
+.birthDate label { display: grid; gap: 7px; min-width: 0; }
+.birthDate label > span { color: var(--muted); font-size: .78rem; font-weight: 650; }
+.birthDate select { min-width: 0; width: 100%; }
+@media (max-width: 420px) {
+  .birthDate { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); padding: 10px; gap: 10px; }
+  .birthDate label:last-child { grid-column: 1 / -1; }
+  .page .birthDate select { padding-inline: 6px; font-size: .88rem; }
+}
 .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .field { display: grid; gap: 6px; align-content: start; }
 .field > label, .choice legend { font-weight: 700; font-size: .95rem; color: var(--ink); }

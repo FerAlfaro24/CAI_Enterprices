@@ -10,6 +10,12 @@ Validación local nueva:26 pruebas específicas de registro/API/acuse correctas;
 
 Dos verificadores vigentes de onboarding/acuse ajustados a los controles retirados; sintaxis comprobada, no ejecutados completos. Rama de retorno conservada. Integración prevista en ops para su publicación automática; comprobar nuevo recurso y registro público después del despliegue. Vercel/main/release y datos habituales conservados.
 
+## Ajuste posterior: fecha de nacimiento y SPAM
+
+Rama `fix/cai-birth-date-spam-2026-11-28`, desde3bd6694. Registro normal/Google: tres selectores con día, mes escrito y año directo, navegación por teclado y autorrelleno. El día se vacía si deja de existir al cambiar mes/año (incluidos bisiestos); se conserva el formato ISO y la validación de edad existentes. En móvil el año ocupa su propia fila para que sus cuatro cifras sean legibles. SPAM en mayúsculas y negrita en la confirmación normal y espera Google, sin cambiar el estado real del correo.
+
+Comprobación breve Brave con fixture: febrero29 en2000, cambio a2001 limpia día y ofrece28; registro enviado201 con fecha1998-05-15; SPAM dentro de strong en ambas pantallas.1440/375/320 sin desbordamiento, captura móvil final inspeccionada. Build/tipos y ESLint de archivos TS modificados correctos. Sin repetir pruebas generales ni Google/correo reales, migraciones o datos habituales. Verificador de acuse adaptado a selectores; no ejecutado completo. Integrar en ops y comprobar recursos públicos del despliegue.
+
 ## Pendientes acordados, fuera de esta entrega
 
 4. Mi perfil: panel compacto con edición de foto, portada/apodo, cuenta y cierre de sesión. Separado de Mi espacio.
