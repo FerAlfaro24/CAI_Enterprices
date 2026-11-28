@@ -33,6 +33,12 @@
 .card input::placeholder { color: var(--app-muted); }
 .card form > input { margin-bottom: 18px; }
 .password { position: relative; margin-bottom: 22px; }
+.loginError { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 15px 16px; margin: -4px 0 20px; border: 1px solid #f4b9bd; border-left: 3px solid #cf3544; border-radius: 12px; background: #fff1f2; color: #9f2030; line-height: 1.55; }
+.loginError > svg { flex-shrink: 0; margin-top: 1px; }
+.loginError > div { min-width: 0; }
+.loginError strong { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 750; }
+.loginError p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+:global([data-theme='dark']) .loginError { color: #ffc1c8; background: #3b202c; border-color: #71404e; border-left-color: #ff8494; }
 .password input { padding-right: 54px; }
 .passwordMatch { display: flex; align-items: center; gap: 8px; min-height: 22px; margin: -8px 0 18px; color: var(--app-muted); font-size: 13px; }
 .passwordMatch svg { flex-shrink: 0; }

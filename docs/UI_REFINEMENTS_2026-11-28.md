@@ -22,10 +22,16 @@ Rama `design/cai-registration-2026-11-28`, desde7b59ec4. Se conservan campos, tr
 
 Comprobación breve Brave en fixture: envío normal201, volver a editar conserva datos, confirmación con SPAM en negrita, formulario Google con correo verificado no editable. Ocho revisiones1440/768/375/320 en claro/oscuro sin desbordamiento ni errores de ejecución; capturas escritorio/móvil y paso Perfil inspeccionadas. Primera secuencia visual interrumpida por nombre de selector de prueba con mayúscula equivocada, corregido y recorrido finalizado. Build/tipos/ESLint correctos, sin repetir suites de servidor al no modificar backend. Sin Google/correos externos, migración o datos habituales. Punto de retorno independiente; integración en ops para autodeploy.
 
+## Aviso de acceso fallido — punto5 completado
+
+Rama `fix/cai-login-error-2026-11-28`, desde297d8bb. Recuadro rojo con icono, título claro y mensaje existente, colocado entre contraseña y botón de entrada con espacio suficiente. Tema oscuro adaptado y textos largos ajustables. Alert accesible enlazado a ambos campos; se mantienen mensajes genéricos, errores de servidor y botón para reintentar. Mismo formulario para alumno/administración; sin cambios de autenticación.
+
+Comprobación breve Brave: dos intentos fallidos ficticios, avisos y reintento visibles, campos enlazados;1440/375/320 en claro/oscuro para ambas rutas, sin desbordamiento ni errores de ejecución. Captura móvil inspeccionada; build/tipos/ESLint correctos. Sin suites generales ni cuentas, correos o bases reales. Se integra en ops para publicación automática y se conserva la rama de retorno.
+
 ## Pendientes acordados, fuera de esta entrega
 
 4. Mi perfil: panel compacto con edición de foto, portada/apodo, cuenta y cierre de sesión. Separado de Mi espacio.
-5. Error de acceso: aviso rojo claro, bien colocado y adaptable.
+5. Error de acceso: completado en la entrega anterior de esta guía.
 6. Retos: simplificar a tres respuestas diarias, quitar práctica adicional e integrar Top. El titular lo autoriza ahora; reglas del Top por concretar antes de implementarlo.
 7. Galería: unificar fotos/álbumes por momentos, reducir filtros, mejorar estados vacíos y conservar permisos/visor.
 8. Logros: pulir diseño y retirar apartado Comunidad; plataforma general, divisiones futuras.
