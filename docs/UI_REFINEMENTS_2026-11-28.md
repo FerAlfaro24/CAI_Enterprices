@@ -16,6 +16,12 @@ Rama `fix/cai-birth-date-spam-2026-11-28`, desde3bd6694. Registro normal/Google:
 
 Comprobación breve Brave con fixture: febrero29 en2000, cambio a2001 limpia día y ofrece28; registro enviado201 con fecha1998-05-15; SPAM dentro de strong en ambas pantallas.1440/375/320 sin desbordamiento, captura móvil final inspeccionada. Build/tipos y ESLint de archivos TS modificados correctos. Sin repetir pruebas generales ni Google/correo reales, migraciones o datos habituales. Verificador de acuse adaptado a selectores; no ejecutado completo. Integrar en ops y comprobar recursos públicos del despliegue.
 
+## Rediseño completo del registro
+
+Rama `design/cai-registration-2026-11-28`, desde7b59ec4. Se conservan campos, tres pasos, envío, clases, matrícula automática, selectores de nacimiento, aceptación de normas y SPAM. Nueva composición editorial azul/amarillo CAI, ilustración propia en CSS con iconos existentes, jerarquía de Figtree, tarjeta más clara, pasos segmentados y botones amarillos. Sin fuentes externas o dependencias nuevas. Cabecera compacta en móvil, tema seleccionable, cuenta Google verificada distinguida, vista previa/resumen/confirmación rediseñados. Se corrige además una frase antigua que decía que Google no necesitaba contraseña: el requisito de CAI sigue obligatorio.
+
+Comprobación breve Brave en fixture: envío normal201, volver a editar conserva datos, confirmación con SPAM en negrita, formulario Google con correo verificado no editable. Ocho revisiones1440/768/375/320 en claro/oscuro sin desbordamiento ni errores de ejecución; capturas escritorio/móvil y paso Perfil inspeccionadas. Primera secuencia visual interrumpida por nombre de selector de prueba con mayúscula equivocada, corregido y recorrido finalizado. Build/tipos/ESLint correctos, sin repetir suites de servidor al no modificar backend. Sin Google/correos externos, migración o datos habituales. Punto de retorno independiente; integración en ops para autodeploy.
+
 ## Pendientes acordados, fuera de esta entrega
 
 4. Mi perfil: panel compacto con edición de foto, portada/apodo, cuenta y cierre de sesión. Separado de Mi espacio.

@@ -43,7 +43,7 @@ const initialValues: Values = {
 
 const steps = [
   { title: 'Datos del alumno', short: 'Alumno' },
-  { title: 'Perfil y privacidad', short: 'Perfil' },
+  { title: 'Tu presentación', short: 'Perfil' },
   { title: 'Revisar y enviar', short: 'Enviar' },
 ] as const
 
@@ -201,6 +201,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
       <div className={s['step-head']}>
         <p className={s['step-count']}>Paso {step + 1} de {steps.length}</p>
         <h2 id={`${id}-title`} ref={heading} tabIndex={-1}>{steps[step]!.title}</h2>
+        <p className={s.stepDescription}>{['Lo básico para conocerte y confirmar tu inscripción.', 'Así te verán tus compañeros. Dale tu toque personal.', 'Todo listo. Comprueba tus datos antes de enviarlos.'][step]}</p>
       </div>
 
       {Object.values(errors).some(Boolean) && (
@@ -258,7 +259,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
             <li className={s['rule-note']}>No uses una contraseña real: la demo no la guarda.</li>
           </ul>
           </>}
-          {local && <p className={s.hint}>{google ? 'No necesitas crear otra contraseña. Continuar con Google no sustituye la aprobación de CAI.' : 'Primero envía la solicitud. Cuando CAI la apruebe, te compartirá un enlace privado para elegir tu contraseña y activar la cuenta.'}</p>}
+          {local && <p className={s.hint}>Cuando CAI apruebe tu solicitud, podrás crear tu contraseña y activar tu acceso{google ? ', también si después entras con Google' : ''}.</p>}
         </div>
       )}
 
