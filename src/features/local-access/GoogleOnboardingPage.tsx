@@ -1,3 +1,4 @@
+import { GooglePasswordSetupPage } from './ActivateAccountPage'
 import { requestReceiptMessage } from './requestReceiptMessage'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
@@ -24,6 +25,7 @@ export function GoogleOnboardingPage() {
     try { await googleApi.logout(); window.location.assign('/login') }
     catch (error) { setError(error instanceof Error ? error.message : 'No pudimos cerrar la sesión.'); setBusy(false) }
   }
+  if (state?.status === 'password-required') return <GooglePasswordSetupPage />
   if (state?.status === 'profile') return <SignupPage google={{ email: state.email, onSubmitted: () => { void refresh() } }} />
   const title = !state ? 'Consultando tu solicitud…' : state.status === 'anonymous' ? 'Continúa con tu cuenta' : state.status === 'pending' ? 'Tu solicitud está en revisión' : state.status === 'approved' ? '¡CAI aprobó tu solicitud!' : 'Consulta con coordinación'
   return (
@@ -37,7 +39,7 @@ export function GoogleOnboardingPage() {
         {state?.status === 'pending' && <p role="status">{requestReceiptMessage(state.receiptEmail)}</p>}
         {state?.status === 'pending' && <p>Ya recibimos tus datos. CAI comprobará tu inscripción. Podrás volver aquí con la misma cuenta de Google.</p>}
         {(state?.status === 'rejected' || state?.status === 'suspended') && <p>El acceso todavía no está disponible. Contacta con CAI e indica tu folio para revisar tu situación.</p>}
-        {state?.status === 'approved' && <p>Tus datos ya fueron revisados. Puedes entrar con tu cuenta de Google sin crear otra contraseña.</p>}
+        {state?.status === 'approved' && <p>Tus datos y tu contraseña de CAI están listos. Puedes entrar con Google o con tu correo y contraseña; ambas opciones abren la misma cuenta.</p>}
         {error && <p role="alert">{error}</p>}
         <div className={g.actions}>
           {state?.status === 'approved' && <button type="button" className={s.primary} disabled={busy} onClick={() => { void enter() }}>Entrar a mi espacio</button>}

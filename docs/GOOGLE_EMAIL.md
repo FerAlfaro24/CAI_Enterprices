@@ -1,5 +1,7 @@
 # Google y correo de acceso — F6
 
+**Requisito obligatorio preparado — 28-11:** [Contraseña para todo alumno](GOOGLE_REQUIRED_PASSWORD.md), rama `feat/cai-google-required-password-2026-11-28`, sobre acuse1218d5d/PR#45. Google no permite entrar sin contraseña de CAI: crearla desde correo de aprobación o primer acceso es obligatorio, mínimo8; luego ambos métodos conservan el mismo perfil. Cubre Google ya aprobado sin contraseña, sin alterar claves existentes. 381 servidor y54 UI correctas, tipos/build/lint. Preparado, **no desplegado**; requiere autorización conjunta de integración y actualización23→24 con respaldo del piloto, sin cambios en Vercel/main/release. Esta decisión sustituye cualquier descripción anterior de acceso Google sin contraseña u opción voluntaria.
+
 ## Cierre de prueba real de Gmail — 24-11-2026
 
 **Google y correo reales comprobados en muestras locales independientes.** Desde `9dc2a61` de esta misma rama/PR #36, se añadió `scripts/check-live-account-email.browser.mjs` para verificar el envío por fases sin destinatarios o credenciales en código. No se cambia el alcance del Top ni se inicia alojamiento definitivo.

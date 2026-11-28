@@ -37,7 +37,7 @@ test('Corrección de expediente: datos privados, tutor, identidad y revisiones',
     if(who==='minor')repo.decide(receipt.id,1,'consent',admin,'Referencia inicial ficticia')
     repo.decide(receipt.id,who==='minor'?2:1,'approve',admin);ids[who]=receipt.id
     if(who==='google')app.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('subject-record-test',`${who}@example.test`,Number(receipt.id.slice(4)),new Date().toISOString())
-    else if(who!=='pending')app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(Number(receipt.id.slice(4)),encoded,new Date().toISOString())
+    if(who!=='pending')app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(Number(receipt.id.slice(4)),encoded,new Date().toISOString())
   }
   const call=(path:string,method='GET',data?:unknown,who='admin',key?:string,headers:Record<string,string>={})=>fetch(base+'/api/local'+path,{method,headers:{Origin:base,Cookie:cookies[who]??'',...(data===undefined?{}:{'Content-Type':'application/json'}),...(key?{'Idempotency-Key':key}:{}),...headers},body:data===undefined?undefined:JSON.stringify(data)})
   const login=async(who:string)=>{const r=await call(who==='admin'||who==='validation'?'/auth/login':'/student/login','POST',{email:`${who}@example.test`,password},'anonymous');assert.equal(r.status,200);cookies[who]=r.headers.getSetCookie().at(-1)!.split(';')[0]!}

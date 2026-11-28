@@ -73,11 +73,17 @@ export function accountEmailContent(message: AccountMail, origin: string) {
   const activation = message.kind === 'activation', google = message.kind === 'google-approved'
   const subject = activation || google ? 'Tu solicitud de CAI fue aprobada' : 'Recupera tu acceso a CAI'
   const title = activation ? '¡Bienvenido a CAI!' : google ? 'Tu comunidad te espera' : 'Vuelve a tu espacio CAI'
-  const explanation = activation ? 'Coordinación aprobó tu solicitud. Elige tu contraseña para entrar a la comunidad.' : google ? 'Coordinación aprobó tu solicitud. Entra con la misma cuenta de Google que usaste para registrarte.' : 'Recibimos una solicitud para cambiar tu contraseña de CAI. Si no fuiste tú, ignora este correo: tu contraseña sigue igual.'
-  const button = activation ? 'Activar mi cuenta' : google ? 'Entrar con Google' : 'Elegir nueva contraseña'
-  const expiry = google ? '' : `Este enlace es privado y de un solo uso. Vence el ${new Intl.DateTimeFormat('es-MX', { dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City' }).format(new Date(message.expiresAt))}, hora de Ciudad de México.`
-  return { subject, text: `${title}\n\n${explanation}\n\n${button}: ${url.href}\n\n${expiry}\n\nCAI · El inglés nos conecta`,
-    html: `<div lang="es" style="font-family:Arial,sans-serif;color:#142746;max-width:560px;margin:auto;padding:28px"><p style="font-weight:bold">CAI · El inglés nos conecta</p><h1>${escapeHtml(title)}</h1><p style="line-height:1.6">${escapeHtml(explanation)}</p><p style="padding:16px 0"><a href="${escapeHtml(url.href)}" style="background:#2055d9;color:white;padding:14px 22px;border-radius:12px;text-decoration:none;display:inline-block">${escapeHtml(button)}</a></p><p>${escapeHtml(expiry)}</p><p>Si el botón no abre, copia este enlace en tu navegador:</p><p style="overflow-wrap:anywhere">${escapeHtml(url.href)}</p></div>` }
+  const explanation = activation ? 'Coordinación aprobó tu solicitud. Elige tu contraseña para entrar a la comunidad.' : google ? 'Coordinación aprobó tu solicitud. Antes de entrar a la comunidad, crea tu contraseña de CAI. Después podrás entrar con Google o con tu correo y contraseña.' : 'Recibimos una solicitud para cambiar tu contraseña de CAI. Si no fuiste tú, ignora este correo: tu contraseña sigue igual.'
+  const passwordPath = google ? message.passwordPath : undefined
+  if (passwordPath !== undefined && (!passwordPath.startsWith('/activar#token=') || !/^[a-f0-9]{64}$/.test(passwordPath.slice('/activar#token='.length)))) throw Error('Enlace de contraseña no permitido.')
+  const passwordUrl = passwordPath ? new URL(passwordPath, origin).href : undefined
+  const passwordText = google ? `Crear tu contraseña de CAI es obligatorio. No cambia tu contraseña de Google. Si continúas con Google antes de crearla, CAI te pedirá completarla.\n\nContinuar con Google: ${url.href}` : ''
+  const passwordHtml = google ? `<p>Crear tu contraseña de CAI es obligatorio. No cambia tu contraseña de Google. Si aún no la creaste, te la pediremos antes de entrar.</p><p><a href="${escapeHtml(url.href)}">Continuar con Google</a></p>` : ''
+  const button = activation ? 'Activar mi cuenta' : google ? passwordUrl ? 'Crear contraseña de CAI' : 'Continuar con Google' : 'Elegir nueva contraseña'
+  const buttonUrl = google && passwordUrl ? passwordUrl : url.href
+  const expiry = google && !passwordUrl ? '' : `${google ? 'El enlace para crear tu contraseña de CAI' : 'Este enlace'} es privado y de un solo uso. Vence el ${new Intl.DateTimeFormat('es-MX', { dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City' }).format(new Date(message.expiresAt))}, hora de Ciudad de México.`
+  return { subject, text: `${title}\n\n${explanation}\n\n${button}: ${buttonUrl}\n\n${passwordText}\n\n${expiry}\n\nCAI · El inglés nos conecta`,
+    html: `<div lang="es" style="font-family:Arial,sans-serif;color:#142746;max-width:560px;margin:auto;padding:28px"><p style="font-weight:bold">CAI · El inglés nos conecta</p><h1>${escapeHtml(title)}</h1><p style="line-height:1.6">${escapeHtml(explanation)}</p><p style="padding:16px 0"><a href="${escapeHtml(buttonUrl)}" style="background:#2055d9;color:white;padding:14px 22px;border-radius:12px;text-decoration:none;display:inline-block">${escapeHtml(button)}</a></p>${passwordHtml}<p>${escapeHtml(expiry)}</p><p>Si el botón no abre, copia este enlace en tu navegador:</p><p style="overflow-wrap:anywhere">${escapeHtml(buttonUrl)}</p></div>` }
 }
 
 export function smtpDelivery(settings: SmtpSettings) {

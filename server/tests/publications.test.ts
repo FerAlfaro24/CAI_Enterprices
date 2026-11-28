@@ -170,7 +170,7 @@ test('Publicaciones: revisión, privacidad, retirada y persistencia', async (t) 
   await t.test('las cuentas Google aprobadas usan los mismos permisos de publicaciones', async () => {
     const google = enroll('google@example.test')
     const key = Number(google.slice(4))
-    app.db.prepare('DELETE FROM student_accounts WHERE request_id = ?').run(key)
+    // Google también conserva la contraseña obligatoria antes de publicar.
     app.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('subject-publications', 'google@example.test', key, new Date().toISOString())
     const account = studentAccounts(app.db)
     cookies.google = account.start(account.forGoogle('subject-publications')!).split(';')[0]!

@@ -203,8 +203,20 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       dispatchEmail()
       return json(response, 201, { ...receipt, receiptEmail: receipts.status(receipt.id) })
     }
+    if (path === '/api/local/google/password' && method === 'POST') {
+      limit(`google-password:${clientAddress}`, 20, 15 * 60_000)
+      const identity = google.requireIdentity(request), data = await body(request)
+      if (Object.keys(data).some(key => !['password', 'confirm'].includes(key))) throw new HttpError(400, 'El formulario contiene datos no admitidos.')
+      if (typeof data.confirm !== 'string' || data.password !== data.confirm) throw new HttpError(400, 'Las contraseñas no coinciden.')
+      await studentAuth.createGooglePassword(identity.subject, data.password, () => google.requireIdentity(request).subject === identity.subject)
+      const user = studentAuth.forGoogle(identity.subject)
+      if (!user) throw new HttpError(403, 'Consulta tu estado con CAI antes de entrar.')
+      response.setHeader('Set-Cookie', [studentAuth.end(request), studentAuth.start(user)])
+      return json(response, 200, { destination: '/community' })
+    }
     if (path === '/api/local/google/continue' && method === 'POST') {
       const identity = google.requireIdentity(request)
+      if (google.state(request).status === 'password-required') throw new HttpError(403, 'Crea tu contraseña de CAI antes de entrar a la comunidad.')
       const user = studentAuth.forGoogle(identity.subject)
       if (!user) throw new HttpError(403, 'CAI debe aprobar tu solicitud y mantener el acceso activo para que puedas entrar.')
       response.setHeader('Set-Cookie', [studentAuth.end(request), studentAuth.start(user)])

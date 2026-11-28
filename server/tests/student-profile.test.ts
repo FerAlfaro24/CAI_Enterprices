@@ -30,7 +30,7 @@ test('Perfil propio: privacidad, concurrencia y persistencia', async t => {
     repo.decide(receipt.id, who === 'minor' ? 2 : 1, 'approve', admin)
     ids[who] = Number(receipt.id.slice(4))
     if (who === 'google') app.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('subject-fixture', `${who}@example.test`, ids[who]!, new Date().toISOString())
-    else app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(ids[who]!, encoded, new Date().toISOString())
+    app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(ids[who]!, encoded, new Date().toISOString())
   }
   const cookies: Record<string, string> = {}
   const call = (path: string, method = 'GET', data?: unknown, actor = 'adult', headers: Record<string, string> = {}) => fetch(base + '/api/local' + path, { method, headers: { Origin: base, Cookie: cookies[actor] ?? '', ...(data === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers }, body: data === undefined ? undefined : JSON.stringify(data) })

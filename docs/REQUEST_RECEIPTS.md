@@ -1,5 +1,7 @@
 # CAI — correo de solicitud recibida y entregabilidad, 28-11-2026
 
+**Requisito obligatorio preparado — 28-11:** [Contraseña para todo alumno](GOOGLE_REQUIRED_PASSWORD.md), rama `feat/cai-google-required-password-2026-11-28`, sobre acuse1218d5d/PR#45. Google no permite entrar sin contraseña de CAI: crearla desde correo de aprobación o primer acceso es obligatorio, mínimo8; luego ambos métodos conservan el mismo perfil. Cubre Google ya aprobado sin contraseña, sin alterar claves existentes. 381 servidor y54 UI correctas, tipos/build/lint. Preparado, **no desplegado**; requiere autorización conjunta de integración y actualización23→24 con respaldo del piloto, sin cambios en Vercel/main/release. Esta decisión sustituye cualquier descripción anterior de acceso Google sin contraseña u opción voluntaria.
+
 ## Estado
 
 Rama `feat/cai-request-receipt-email-2026-11-28`, desde el piloto `ops/cai-railway-pilot-2026-11-25`/68db653. El commit95f6292 conserva primero la evidencia de activación hospedada de CAI-0003. Mejora preparada y probada, **no instalada en Railway**. El piloto publicado mantiene esquema23 y el comportamiento anterior hasta autorización específica para actualizarlo. No fusionar a la rama de autodeploy ni cambiar su base implícitamente.

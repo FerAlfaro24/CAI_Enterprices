@@ -157,6 +157,7 @@ export const googleApi = {
   signIn: (credential: string) => call<{ destination: string }>('/google/signin', 'POST', { credential }),
   session: () => call<GoogleState>('/google/session'),
   submit: (submission: Submission | import('../../../server/contracts').SchoolRegistration, key: string) => call<Receipt>('/google/profile', 'POST', submission, { 'Idempotency-Key': key }),
+  createPassword: (password: string, confirm: string) => call<{destination:string}>('/google/password', 'POST', {password,confirm}),
   enter: () => call<{ destination: string }>('/google/continue', 'POST', {}),
   logout: () => call('/google/logout', 'POST', {}),
 }
