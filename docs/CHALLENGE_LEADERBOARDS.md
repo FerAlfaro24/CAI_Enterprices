@@ -2,7 +2,7 @@
 
 ## Estado y continuidad
 
-Implementación del 28-11-2026 en `feat/cai-top-retos-2026-11-28`, desde `fb76111` del piloto. Integración prevista en `ops/cai-railway-pilot-2026-11-25`. Las reglas fueron autorizadas expresamente por el titular; sustituyen los planes históricos de «Top pendiente de consultar» y «puntos solo privados». **Sin migración: esquema 25 conservado.** No se modifica la puntuación, el banco de preguntas ni el límite de tres respuestas diarias.
+Implementación del 28-11-2026 en `feat/cai-top-retos-2026-11-28`, desde `fb76111` del piloto. **Integrada y publicada en `ops/cai-railway-pilot-2026-11-25`**, código `f8a0ace`, [PR#48](https://github.com/FerAlfaro24/CAI_Enterprices/pull/48). Las reglas fueron autorizadas expresamente por el titular; sustituyen los planes históricos de «Top pendiente de consultar» y «puntos solo privados». **Sin migración: esquema 25 conservado.** No se modifica la puntuación, el banco de preguntas ni el límite de tres respuestas diarias.
 
 Premios y descuentos permanecen fuera de la aplicación y del backlog, como acordó el titular. Este Top solo reconoce participación y puntos.
 
@@ -47,4 +47,10 @@ La consulta independiente se actualiza tras responder, al actualizar la comunida
 - Estados vacío/uno/dos participantes y empate de podio comprobados a 375 px con respuestas sustituidas solo en la automatización, sin modificar la base; cero desbordamiento. Opera GX: las tres pestañas a 375 px en ambos temas, diez participantes y cero desbordamiento. No equivale a dispositivos físicos distintos.
 - No se han creado cuentas, puntos o publicaciones ficticias en el piloto. No se repiten Google/Gmail, migraciones ni pruebas físicas entre dispositivos para esta función.
 
-La publicación y las comprobaciones públicas se registran al final cuando concluyan; no confundir la fixture local con el servicio hospedado.
+## Publicación comprobada
+
+- [Piloto habitual](https://cai-piloto-production.up.railway.app/), código `f8a0ace`. GitHub informó `capable-growth - cai-piloto: success`, identificador de despliegue `ed0c8889-c5db-4937-8d84-dca0ec8e6672`; se consultó el estado, sin abrir el panel privado de Railway.
+- `/healthz` y `/api/local/ready` responden 200, esquema25. El Top rechaza sesión anónima con401. Login visible tras recargar; configuración pública de Google sigue habilitada. No se hicieron nuevos envíos ni se repitió OAuth.
+- Se descargaron exclusivamente los recursos públicos enlazados por el índice vigente: módulo API200 con el endpoint nuevo y módulo CommunityPage200 con los tres títulos del Top. La comprobación autentificada de puntos/interacciones se hizo en la fixture local, **no con una sesión real del piloto**.
+- Rama anterior `fb76111` preservada en el historial; rama de trabajo y dos commits por bloques subidos. Sin alterar main/release o la producción Vercel; sus vistas previas automáticas son independientes. PR#44 sigue en borrador.
+- Servidor QA detenido y puertos4702/3302 cerrados. Datos ficticios/capturas locales conservados, fuera de Git. Falta la aceptación humana con cuentas y dispositivos físicos; no bloquea el código entregado ni justifica recrearlo.
