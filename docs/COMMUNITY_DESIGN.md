@@ -1,5 +1,7 @@
 # Comunidad CAI: diseño e interacciones
 
+**Identidad visual vigente29-11: [CAI Canela](CINNAMON_DESIGN.md).** Rojo canela, fondos arena/crema tostada, mostaza/naranja y acentos oliva/ciruela; oscuro café/grafito más claro y patrón original sutil. Sustituye las paletas anteriores y el color dominante por apartado. Rama `design/cai-canela-otono-2026-11-29`, desde `9d90bae`; respaldo `backup/cai-antes-canela-2026-11-29`. Funciones, datos, privacidad, esquema25 y contenido oficial conservados. Pruebas y publicación en la guía; no repetir funcionalidades o migraciones.
+
 **Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
 
 **Dirección vigente28-11:** el titular autorizó renovar diseño y organización juntos según [DESIGN_BRIEF](DESIGN_BRIEF.md), con [decisiones recientes](UI_REFINEMENTS_2026-11-28.md). Lo siguiente conserva evidencia funcional/histórica; sus restricciones de composición y paleta están sustituidas. Respaldo1069a03 conservado.

@@ -11,7 +11,7 @@ import { buildDirectory, countByStatus, formatDate, requestStatuses, useAdmin } 
 export function AdminPage() {
   const { state, dispatch, connection } = useAdmin()
   const metrics=connectedMetrics(connection?.requests??[],connection?.students??[],connection?.posts??[])
-  const activitySeries=[{label:'Publicaciones enviadas',color:'#1f56d6',values:metrics.submitted},{label:'Aprobadas vigentes',color:'#29a9e2',values:metrics.approved}]
+  const activitySeries=[{label:'Publicaciones enviadas',color:'var(--brand)',values:metrics.submitted},{label:'Aprobadas vigentes',color:'var(--green)',values:metrics.approved}]
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const counts = countByStatus(state.requests, requestStatuses)
   const pendingRequests = state.requests.filter((r) => r.status === 'pendiente')
@@ -82,9 +82,9 @@ export function AdminPage() {
           <Donut
             center={{ value: state.requests.length, label: 'solicitudes' }}
             segments={[
-              { label: 'Pendientes', value: counts.pendiente, color: '#f2b705' },
-              { label: 'Aprobadas', value: counts.aprobada, color: '#1f56d6' },
-              { label: 'Rechazadas', value: counts.rechazada, color: '#e0663b' },
+              { label: 'Pendientes', value: counts.pendiente, color: 'var(--sun)' },
+              { label: 'Aprobadas', value: counts.aprobada, color: 'var(--green)' },
+              { label: 'Rechazadas', value: counts.rechazada, color: 'var(--brand)' },
             ]}
             footer={
               <p className={s['donut-note']}>

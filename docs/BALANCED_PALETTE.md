@@ -1,5 +1,7 @@
 # Paleta equilibrada y cálida
 
+**Identidad visual vigente29-11: [CAI Canela](CINNAMON_DESIGN.md).** Rojo canela, fondos arena/crema tostada, mostaza/naranja y acentos oliva/ciruela; oscuro café/grafito más claro y patrón original sutil. Sustituye las paletas anteriores y el color dominante por apartado. Rama `design/cai-canela-otono-2026-11-29`, desde `9d90bae`; respaldo `backup/cai-antes-canela-2026-11-29`. Funciones, datos, privacidad, esquema25 y contenido oficial conservados. Pruebas y publicación en la guía; no repetir funcionalidades o migraciones.
+
 Decisión del titular tras rechazar el azul y después el verde agua como protagonistas por su apariencia clínica: pueden usarse varios colores con equilibrio. Esta dirección sustituye la paleta principal de AQUA_CONSTELLATIONS, sin revertir sus formularios centrados, constelaciones ni rangos.
 
 Rama `design/cai-paleta-equilibrada-2026-11-28`, desde `8dc6bf0`. La anterior `design/cai-aqua-constelaciones-2026-11-28` conserva el punto de retorno completo.

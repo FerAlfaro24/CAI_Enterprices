@@ -67,9 +67,19 @@
 @media (max-width: 600px) { .page { display: block; } .story { padding: 24px; gap: 0; } .brand { font-size: 12px; } .brand img { width: 40px; height: 38px; } .storyContent { padding: 25px 0 0; } .eyebrow { font-size: 9px; letter-spacing: .08em; } .statement { font-size: 36px; margin: 12px 0; } .statement br { display: none; } .intro, .paths, .storyFooter { display: none; } .main { padding: 16px 24px 24px; } .card { padding: 20px 0; } .card h1 { font-size: 36px; } .footer { margin: 0; } }
 @media (max-width: 350px) { .story { padding: 22px 20px; } .main { padding-inline: 20px; } .statement { font-size: 32px; } .card h1 { font-size: 34px; } .primary { font-size: 13px !important; gap: 8px; } .demoChoices button { padding-inline: 12px; } }
 
-:global([data-theme='dark']) .notice { background: var(--v2-surface); border-color: var(--app-line); color: #d5e6ff; }
+:global([data-theme='dark']) .notice { background: var(--surface-muted); border-color: var(--app-line); color: var(--app-ink); }
 .page :focus-visible { outline-color: var(--app-focus); }
 
 .story { background: var(--brand-soft); color: var(--app-ink); }.story .brand { color: var(--app-ink); }.story .brand img { background: var(--brand-strong); border-radius: 12px; padding: 4px; }
 .story .eyebrow,.story .statement em,.story .intro,.story .paths,.story .storyFooter { color: var(--app-ink); }.story .statement { font-family: var(--font-display); }.story .statement em { text-decoration: underline; text-decoration-color: var(--sun); }
-.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-strong); }.primary:hover { background: #AA392B; }
+.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-strong); }.primary:hover { background: var(--brand-hover); }
+
+/* Canela: textura tranquila y campos sin el azul del autorrelleno. */
+.story,.main { position: relative; isolation: isolate; }
+.story::before,.main::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--pattern-ink); opacity: var(--pattern-opacity); mask-image: var(--learning-pattern); mask-size: 440px 440px; mask-repeat: repeat; }
+.notice { background: var(--surface-muted); border-color: var(--line); color: var(--app-ink); }
+.page :is(input:not([type]),input[type='text'],input[type='email'],input[type='password'],input[type='search'],input[type='number'],input[type='tel'],input[type='date'],select,textarea) { background: var(--field); border-color: var(--control-border); color: var(--app-ink); }
+.page input:-webkit-autofill,.page input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px var(--field) inset; -webkit-text-fill-color: var(--app-ink); caret-color: var(--app-ink); }
+.loginError,:global([data-theme='dark']) .loginError { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-line); }
+
+.main::before { opacity: calc(var(--pattern-opacity) * .55); }

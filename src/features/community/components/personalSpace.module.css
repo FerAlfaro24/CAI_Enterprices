@@ -1,7 +1,7 @@
 .space { display: grid; gap: 28px; min-width: 0; color: var(--text); }
-.cover { position: relative; isolation: isolate; overflow: hidden; padding: clamp(26px, 5vw, 58px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--coral-soft); }
+.cover { position: relative; isolation: isolate; overflow: hidden; padding: clamp(26px, 5vw, 58px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel-welcome); }
 .coverImage { display: block; width: calc(100% + clamp(52px,10vw,116px)); max-width: none; height: clamp(160px,24vw,290px); object-fit: cover; margin: calc(-1 * clamp(26px,5vw,58px)) calc(-1 * clamp(26px,5vw,58px)) 28px; }
-.cover::before { content: ''; position: absolute; width: 300px; height: 300px; border: 55px solid var(--green-soft); border-radius: 43% 57% 60% 40%; right: -80px; top: -110px; z-index: -1; transform: rotate(22deg); }
+.cover::before { content: ''; position: absolute; width: 300px; height: 300px; border: 55px solid var(--orange-soft); border-radius: 43% 57% 60% 40%; right: -80px; top: -110px; z-index: -1; transform: rotate(22deg); }
 .coverStars { position: absolute; right: 8%; top: 32%; color: var(--v2-ink); font-size: 58px; opacity: .4; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .13em; }
 .cover .rank { display: inline-flex; margin-top: 18px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--sun); color: var(--on-accent); font-weight: 800; font-size: 14px; }
@@ -17,5 +17,5 @@
 .accountIntro { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .accountMenu { display: grid; gap: 10px; margin-top: 24px; }
 .accountMenu > button, .accountMenu > a { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 48px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--text); text-decoration: none; text-align: left; cursor: pointer; font: inherit; font-size: 14px; }
-.accountMenu .logout { background: var(--coral-soft); }
+.accountMenu .logout { background: var(--panel-welcome); }
 @media(max-width:600px) { .identity { align-items: flex-start; gap: 12px; }.identity > span { width: 52px; height: 52px; font-size: 18px; }.coverStars { font-size: 30px; right: 16px; top: 12px; } }

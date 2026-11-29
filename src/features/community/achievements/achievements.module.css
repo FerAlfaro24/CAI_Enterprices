@@ -539,8 +539,8 @@
 .connected .tabs button { text-transform:none; }.connected .tabs button { padding-inline:4px; }
 
 
-.achievements { --section-accent: var(--orange-strong); }
-.achievements .pageHeading { padding: clamp(26px,4vw,48px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--orange-soft); }
+.achievements { --section-accent: var(--brand-strong); }
+.achievements .pageHeading { padding: clamp(26px,4vw,48px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel-welcome); }
 .achievements .pageHeading h1 { font-family: var(--font-display); font-size: clamp(38px,5vw,66px); letter-spacing: -.05em; color: var(--text); }
 .achievements .pageHeading h1 em, .achievements .pageHeading .eyebrow { color: var(--text); }
 .achievements .shareCallout { background: var(--sun-soft); color: var(--text); border: 1px solid var(--line); border-radius: 24px; }
