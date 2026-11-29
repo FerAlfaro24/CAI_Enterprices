@@ -1,5 +1,7 @@
 # CAI — estado vigente
 
+**Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
+
 **Diseño v2 y reorganización 28-11:** `design/cai-v2-integracion-2026-11-28`, desde 1069a03, reúne temas claros/crepúsculo, Inicio social, Perfil compacto/Mi espacio independiente, Logros sin Comunidad, Galería unificada y Retos simplificados. [Entrega, pruebas y límites](DESIGN_V2_INTEGRATION.md). Respaldo anterior en `backup/diseno-actual-2026-11-28`/1069a03. No recrear estos bloques ni cambiar datos; Top, avatar/portada y apodo libre siguen pendientes.
 
 **Registro rediseñado28-11:** `design/cai-registration-2026-11-28`, desde7b59ec4; conserva opciones, tres pasos y acceso. Nueva composición CAI, ilustración CSS, tipografía/colores/pasos/tarjetas y móvil; Google, nacimiento y SPAM conservados. [Evidencia y continuidad](UI_REFINEMENTS_2026-11-28.md#rediseño-completo-del-registro). No repetir funciones ni migraciones.

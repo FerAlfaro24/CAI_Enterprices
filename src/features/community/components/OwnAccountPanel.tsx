@@ -5,6 +5,7 @@ import { useCommunityDialog } from '../useCommunityDialog'
 import { GoogleAccountLink } from '../../local-access/GoogleAccountLink'
 import { OwnProfileForm } from './OwnProfileForm'
 import { Avatar, CommunityIcon } from './ui'
+import { constellationProgress } from '../achievements/constellations'
 import c from '../community.module.css'
 import s from './personalSpace.module.css'
 
@@ -16,6 +17,7 @@ export function OwnAccountPanel({ connection, onClose, onOpenNotifications }: {
     <div className={c.dialogHeading}><div><span className={c.eyebrow}>TU CUENTA CAI</span><h2 id="own-account-title">Mi perfil</h2></div><button type="button" className={c.iconButton} aria-label="Cerrar perfil" disabled={connection.busy} onClick={onClose}><CommunityIcon name="close" /></button></div>
     <div className={c.profileBody}>
       <div className={c.profileIdentity}><Avatar member={connection.resolveMember(connection.user.publicId)} /><div><strong>{connection.user.displayName}</strong><p className={s.accountIntro}>Tu nombre visible y las opciones de tu cuenta.</p></div></div>
+      <p className={s.accountIntro}>✦ Rango {constellationProgress(connection.badges.grants).rank}</p>
       <OwnProfileForm connection={connection} />
       <div className={s.accountMenu}>
         <button type="button" onClick={() => { dispatch({ type: 'section', section: 'space' }); onClose() }}>Ver Mi espacio <span aria-hidden="true">↗</span></button>

@@ -3,6 +3,7 @@
 .cover::before { content: ''; position: absolute; width: 300px; height: 300px; border: 55px solid var(--green-soft); border-radius: 43% 57% 60% 40%; right: -80px; top: -110px; z-index: -1; transform: rotate(22deg); }
 .coverStars { position: absolute; right: 8%; top: 32%; color: var(--v2-ink); font-size: 58px; opacity: .4; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.cover .rank { display: inline-flex; margin-top: 18px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--sun); color: var(--on-accent); font-weight: 800; font-size: 14px; }
 .identity { display: flex; align-items: center; gap: 20px; margin-top: 24px; }
 .identity > span { width: 72px; height: 72px; font-size: 24px; flex-shrink: 0; border: 4px solid var(--paper); }
 .cover h1 { position: relative; margin: 0 0 10px; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.045em; overflow-wrap: anywhere; }

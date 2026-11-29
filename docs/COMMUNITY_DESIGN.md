@@ -1,5 +1,7 @@
 # Comunidad CAI: diseño e interacciones
 
+**Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
+
 **Dirección vigente28-11:** el titular autorizó renovar diseño y organización juntos según [DESIGN_BRIEF](DESIGN_BRIEF.md), con [decisiones recientes](UI_REFINEMENTS_2026-11-28.md). Lo siguiente conserva evidencia funcional/histórica; sus restricciones de composición y paleta están sustituidas. Respaldo1069a03 conservado.
 
 **Actualización vigente F5 — 24-11:** F5 aclara el ciclo de tres actividades de inglés, separa puntos diarios/acumulados, presenta aciertos/errores por actividad y facilita repaso privado. Se conservaron identidad CAI, banco, puntuación y celebraciones accesibles; no se creó Top. El diseño y las pruebas anteriores corresponden a sus versiones. [Entrega vigente](NEXT_STEPS.md#entrega-f5-retos-diarios-y-progreso-personal--24-11-2026).

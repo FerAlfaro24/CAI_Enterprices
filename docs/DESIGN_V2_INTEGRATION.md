@@ -1,5 +1,7 @@
 # CAI v2 — diseño y reorganización juntos
 
+**Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
+
 ## Continuidad y respaldo
 
 El titular autorizó la dirección de DESIGN_BRIEF y aprovecharla para reorganizar los apartados acordados. Rama de trabajo `design/cai-v2-integracion-2026-11-28`, desde `1069a03` de ops. Respaldo **anterior a cualquier cambio** publicado en `backup/diseno-actual-2026-11-28`, exactamente `1069a03`. ZIP de código independiente en `Entregables/CAI-codigo-diseno-anterior-1069a03.zip`, fuera de Git. No contiene base, credenciales o configuración privada: no confundirlo con respaldo de datos.

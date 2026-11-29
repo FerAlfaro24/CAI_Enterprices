@@ -5,6 +5,7 @@ import { HomeActivityStrip } from '../home/HomeActivityStrip'
 import { MySubmissions } from './ModerationPanel'
 import { SocialProfileContent } from './SocialProfileContent'
 import { Avatar } from './ui'
+import { constellationProgress } from '../achievements/constellations'
 import s from './personalSpace.module.css'
 
 export function PersonalSpace() {
@@ -17,6 +18,7 @@ export function PersonalSpace() {
       <div className={s.coverStars} aria-hidden="true">✦ · ✧</div>
       <span className={s.eyebrow}>{own ? 'ESTA ES TU HISTORIA' : 'HISTORIAS QUE NOS CONECTAN'}</span>
       <div className={s.identity}><Avatar member={member} /><div><h1 id="community-title" tabIndex={-1}>{own ? 'Mi espacio' : member.alias}</h1><p>{own ? `${member.alias} · Lo que aprendes, creas y compartes.` : 'Cada publicación es un pequeño paso de su historia.'}</p></div></div>
+      {own && <p className={s.rank}>✦ Rango {constellationProgress(connection.badges.grants).rank}</p>}
       {own && <button type="button" onClick={() => setProfileId(memberId)}>Mi perfil y cuenta ↗</button>}
     </header>
     <div className={s.collection}><SocialProfileContent memberId={memberId} connection={connection} onClose={() => {}} /></div>

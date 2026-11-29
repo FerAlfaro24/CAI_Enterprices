@@ -1,5 +1,7 @@
 # CAI — Brief de diseño visual (v2)
 
+**Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
+
 > Archivo para agentes. Para trabajo visual, leer este archivo, `docs/COMMUNITY_DESIGN.md` y las decisiones vigentes en `docs/UI_REFINEMENTS_2026-11-28.md`. Comprobar rama y cambios antes de editar.
 > No hace falta leer NEXT_STEPS, PROJECT_HISTORY ni los informes de despliegue.
 
@@ -29,15 +31,15 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
 ## 2. Reglas de color (lo más importante)
 
 - **Prohibido** usar azul marino/negro azulado como color de fondo dominante. Fondos claros y cálidos en
-  modo claro; "crepúsculo" índigo-violeta (no marino) en modo oscuro.
+  modo claro; noche gris verdosa (sin púrpura dominante) en modo oscuro.
 - **Ningún bloque grande de azul oscuro.** El azul fuerte solo para botones, enlaces y detalles.
-- Texto con **tinta índigo `--ink`**, no azul marino.
+- Texto con **tinta verde grisácea `--ink`**, no azul marino.
 - **Color por sección ("mundos")**: cada apartado tiene su par color fuerte + color suave, usados en la
   cabecera de página, chips, tarjetas destacadas y fondos de ilustración:
 
 | Sección | Color principal | Apoyo |
 |---|---|---|
-| Inicio | Azul cielo | Amarillo sol |
+| Inicio | Verde agua | Amarillo sol |
 | Logros | Naranja | Amarillo sol |
 | Galería | Turquesa | Coral |
 | Retos | Lila/violeta | Verde |
@@ -52,13 +54,17 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
 
 ```css
 :root {
+  --on-accent: #25423C;
+  --on-strong: #FFFFFF;
   color-scheme: light;
   /* Base */
   --canvas: #FFFBF3;        /* crema cálida, no blanco-azulado */
   --surface: #FFFFFF;
-  --ink: #2B2A4C;           /* tinta índigo */
-  --muted: #5B5A7E;
+  --ink: #25423C;           /* tinta índigo */
+  --muted: #486056;
   --line: #ECE6D8;
+
+  --brand: #28D5BC; --brand-soft: #D4F8EE; --brand-strong: #087F70;
 
   /* Paleta viva: cada color con 3 variantes */
   --sky-soft: #DDF0FF;   --sky: #2B8CFF;    --sky-strong: #0F66D1;
@@ -89,20 +95,26 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
   --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-hero: 900ms;
 }
 
-/* Modo oscuro = "crepúsculo": más claro y violáceo, NO marino */
+/* Modo noche: gris verdoso, superficies suaves y acentos vivos. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #2A2652;
-  --surface: #38336B;
-  --ink: #F6F4FF;
-  --muted: #C9C4EE;
-  --line: #4A4580;
+  --canvas: #263D3A;
+  --surface: #34504B;
+  --ink: #F2FFF8;
+  --muted: #D4E8DF;
+  --line: #58756C;
+  --brand-soft: rgb(40 213 188 / .17);
   /* Los colores vivos se mantienen; los -soft pasan a fondos translúcidos */
   --sky-soft: rgb(43 140 255 / .22);   --sun-soft: rgb(255 201 60 / .20);
   --orange-soft: rgb(255 138 61 / .22); --green-soft: rgb(60 203 127 / .20);
   --lilac-soft: rgb(167 139 250 / .24); --turq-soft: rgb(25 195 200 / .20);
   --coral-soft: rgb(255 122 102 / .22);
 }
+
+:root { --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink); --v2-muted: var(--muted); --v2-line: var(--line); --link-ink: #087F70; --focus-ring: #087F70; }
+:root[data-theme='dark'] { --link-ink: #8DF3D7; --focus-ring: #FFC93C; }
+h1, h2, h3 { font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 ```
 
 Valores orientativos del documento original; comprobar las combinaciones reales, especialmente las superficies compuestas del modo oscuro. Usar --on-accent (tinta fija oscura) sobre colores brillantes y --on-strong sobre variantes fuertes; no usar --ink del tema oscuro en amarillo/naranja brillantes. La tabla original siguiente NO constituye una verificación de la implementación:

@@ -1,3 +1,7 @@
+## Ajuste visual posterior vigente
+
+Leer docs/AQUA_CONSTELLATIONS.md. El titular sustituyó azul principal/púrpura dominante por verde agua/noche gris verdosa. Constelaciones 3/5/5/5 y rangos implementados sobre concesiones existentes; no volver a la muestra de seis ni al catálogo futuro visible. Premios manuales de coordinación, sin canje automático.
+
 ## Trabajo visual vigente — 28-11-2026
 
 **Entrega v2:** leer docs/DESIGN_V2_INTEGRATION.md para la implementación, evidencia y límites actuales. Inicio/Perfil-Mi espacio/Logros/Galería/Retos ya reorganizados en esta rama; no recrear por leer planes anteriores. Avatar/portada/apodo libre y Top NO implementados todavía. Respaldo 1069a03 preservado.

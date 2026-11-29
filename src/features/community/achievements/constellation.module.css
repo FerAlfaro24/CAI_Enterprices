@@ -13,4 +13,19 @@
 .map li[data-earned='false'] .sticker { filter: grayscale(1); }
 .map strong { max-width: 160px; font-size: 13px; overflow-wrap: anywhere; }
 .state { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.constellation { background: var(--brand-soft); }
+.constellation h2 { display: flex; align-items: center; gap: 12px; }
+.counter { display: grid; place-content: center; flex-shrink: 0; min-width: 96px; height: 96px; border-radius: 28px; background: var(--sun); color: var(--on-accent); text-align: center; font-size: 36px; }
+.counter small { font-size: 11px; }
+.constellation > progress { width: 100%; height: 12px; margin-top: 24px; accent-color: var(--brand-strong); }
+.constellation > progress { appearance: none; display: block; border: 0; border-radius: 999px; overflow: hidden; background: var(--paper); }
+.constellation > progress::-webkit-progress-bar { background: var(--paper); border-radius: 999px; }
+.constellation > progress::-webkit-progress-value { background: var(--brand-strong); border-radius: 999px; }
+.constellation > progress::-moz-progress-bar { background: var(--brand-strong); border-radius: 999px; }
+.map details { width: 100%; max-width: 240px; font-size: 12px; }
+.map summary { display: grid; align-items: center; min-height: 44px; color: var(--primary); cursor: pointer; font-weight: 700; }
+.map details p { font-size: 13px; }
+.constellation footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--muted); }
+@media(max-width:500px) { .constellation header { flex-direction: column; }.counter { min-width: 0; width: fit-content; height: auto; padding: 12px 20px; }.map ol { gap: 24px 12px; } }
+@media(max-width:500px) { .map li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media(max-width:500px) { .map ol { grid-template-columns: repeat(2,minmax(0,1fr)); }.map > svg { display: none; }.sticker { width: 70px; height: 70px; } }

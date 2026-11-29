@@ -1,5 +1,7 @@
 # Ajustes de interfaz acordados — 28-11-2026
 
+**Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
+
 **Integración vigente:** [Diseño v2 y reorganización](DESIGN_V2_INTEGRATION.md). Inicio, Perfil/Mi espacio, Logros, Galería y presentación de Retos ahora se trabajan juntos. Los pendientes históricos siguientes no significan que haya que repetir esos cambios; carga de avatar/portada, apodo libre y reglas del Top conservan su estado pendiente.
 
 ## Primera entrega: puntos1–3
