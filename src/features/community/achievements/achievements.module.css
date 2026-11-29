@@ -4,9 +4,9 @@
 .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--primary); font-size: 12px; font-weight: 800; line-height: 1.4; }
 .pageHeading h1 { font-weight: 800; color: var(--navy); scroll-margin-top: 145px; }
 .pageHeading > div > p { color: var(--muted); font-size: 16px; }
-.shareCallout { min-height: 109px; background: #0a1f4d; color: white; }
+.shareCallout { min-height: 109px; background: var(--v2-surface); color: white; }
 .shareCallout h2 { font-size: 18px; font-weight: 800; line-height: 1.3; }
-.shareCallout button { display: inline-flex; align-items: center; gap: 8px; min-width: 190px; padding: 8px 12px; border: 0; border-radius: 25px; background: #ffcd1f; color: #0a1f4d; font-weight: 800; }
+.shareCallout button { display: inline-flex; align-items: center; gap: 8px; min-width: 190px; padding: 8px 12px; border: 0; border-radius: 25px; background: var(--sun); color: var(--v2-ink); font-weight: 800; }
 .shareCallout button:hover { background: #ffe38a; }
 .tabs { display: flex; flex-wrap: wrap; min-height: 57px; }
 .tabs button { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-start; border: 0; color: var(--navy); font-size: 13px; font-weight: 800; text-transform: uppercase; }
@@ -46,8 +46,8 @@
 .primaryButton:disabled, .secondaryButton:disabled { box-shadow: none; cursor: default; }
 .primaryButton:disabled, .shareButton:disabled { opacity: .55; }
 .requestActions .primaryButton { min-width: 207px; }
-.requestPreview { min-width: 0; background: #0a1f4d; color: white; }
-.yellowTag { display: inline-flex; align-items: center; background: #ffcd1f; color: #0a1f4d; line-height: 1.4; font-weight: 800; }
+.requestPreview { min-width: 0; background: var(--v2-surface); color: white; }
+.yellowTag { display: inline-flex; align-items: center; background: var(--sun); color: var(--v2-ink); line-height: 1.4; font-weight: 800; }
 .previewIcon { display: grid; place-items: center; font-size: 45px; }
 .requestPreview h2 { font-weight: 800; line-height: 1.2; }
 .requestPreview > p { color: #dbe7ff; font-size: 14px; line-height: 1.6; }
@@ -82,7 +82,7 @@
 .catalogIdentity h3 { color: var(--navy); font-weight: 800; }
 .catalogIdentity p { color: var(--muted); }
 .catalogCard > small { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
-.catalogCard > progress { display: block; width: 100%; height: 8px; margin-top: 10px; accent-color: #1f56d6; }
+.catalogCard > progress { display: block; width: 100%; height: 8px; margin-top: 10px; accent-color: var(--sky-strong); }
 .catalogCard > .status { margin-bottom: 6px; }
 .earnedCard, .catalogCard { border: 1px solid var(--line); border-radius: var(--radius-card); background: linear-gradient(145deg,var(--surface-sheen),transparent 55%),var(--paper); box-shadow: var(--shadow-rest); transition: box-shadow var(--duration-ui) var(--ease-ui), border-color var(--duration-ui); }
 .earnedCard:focus-within, .catalogCard:focus-within { border-color: var(--border-interactive); box-shadow: var(--shadow-lift); }
@@ -146,9 +146,9 @@
 .heroAuthor strong { font-size: 14px; }
 .heroAuthor small { display: block; color: #e1eaff; font-size: 12px; margin-top: 3px; }
 .heroAuthor > button:last-child { display: inline-flex; align-items: center; padding: 10px 12px; border: 0; background: white; color: #1745b2; font-size: 12px; font-weight: 800; }
-.heroAuthor button:focus-visible { outline-color: #ffcd1f; }
-.recognitionArt { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; color: #0a1f4d; }
-.recognitionArt > div { min-width: 0; padding: 18px; border-radius: 22px; background: #ffcd1f; }
+.heroAuthor button:focus-visible { outline-color: var(--sun); }
+.recognitionArt { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; color: var(--v2-ink); }
+.recognitionArt > div { min-width: 0; padding: 18px; border-radius: 22px; background: var(--sun); }
 .recognitionArt > div:first-child { grid-row: span 2; background: #92b9fa; }
 .recognitionArt > div:last-child { background: #dceaff; }
 .recognitionArt span { display: block; margin-bottom: 12px; font-size: 31px; line-height: 1.3; }
@@ -266,7 +266,7 @@
 .pageHeading h1 { font-size: clamp(36px, 3.5vw, 49px); line-height: 1.05; letter-spacing: -1.8px; margin: 12px 0; }
 .pageHeading h1 em { color: var(--primary); font-style: normal; }
 .eyebrow { letter-spacing: 1.3px; }
-.shareCallout { border-radius: 12px; padding: 20px; border-top: 4px solid #ffcd1f; }
+.shareCallout { border-radius: 12px; padding: 20px; border-top: 4px solid var(--sun); }
 .shareCallout button { min-height: 44px; width: 100%; margin-top: 14px; font-size: 13px; }
 .tabs { padding: 0; gap: 24px; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; margin: 28px 0 22px; }
 .tabs button { border-radius: 0; min-height: 52px; min-width: 180px; padding: 12px 4px; background: transparent; border-bottom: 3px solid transparent; }
@@ -308,8 +308,8 @@
 .requestPreview h2 { font-size: 30px; letter-spacing: -.7px; }
 .requestPreview > p { margin-top: 8px; }
 .previewState { border-radius: 6px; margin-top: 16px; }
-.earnedCard { position: relative; padding: 20px; border-radius: 12px; border-top: 4px solid #1f56d6; background: var(--paper); }
-.earnedCard[data-source='cai'] { border-top-color: #ffcd1f; }
+.earnedCard { position: relative; padding: 20px; border-radius: 12px; border-top: 4px solid var(--sky-strong); background: var(--paper); }
+.earnedCard[data-source='cai'] { border-top-color: var(--sun); }
 .badgeType { font-size: 10px; letter-spacing: 1px; color: var(--text-secondary); font-weight: 800; }
 .earnedCard h3 { font-size: 21px; letter-spacing: -.6px; }
 .earnedCard > p { line-height: 1.5; }
@@ -337,18 +337,18 @@
 .publicBadgeTitle strong { font-size: 17px; letter-spacing: -.3px; }
 .publicBadge > p { font-size: 13px; line-height: 1.5; }
 .publicBadge > small { display: block; line-height: 1.5; }
-.recognitionHero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 0; margin-top: 28px; border-radius: 12px; background: #0a1f4d; }
+.recognitionHero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 0; margin-top: 28px; border-radius: 12px; background: var(--v2-surface); }
 .recognitionCopy { padding: 32px; }
 .recognitionCopy > h2 { font-size: 39px; line-height: 1.04; letter-spacing: -1.2px; margin: 18px 0 14px; }
-.recognitionCopy > h2 svg { color: #ffcd1f; }
+.recognitionCopy > h2 svg { color: var(--sun); }
 .recognitionCopy > p { line-height: 1.6; }
 .heroAuthor { flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .heroAuthor > button:last-child { justify-content: space-between; gap: 12px; min-height: 44px; min-width: 156px; margin-left: 0; border-radius: 6px; }
-.recognitionArt { display: flex; flex-direction: column; justify-content: center; padding: 18px; gap: 6px; min-height: 0; background: #1f56d6; }
+.recognitionArt { display: flex; flex-direction: column; justify-content: center; padding: 18px; gap: 6px; min-height: 0; background: var(--sky-strong); }
 .recognitionArt img { display: block; width: 100%; height: auto; object-fit: contain; }
 .recognitionArt > span { display: block; margin: 0; color: #edf3ff; font-size: 10px; letter-spacing: .6px; text-align: center; }
 .storyCard { padding: 18px; border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 10px; background: var(--paper); }
-.storyCard:nth-child(2) { border-top-color: #ffcd1f; }
+.storyCard:nth-child(2) { border-top-color: var(--sun); }
 .storyCard:nth-child(3) { border-top-color: #5cc7aa; }
 .storyCard > header { gap: 8px; }
 .storyCard time { font-size: 11px; }
@@ -362,7 +362,7 @@
 .distinctions article { padding: 20px 16px; gap: 14px; border: 1px solid var(--line); border-radius: 10px; }
 .distinctions .badgeIcon[data-illustrated] { width: 72px; height: 72px; }
 .distinctions h3 { font-size: 21px; letter-spacing: -.5px; }
-.unlockNotice { position: fixed; bottom: 24px; left: 50%; translate: -50% 0; z-index: 70; display: flex; align-items: center; gap: 12px; width: min(480px, calc(100% - 24px)); padding: 14px; border: 1px solid var(--line); border-top: 4px solid #ffcd1f; border-radius: 12px; background: var(--paper); color: var(--text); box-shadow: var(--shadow-dialog); }
+.unlockNotice { position: fixed; bottom: 24px; left: 50%; translate: -50% 0; z-index: 70; display: flex; align-items: center; gap: 12px; width: min(480px, calc(100% - 24px)); padding: 14px; border: 1px solid var(--line); border-top: 4px solid var(--sun); border-radius: 12px; background: var(--paper); color: var(--text); box-shadow: var(--shadow-dialog); }
 .unlockArtwork { display: block; width: 64px; height: 64px; }
 .unlockNotice > div:nth-child(2) { flex: 1; min-width: 0; }
 .unlockNotice strong, .unlockNotice small, .unlockNotice span:not(.unlockArtwork) { display: block; }
@@ -525,7 +525,7 @@
 .celebrationArtwork { display:block; width:150px; height:150px; filter:drop-shadow(0 9px 12px #a47a1430); }.celebrationArtwork img { display:block; width:100%; height:100%; object-fit:contain; }
 .celebrationLabel { color:var(--primary); font-weight:800; font-size:14px; }.celebrationDialog h2 { margin:10px 0 12px; font-size:34px; line-height:1.1; letter-spacing:-1px; }.celebrationDialog p { font-size:14px; line-height:1.65; color:var(--text-secondary); }.celebrationDialog .celebrationLabel { color:var(--primary); }
 .celebrationDialog .celebrationPrivacy { display:flex; justify-content:center; gap:7px; margin-top:18px; font-size:11px; }.celebrationPrivacy svg { flex:none; margin-top:2px; }
-.celebrationActions { display:grid; gap:10px; margin-top:24px; }.celebrationActions button { min-height:48px; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--primary); font-size:13px; font-weight:750; }.celebrationActions button:first-child { background:#ffcd1f; color:#102552; border-color:#cfaa23; box-shadow:0 4px 0 #cfaa23; }.celebrationActions button:last-child { display:flex; align-items:center; justify-content:center; gap:8px; }
+.celebrationActions { display:grid; gap:10px; margin-top:24px; }.celebrationActions button { min-height:48px; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--primary); font-size:13px; font-weight:750; }.celebrationActions button:first-child { background:var(--sun); color:var(--v2-ink); border-color:#cfaa23; box-shadow:0 4px 0 #cfaa23; }.celebrationActions button:last-child { display:flex; align-items:center; justify-content:center; gap:8px; }
 @media(max-width:480px) { .celebrationDialog { padding:26px 20px; }.celebrationMedal { width:150px; height:150px; margin:18px auto 10px; }.celebrationArtwork { width:126px; height:126px; }.celebrationDialog h2 { font-size:29px; } }
 
 .celebrationDialog h2 { font-weight:850; }
@@ -537,3 +537,17 @@
 @media(max-width:650px) { .connected .pageHeading h1 { font-size:36px; }.connected .pageHeading { gap:18px; }.connected .shareCallout { padding:16px;min-height:0; }.connected .shareCallout h2 { font-size:16px; }.connected .tabs { margin-block:18px; }.connected .tabs button { font-size:13px; }.connected .stats { gap:10px; }.connected .stats strong { font-size:26px; }.connected .stats>div>div>span { font-size:13px; } }
 
 .connected .tabs button { text-transform:none; }.connected .tabs button { padding-inline:4px; }
+
+
+.achievements { --section-accent: var(--orange-strong); }
+.achievements .pageHeading { padding: clamp(26px,4vw,48px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--orange-soft); }
+.achievements .pageHeading h1 { font-family: var(--font-display); font-size: clamp(38px,5vw,66px); letter-spacing: -.05em; color: var(--text); }
+.achievements .pageHeading h1 em, .achievements .pageHeading .eyebrow { color: var(--text); }
+.achievements .shareCallout { background: var(--sun-soft); color: var(--text); border: 1px solid var(--line); border-radius: 24px; }
+.achievements .shareCallout h2 { color: var(--text); font-family: var(--font-display); }
+.achievements .shareCallout button { background: var(--sun); color: var(--on-accent); box-shadow: var(--edge); border-radius: 14px; }
+.achievements .tabs { margin-top: 26px; border: 0; gap: 10px; }
+.achievements .tabs button { min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper); color: var(--text); padding: 11px 20px; }
+.achievements .tabs [aria-selected='true'] { background: var(--orange-soft); color: var(--text); border-color: var(--orange); box-shadow: none; }
+.achievements .earnedCard { border-radius: 24px; background: var(--paper); }
+.achievements .badgeIcon { border: 4px solid #fff; border-radius: 24px; box-shadow: var(--shadow-2); transform: rotate(-4deg); }
