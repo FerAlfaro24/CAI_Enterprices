@@ -1,3 +1,7 @@
+## Top de Retos — decisión vigente y entrega nueva
+
+Leer docs/CHALLENGE_LEADERBOARDS.md. El titular autorizó Top semanal en Inicio, mensual predeterminado y global en Retos: diez participantes, podio de tres, empates con puesto compartido, puntos oficiales existentes y calendario CDMX. Implementación comprobada en feat/cai-top-retos-2026-11-28 desde fb76111; integración al piloto en ops/cai-railway-pilot-2026-11-25, sin migración (esquema25). Solo se amplía la visibilidad de la suma de puntos del Top: respuestas/aciertos/rachas/datos personales siguen privados. Premios/descuentos fuera de la aplicación. Las menciones históricas a Top sin autorización o pendiente de reglas quedan sustituidas. No recrear perfiles/rangos ni repetir permisos, migraciones o envíos. Ver el cierre de publicación y sus límites en la guía.
+
 ## Perfiles y rangos celestes — publicados
 
 Leer docs/CELESTIAL_PROFILES.md. Continuar en ops/cai-railway-pilot-2026-11-25, esquema25; foto/portada/apodo, rango de compañeros y celebraciones implementados y publicados en3f713e0. Autorización expresa recibida, migración24→25 con respaldo como precondición del arranque y ready25 comprobado. Se retiran los dos ENV temporales del Dockerfile en este cierre; no repetir actualización ni pedir la misma autorización. No abrir el panel privado Railway bloqueado por revisión automática ni extraer su sesión. Premios/descuentos fuera de la aplicación. Rangos Destello → Estrella → Constelación → Galaxia → Universo. Las menciones anteriores a pendientes de fotos/esquema24 son históricas y no justifican rehacerlo. Ver límites de comprobación en la guía.
@@ -12,7 +16,7 @@ Leer docs/AQUA_CONSTELLATIONS.md. El titular sustituyó azul principal/púrpura 
 
 ## Trabajo visual vigente — 28-11-2026
 
-**Entrega v2:** leer docs/DESIGN_V2_INTEGRATION.md para la implementación, evidencia y límites actuales. Inicio/Perfil-Mi espacio/Logros/Galería/Retos ya reorganizados en esta rama; no recrear por leer planes anteriores. Avatar/portada/apodo libre y Top NO implementados todavía. Respaldo 1069a03 preservado.
+**Entrega v2 histórica:** leer docs/DESIGN_V2_INTEGRATION.md para esa entrega. Inicio/Perfil-Mi espacio/Logros/Galería/Retos ya reorganizados; no recrear por leer planes anteriores. Avatar/portada/apodo y Top quedaron resueltos después, según los encabezados vigentes. Respaldo 1069a03 preservado.
 
 Para diseño, leer docs/DESIGN_BRIEF.md, las decisiones actuales de docs/UI_REFINEMENTS_2026-11-28.md y la parte funcional pertinente de docs/COMMUNITY_DESIGN.md. Los informes visuales históricos no limitan esta renovación. No es necesario releer todos los informes de operación para cada ajuste CSS; sí comprobar rama/cambios y conservar seguridad, accesibilidad, privacidad, pruebas y datos.
 

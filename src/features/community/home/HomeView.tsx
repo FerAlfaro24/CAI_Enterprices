@@ -14,6 +14,7 @@ import { HomeHero } from './HomeHero'
 import { HomeFeedFilters } from './HomeFeedFilters'
 import { HomeChallengePreview, HomeRecognition, HomeWelcome } from './HomeCommunityPanels'
 import { PinnedNotices } from './PinnedNotices'
+import { ChallengeLeaderboard } from '../challenges/ChallengeLeaderboard'
 import { homeInitialPostCount, homePageSize } from './data'
 import s from './home.module.css'
 
@@ -62,7 +63,7 @@ export function HomeView() {
         <div className={s.feedBottom}>{visibleCount < posts.length ? <button type="button" className={s.loadMore} onClick={loadMore}>Ver más historias <span>{showing.length} de {posts.length}</span><CommunityIcon name="arrow" size={16} /></button> : <p>Ya conoces todas estas historias. Gracias por celebrar el camino.</p>}</div>
       </section>
       <div className={s.welcomeArea}><HomeWelcome /></div>
-      <div className={s.recognitionArea}><HomeRecognition /></div>
+      <div className={s.recognitionArea}>{connection ? <ChallengeLeaderboard connection={connection} compact /> : <HomeRecognition />}</div>
     </div>
     <RecentAlbums/>
     {composerOpen && <Composer onClose={() => setComposerOpen(false)} />}

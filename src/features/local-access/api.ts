@@ -196,3 +196,5 @@ export const accountEmailApi = {
  status: (id:string) => call<{enabled:boolean;delivery:import('../../../server/contracts').AccountEmailStatus|null}>(`/students/${id}/access-email`),
  resend: (student:LocalStudent) => call<{enabled:boolean;delivery:import('../../../server/contracts').AccountEmailStatus|null}>(`/students/${student.id}/access-email`,'POST',{revision:student.revision}),
 }
+
+export const leaderboardsApi = { get: () => call<import('../../../server/contracts').LeaderboardsSnapshot>('/student/leaderboards') }
