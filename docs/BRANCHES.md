@@ -1,3 +1,5 @@
+**Comunidad de ejemplo autorizada29-11:** diez personas ficticias con retratos,25 publicaciones,34 logros,3 álbumes y Top variado para revisar el diseño. El titular pidió cargarlas en el piloto actual conservando alumnos reales. [Origen, carga única con respaldo, pruebas y retirada selectiva](EXAMPLE_COMMUNITY.md). Rama feat/cai-comunidad-poblada-2026-11-29 desde8b56ad3; destino ops, esquema25 sin migración. No son bots activos ni cuentas de acceso. No recrear el conjunto ni trasladarlo a otra base por iniciativa propia. Estado de publicación en la guía.
+
 # CAI — inventario de ramas
 
 **Identidad visual vigente29-11: [CAI Canela](CINNAMON_DESIGN.md).** Rojo canela, fondos arena/crema tostada, mostaza/naranja y acentos oliva/ciruela; oscuro café/grafito más claro y patrón original sutil. Sustituye las paletas anteriores y el color dominante por apartado. Rama `design/cai-canela-otono-2026-11-29`, desde `9d90bae`; respaldo `backup/cai-antes-canela-2026-11-29`. Funciones, datos, privacidad, esquema25 y contenido oficial conservados. Pruebas y publicación en la guía; no repetir funcionalidades o migraciones.

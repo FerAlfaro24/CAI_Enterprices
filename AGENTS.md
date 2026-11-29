@@ -1,3 +1,5 @@
+**Comunidad de ejemplo autorizada29-11:** diez personas ficticias con retratos,25 publicaciones,34 logros,3 álbumes y Top variado para revisar el diseño. El titular pidió cargarlas en el piloto actual conservando alumnos reales. [Origen, carga única con respaldo, pruebas y retirada selectiva](docs/EXAMPLE_COMMUNITY.md). Rama feat/cai-comunidad-poblada-2026-11-29 desde8b56ad3; destino ops, esquema25 sin migración. No son bots activos ni cuentas de acceso. No recrear el conjunto ni trasladarlo a otra base por iniciativa propia. Estado de publicación en la guía.
+
 ## Identidad visual Canela — prioridad vigente29-11
 
 Publicada en ops/cai-railway-pilot-2026-11-25:2ec4bcb/PR50, despliegue success y colores/patrón hospedados comprobados; esquema25. Respaldo remoto9d90bae. El modo oscuro anterior y la paleta por apartados son antecedentes, no la dirección vigente. No reiniciar QA ni repetir Google/correos para revisar colores.
