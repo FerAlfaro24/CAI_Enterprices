@@ -12,6 +12,7 @@ import { studentAccounts } from './student-accounts.ts'
 import { googleAccounts, type GoogleOptions } from './google-auth.ts'
 import { publications, validatePublication } from './publications.ts'
 import { notices } from './notices.ts'
+import { welcomes } from './welcomes.ts'
 import { administration } from './administration.ts'
 import { contactRepository, validateContact } from './contact.ts'
 import { galleryRepository } from './gallery.ts'
@@ -72,6 +73,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   const posts = publications(db)
   const institutional = institutionalPosts(db)
   const mail = notices(db)
+  const greetings = welcomes(db)
   const config = administration(db)
   const contacts = contactRepository(db)
   const gallery = galleryRepository(db)
@@ -353,6 +355,12 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
         return json(response, 200, { ok: true })
       }
       if (path === '/api/local/student/group' && method === 'GET') return json(response, 200, { members: studentAuth.group(user) })
+      if(path==='/api/local/student/welcomes'&&method==='GET')return json(response,200,{sent:greetings.sent(user)})
+      const welcome=path.match(/^\/api\/local\/student\/members\/([a-f0-9-]{36})\/welcome$/)
+      if(welcome&&method==='POST'){
+        limit(`welcome:${user.id}`,30,60*60_000)
+        return json(response,200,greetings.send(user,welcome[1]!,await protectedBody()))
+      }
       if (path === '/api/local/student/posts' && method === 'GET') return json(response, 200, { demonstration:options.demonstration===true, posts: posts.feed(user).map(post=>({...post,commentCount:comments.count(post.id)})), mine: posts.mine(user) })
       const conversation=path.match(/^\/api\/local\/student\/posts\/(PUB-\d+)\/comments(\/mine)?$/)
       if(conversation&&method==='GET')return json(response,200,conversation[2]?comments.mine(user,conversation[1]!,commentCursor(url.searchParams.get('before'))):comments.list(user,conversation[1]!,commentCursor(url.searchParams.get('before'))))

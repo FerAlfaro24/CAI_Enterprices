@@ -121,6 +121,8 @@ async function noticeBatches(path:string,ids:number[],confirmation=false) {
   for(let offset=0;offset<ids.length;offset+=500)await call(path,'POST',{ids:ids.slice(offset,offset+500),...(confirmation?{confirmed:true}:{})})
 }
 export const studentApi = {
+  welcomes:()=>call<{sent:string[]}>('/student/welcomes'),
+  welcome:(memberId:string)=>call<{sent:boolean}>(`/student/members/${encodeURIComponent(memberId)}/welcome`,'POST',{}),
   react: (postId: string, reaction: import('../../../server/contracts').ReactionKind | null, revision: number, key: string) => call(`/student/posts/${postId}/reaction`, 'PATCH', { reaction, revision }, { 'Idempotency-Key': key }),
   profile: () => call<{ profile: import('../../../server/contracts').StudentProfile }>('/student/profile'),
   updateProfile: (draft: import('../../../server/contracts').StudentProfileDraft) => call<{ profile: import('../../../server/contracts').StudentProfile }>('/student/profile', 'PATCH', draft),

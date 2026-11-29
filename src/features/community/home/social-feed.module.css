@@ -28,3 +28,10 @@
 .category[data-kind='experience'],.category[data-kind='gallery'] { background: var(--turq-soft); }
 .category[data-kind='announcement'] { background: var(--sun-soft); }
 .photo { border-radius: 20px; overflow: hidden; }
+
+/* A compact social card: readable message beside its photograph on desktop. */
+.post,.post:first-child {padding:22px;border-radius:24px;box-shadow:none}
+.post h3 {font-size:25px;margin-top:14px;line-height:1.15}.body {font-size:14px;line-height:1.6;margin:0;overflow-wrap:anywhere}.author strong {font-size:13px}.author p {font-size:10px}.category {font-size:9px;padding:5px 9px}.actions {margin-top:18px;gap:6px}.comments {font-size:11px}
+.withPhoto {display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,36%);column-gap:20px;align-content:start}.withPhoto>.author,.withPhoto>h3,.withPhoto>.body,.withPhoto>.more,.withPhoto>aside {grid-column:1}.withPhoto>.photo {grid-column:2;grid-row:1/span 5;align-self:stretch;min-height:195px;max-height:300px;margin:0;border-radius:18px}.withPhoto>.photo>img {height:100%;width:100%;object-fit:contain;position:absolute;inset:0;background:var(--surface-muted)}.withPhoto>.actions {grid-column:1/-1}.withPhoto>.author .category {display:none}
+@media(max-width:1000px) and (min-width:701px){.post,.post:first-child {padding:20px}.withPhoto {grid-template-columns:1fr}.withPhoto>.photo {grid-column:1;grid-row:auto;aspect-ratio:1.65;margin-top:15px}.withPhoto>.author .category {display:block}.post h3 {font-size:24px}}
+@media(max-width:560px){.post,.post:first-child {padding:20px}.withPhoto {display:block}.withPhoto>.photo {aspect-ratio:1.4;min-height:0;max-height:none;margin-top:15px}.withPhoto>.author .category {display:block}.post h3 {font-size:24px}.body {font-size:15px}.actions {display:flex}.author p {font-size:10px}.comments {font-size:12px}}

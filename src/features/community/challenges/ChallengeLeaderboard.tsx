@@ -41,6 +41,7 @@ export function ChallengeLeaderboard({ connection, compact = false }: { connecti
   const { data, loading, error, refresh } = useLeaderboards(connection)
   const window = data?.[period], me = connection.user.publicId
   const inTop = window?.entries.some(entry => entry.member.id === me)
+  const RowContainer = compact ? 'details' : 'div'
   return <section id={compact ? undefined : 'challenge-leaderboards'} className={`${s.board} ${compact ? s.compact : ''}`} aria-labelledby={id + '-title'}>
     <header className={s.heading}><div><span className={s.kicker}><Trophy size={15} /> {compact ? 'UNA NUEVA OPORTUNIDAD CADA LUNES' : 'EL TOP DE RETOS'}</span><h2 id={id + '-title'}>{titles[period]}<span aria-hidden="true"> ✦</span></h2><p>{compact ? 'Tres preguntas al día. Muchas formas de llegar lejos.' : period === 'global' ? 'La constancia de siempre también merece su lugar.' : 'Un pequeño esfuerzo cada día puede llevarte muy alto.'}</p></div><span className={s.headingArt} aria-hidden="true"><Trophy size={48} /></span></header>
     {!compact && <div className={s.tabs} role="tablist" aria-label="Periodo de la clasificación" onKeyDown={event => {
@@ -55,11 +56,11 @@ export function ChallengeLeaderboard({ connection, compact = false }: { connecti
       {loading && !data && <p className={s.loading} role="status">Preparando el Top…</p>}
       {window && <>
         <div className={s.periodLine}><span>{periodLabel(window)}</span><span>{window.participants} {window.participants === 1 ? 'participante' : 'participantes'}</span></div>
-        {window.entries.length ? <><Podium key={period} entries={window.entries.slice(0, 3)} owner={me} /><ol className={s.rows} start={4} aria-label="Resto del Top 10">{window.entries.slice(3).map(entry => <li key={entry.member.id} value={entry.rank} data-me={entry.member.id === me} data-leaderboard-member={entry.member.id}>
+        {window.entries.length ? <><Podium key={period} entries={window.entries.slice(0, 3)} owner={me} /><RowContainer className={s.rankList}>{compact && <summary>Ver Top 10 <span aria-hidden="true">＋</span></summary>}<ol className={s.rows} start={4} aria-label="Resto del Top 10">{window.entries.slice(3).map(entry => <li key={entry.member.id} value={entry.rank} data-me={entry.member.id === me} data-leaderboard-member={entry.member.id}>
           <span className={s.place}>#{entry.rank}</span><MemberLink member={publicMember(entry.member)} avatar small />
           <div className={s.rowIdentity}><strong><MemberLink member={publicMember(entry.member)} /></strong><small>{entry.member.id === me ? 'Tú · ' : ''}{entry.tied ? 'Puesto compartido' : 'Sigue sumando'}</small><span className={s.scoreTrack} aria-hidden="true"><span style={{ width: `${Math.max(4, entry.points / window.entries[0]!.points * 100)}%` }} /></span></div>
           <b className={s.points}>{entry.points.toLocaleString('es-MX')}<small>pts</small></b>
-        </li>)}</ol></> : <div className={s.empty}><span aria-hidden="true">✦</span><h3>El primer paso puede ser tuyo.</h3><p>Todavía no hay puntos en este periodo. Responde un reto para empezar.</p></div>}
+        </li>)}</ol></RowContainer></> : <div className={s.empty}><span aria-hidden="true">✦</span><h3>El primer paso puede ser tuyo.</h3><p>Todavía no hay puntos en este periodo. Responde un reto para empezar.</p></div>}
         <aside className={s.myPlace} aria-label="Mi lugar en la clasificación"><TrendingUp size={24} aria-hidden="true" /><div><strong>{window.me.rank === null ? 'Tu próximo punto empieza hoy' : inTop ? '¡Estás en el Top 10!' : `Tu lugar: #${window.me.rank}`}</strong><p>{window.me.points.toLocaleString('es-MX')} puntos {period === 'week' ? 'esta semana' : period === 'month' ? 'este mes' : 'acumulados'} · {window.me.rank === null ? 'Cada intento cuenta.' : 'Tu constancia se nota.'}</p></div></aside>
       </>}
     </div>

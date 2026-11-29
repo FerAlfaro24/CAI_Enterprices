@@ -19,7 +19,7 @@ export function ConnectedPostCard({ post }: { post: Post }) {
   const open = (comments = false) => setDetail({ postId: post.id, comments })
   const abbreviated = post.body.length > 280
   const text = abbreviated ? post.body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : post.body
-  return <article className={s.post} id={`editorial-${post.id}`} aria-labelledby={`${id}-title`} data-social-post="true">
+  return <article className={`${s.post} ${post.photos.length ? s.withPhoto : ''}`} id={`editorial-${post.id}`} aria-labelledby={`${id}-title`} data-social-post="true">
     <header className={s.author}><MemberLink member={author} avatar small /><div><strong><MemberLink member={author} /></strong><p><time dateTime={post.createdAt}>{formatPostDate(post.createdAt)}</time><span aria-hidden="true"> · </span><span>{post.audience === 'community' ? 'Comunidad CAI' : 'Tu grupo'}</span></p></div><span className={s.category} data-kind={post.category}>{post.category === 'gallery' ? 'Momento' : categoryLabels[post.category]}</span></header>
     <h3 id={`${id}-title`}><button type="button" onClick={() => open()}>{post.title}</button></h3>
     <p className={s.body}>{text}</p>
