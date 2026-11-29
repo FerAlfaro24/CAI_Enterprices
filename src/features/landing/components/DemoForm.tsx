@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { contactApi } from '../../local-access/api'
-import { contactPrograms } from '../data/content'
+import { activeContactPrograms } from '../data/content'
 import s from '../landing.module.css'
 import { cx } from '../utils'
 
@@ -26,11 +26,11 @@ export function DemoForm({ variant }: { variant: 'contact' | 'waitlist' }) {
     const data = new FormData(form)
     const next: Errors = {}
     if (contact) {
-      if (String(data.get('nombre') ?? '').trim().length < 2) next.nombre = 'Escribe un nombre de muestra de al menos 2 caracteres.'
+      if (String(data.get('nombre') ?? '').trim().length < 2) next.nombre = 'Escribe tu nombre, con al menos 2 caracteres.'
       const value = String(data.get('contacto') ?? '').trim()
-      if (!isEmail(value) && !isPhone(value)) next.contacto = 'Escribe un correo con formato válido o un teléfono de 10 a 15 dígitos. Usa datos ficticios.'
+      if (!isEmail(value) && !isPhone(value)) next.contacto = 'Escribe un correo válido o un teléfono de 10 a 15 dígitos.'
       if (data.get('consent') !== 'on') next.consent = 'Confirma que CAI puede usar estos datos para atender tu consulta.'
-      if (!contactPrograms.some(({ id: programId }) => programId === data.get('programa'))) next.programa = 'Selecciona un programa de muestra.'
+      if (!activeContactPrograms.some(({ id: programId }) => programId === data.get('programa'))) next.programa = 'Selecciona el motivo de tu consulta.'
     } else if (!isEmail(String(data.get('email') ?? '').trim())) next.email = 'Escribe un correo con formato válido, por ejemplo demo@example.test.'
     setErrors(next)
     setStatus(''); setSendError('')
@@ -48,7 +48,7 @@ export function DemoForm({ variant }: { variant: 'contact' | 'waitlist' }) {
       try {
         const receipt=await contactApi.submit(draft,attempt.current.key)
         form.reset();attempt.current={fingerprint:'',key:crypto.randomUUID()}
-        setStatus(`Consulta ${receipt.id} guardada en este equipo para coordinación. No se reservó una clase ni se envió correo.`)
+        setStatus(`Recibimos tu consulta. Folio ${receipt.id}. Coordinación podrá contactarte por el medio que indicaste. No se reservó una clase ni se envió un correo automático.`)
       }catch(error){setSendError(error instanceof Error?error.message:'No pudimos guardar la consulta. Tu información sigue en el formulario.')}
       finally{sending.current=false;setBusy(false)}
       return
@@ -62,22 +62,22 @@ export function DemoForm({ variant }: { variant: 'contact' | 'waitlist' }) {
   return (
     <form className={contact ? s.contact__form : s.waitlist} noValidate onSubmit={event=>{void submit(event)}} aria-busy={busy} onInput={() => setStatus('')} aria-label={contact ? 'Formulario de contacto CAI' : 'Lista de interés de demostración'}>
       {contact ? <>
-        <p className={s['content-note']} id={`${id}-help`}>Prueba local con datos ficticios. La consulta se guarda para coordinación; no reserva una clase ni envía correo.</p>
+        <p className={s['content-note']} id={`${id}-help`}>Comparte solo los datos necesarios para que coordinación pueda atenderte. El envío no reserva una clase ni genera un correo automático.</p>
         <div className={s.field}>
-          <label htmlFor={`${id}-nombre`}>Nombre de muestra</label>
-          <input id={`${id}-nombre`} name="nombre" disabled={busy} type="text" autoComplete="off" placeholder="Persona Demo" required maxLength={80} aria-invalid={Boolean(errors.nombre)} aria-describedby={describedBy('nombre')} />
+          <label htmlFor={`${id}-nombre`}>Tu nombre</label>
+          <input id={`${id}-nombre`} name="nombre" disabled={busy} type="text" autoComplete="name" placeholder="Tu nombre" required maxLength={80} aria-invalid={Boolean(errors.nombre)} aria-describedby={describedBy('nombre')} />
           {error('nombre')}
         </div>
         <div className={s.field}>
-          <label htmlFor={`${id}-contacto`}>Correo o teléfono de muestra</label>
-          <input id={`${id}-contacto`} name="contacto" disabled={busy} type="text" autoComplete="off" placeholder="demo@example.test" required maxLength={120} aria-invalid={Boolean(errors.contacto)} aria-describedby={describedBy('contacto')} />
+          <label htmlFor={`${id}-contacto`}>Correo o teléfono de contacto</label>
+          <input id={`${id}-contacto`} name="contacto" disabled={busy} type="text" autoComplete="off" placeholder="Tu correo o teléfono" required maxLength={120} aria-invalid={Boolean(errors.contacto)} aria-describedby={describedBy('contacto')} />
           {error('contacto')}
         </div>
         <div className={s.field}>
-          <label htmlFor={`${id}-programa`}>Programa de interés</label>
+          <label htmlFor={`${id}-programa`}>Motivo de tu consulta</label>
           <select id={`${id}-programa`} name="programa" disabled={busy} required defaultValue="" aria-invalid={Boolean(errors.programa)} aria-describedby={describedBy('programa')}>
-            <option value="" disabled>Selecciona un programa</option>
-            {contactPrograms.map(({ id: programId, title }) => <option key={programId} value={programId}>{title}</option>)}
+            <option value="" disabled>Selecciona una opción</option>
+            {activeContactPrograms.map(({ id: programId, title }) => <option key={programId} value={programId}>{title}</option>)}
           </select>
           {error('programa')}
         </div>

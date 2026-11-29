@@ -97,7 +97,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
       if (v.lastName.trim().length < 2) next.lastName = 'Escribe al menos un apellido.'
       if (age === null) next.birthDate = 'Indica la fecha de nacimiento.'
       else if (age < 5 || age > 99) next.birthDate = 'Revisa la fecha: la edad debe estar entre 5 y 99 años.'
-      if (!isEmail(v.email.trim())) next.email = 'Escribe un correo con formato válido, por ejemplo demo@example.test.'
+      if (!isEmail(v.email.trim())) next.email = 'Escribe un correo electrónico válido.'
       if (!local) {
         if (!isValidStudentPassword(v.password)) next.password = studentPasswordHint
         else if (v.confirm !== v.password) next.confirm = 'Las contraseñas no coinciden.'
@@ -212,10 +212,10 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
         <div className={s.fields}>
           <div className={s.row}>
             <Field label={'Nombre(s)'} htmlFor={`${id}-firstName`} error={err('firstName')} errorId={`${id}-firstName-error`}>
-              <input {...fieldProps('firstName')} type="text" autoComplete="off" maxLength={60} value={values.firstName} onChange={onText('firstName')} placeholder="Alumno" />
+              <input {...fieldProps('firstName')} type="text" autoComplete="given-name" maxLength={60} value={values.firstName} onChange={onText('firstName')} placeholder="Tu nombre" />
             </Field>
             <Field label={'Apellidos'} htmlFor={`${id}-lastName`} error={err('lastName')} errorId={`${id}-lastName-error`}>
-              <input {...fieldProps('lastName')} type="text" autoComplete="off" maxLength={80} value={values.lastName} onChange={onText('lastName')} placeholder="Demo" />
+              <input {...fieldProps('lastName')} type="text" autoComplete="family-name" maxLength={80} value={values.lastName} onChange={onText('lastName')} placeholder="Tus apellidos" />
             </Field>
           </div>
 
@@ -234,7 +234,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
           <div className={s.divider}><span>{local ? 'Correo de contacto' : 'Datos de acceso'}</span></div>
 
           <Field label={'Correo electrónico'} htmlFor={`${id}-email`} hint={google ? 'Cuenta confirmada por Google. Completa los datos del alumno; CAI revisará su inscripción.' : local ? 'Con este correo recibirás las instrucciones de acceso después de que CAI apruebe tu solicitud.' : 'Usa un correo ficticio: en la demo no se envían mensajes.'} hintId={`${id}-email-hint`} error={err('email')} errorId={`${id}-email-error`}>
-            <input {...fieldProps('email', true)} type="email" inputMode="email" autoComplete="off" maxLength={120} value={values.email} readOnly={Boolean(google)} onChange={onText('email')} placeholder="demo@example.test" />
+            <input {...fieldProps('email', true)} type="email" inputMode="email" autoComplete="email" maxLength={120} value={values.email} readOnly={Boolean(google)} onChange={onText('email')} placeholder={local ? 'Tu correo electrónico' : 'demo@example.test'} />
           </Field>
 
           {!local && <>

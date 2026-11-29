@@ -5,9 +5,9 @@ import { ContentNote } from './ui'
 
 export function CertificationStrip() {
   return (
-    <section className={s.trust} aria-label="Áreas de preparación propuestas, pendientes de validación">
+    <section className={s.trust} aria-label="Formas de aprender en comunidad">
       <div className={cx(s.container, s.trust__inner)}>
-        <p>Preparación propuesta para tus próximas metas</p>
+        <p>Aprende con lo que te gusta</p>
         <ul>{certifications.map((name) => <li key={name}>{name}</li>)}</ul>
       </div>
     </section>
@@ -18,7 +18,7 @@ export function StatisticsSection() {
   return (
     <section className={s.statline} aria-labelledby="statistics-title">
       <div className={s.container}>
-        <h2 id="statistics-title" data-reveal>9 de cada 10 alumnos suben un nivel en su primer ciclo: así se presenta la propuesta</h2>
+        <h2 id="statistics-title" data-reveal>Pequeños pasos. Muchas formas de avanzar.</h2>
         <div className={s.stats}>
           {statistics.map(({ value, suffix, label }) => (
             <div className={s.stat} key={label} data-reveal>
@@ -27,7 +27,7 @@ export function StatisticsSection() {
             </div>
           ))}
         </div>
-        <ContentNote light>Cifras ficticias de la referencia original · No representan resultados verificados de CAI.</ContentNote>
+        <ContentNote light>Practica inglés, registra lo aprendido y celebra cada avance con la comunidad.</ContentNote>
       </div>
     </section>
   )

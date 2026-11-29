@@ -6,7 +6,7 @@ export function NotFoundPage() {
     <PlaceholderPage
       area="Error 404"
       title="Página no encontrada"
-      description="La dirección solicitada no forma parte del prototipo."
+      description="La página que buscas no está disponible en esta dirección."
     >
       <Link
         to="/"

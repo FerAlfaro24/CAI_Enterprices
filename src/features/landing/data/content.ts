@@ -1,74 +1,67 @@
-/** Contenido de la propuesta original. Ningún dato comercial está validado. */
-export const commercialNotice =
-  'Contenido comercial de muestra. Programas, resultados y condiciones pendientes de validación con CAI.'
-
-export const certifications = ['TOEFL', 'Cambridge English', 'IELTS', 'MCER A1–C1', 'Business English']
-
+/** Información verificada del producto. Datos comerciales pendientes en docs/CONTENT_REVIEW_2026-11-29.md. */
+export const commercialNotice = 'Comunidad privada para alumnos con acceso aprobado por CAI.'
+export const certifications = ['Lectura', 'Música', 'Películas', 'Retos diarios', 'Logros']
 export const statistics = [
-  { value: 15, suffix: '+', label: 'años de trayectoria' },
-  { value: 5000, suffix: '+', label: 'alumnos formados' },
-  { value: 40, suffix: '+', label: 'empresas atendidas' },
-  { value: 95, suffix: '%', label: 'aprobación en certificaciones' },
+  { value: 3, suffix: '', label: 'preguntas de inglés al día' },
+  { value: 3, suffix: '', label: 'rutas para compartir lo aprendido' },
+  { value: 4, suffix: '', label: 'constelaciones por completar' },
+  { value: 1, suffix: '', label: 'comunidad para seguir aprendiendo' },
 ]
-
 export const milestones = [
-  { year: '2010', text: 'Primeras asesorías de inglés.' },
-  { year: '2015', text: 'Programas para niños y adolescentes.' },
-  { year: '2019', text: 'Capacitación de equipos de empresas.' },
-  { year: '2026', text: 'Propuesta de una plataforma de cursos en línea.' },
+  { year: '01', text: 'Solicita acceso con tus datos y tu cuenta de correo.' },
+  { year: '02', text: 'Coordinación revisa tu solicitud y te informa por correo.' },
+  { year: '03', text: 'Si aprueban tu acceso, crea tu contraseña de CAI.' },
+  { year: '04', text: 'Entra, participa y comparte tus avances con la comunidad.' },
 ]
-
 export const services = [
-  { icon: 'chat', title: 'Cursos regulares por niveles', text: 'De A1 a C1 con el Marco Común Europeo. Grupos reducidos y enfoque en conversación.' },
-  { icon: 'award', title: 'Preparación de certificaciones', text: 'TOEFL, Cambridge e IELTS con simulacros y retroalimentación.' },
-  { icon: 'briefcase', title: 'Inglés para empresas', text: 'Capacitación in-company con diagnóstico de nivel y reportes de avance.' },
-  { icon: 'pencil', title: 'Asesorías personalizadas', text: 'Clases 1 a 1 y regularización escolar para reforzar justo lo que necesitas.' },
+  { icon: 'pencil', title: 'Práctica diaria', text: 'Tres preguntas de inglés al día, con una explicación después de responder.' },
+  { icon: 'book', title: 'Logros personales', text: 'Registra lo que aprendiste con una lectura, una película o una canción. Compartirlo es tu decisión.' },
+  { icon: 'chat', title: 'Una comunidad cercana', text: 'Descubre publicaciones, comenta y celebra los avances de tus compañeros.' },
+  { icon: 'award', title: 'Insignias y constelaciones', text: 'Sigue tu recorrido y consigue nuevas insignias mientras participas.' },
 ] as const
-
 export const audiences = [
-  { icon: 'smile', title: 'Niños', range: '6–12 años', text: 'Aprender jugando para perder el miedo al idioma desde pequeños.' },
-  { icon: 'cap', title: 'Adolescentes', range: '13–17 años', text: 'Apoyo escolar y preparación para su futuro académico.' },
-  { icon: 'chat', title: 'Adultos', range: '18 años o más', text: 'Conversación para viajar, estudiar o crecer en el trabajo.' },
-  { icon: 'briefcase', title: 'Empresas', range: 'Equipos de trabajo', text: 'Capacitación in-company con diagnóstico y reportes de avance.' },
+  { icon: 'pencil', title: 'Practica', range: 'Un poco cada día', text: 'Refuerza gramática, vocabulario y expresiones de la vida diaria.' },
+  { icon: 'book', title: 'Descubre', range: 'Con tus propios intereses', text: 'Una lectura, una película o una canción pueden darte ideas para aprender.' },
+  { icon: 'chat', title: 'Comparte', range: 'A tu manera', text: 'Prepara tus logros en privado y decide cuáles quieres compartir.' },
+  { icon: 'award', title: 'Celebra', range: 'Cada avance cuenta', text: 'Acompaña a tus compañeros y construye tu colección de insignias.' },
 ] as const
-
-/** Detalles tomados de la referencia y de las preguntas frecuentes; ninguno está confirmado. */
+/** Rutas disponibles en Logros; no es un catálogo comercial de cursos. */
 export const programs = [
-  { id: 'kids', title: 'English for Kids', audience: '6–12 años', icon: 'smile', text: 'Clases dinámicas con juegos, canciones y proyectos para empezar con confianza.', details: ['Aprender jugando', 'Grupos de hasta 10 alumnos', 'Ruta por niveles'] },
-  { id: 'general', title: 'General English A1–C1', audience: 'Adolescentes y adultos', icon: 'book', text: 'La ruta completa del Marco Común Europeo con enfoque en conversación real.', details: ['Examen de ubicación', 'Entre semana o sabatino', '4 a 6 meses por nivel'] },
-  { id: 'business', title: 'Business English', audience: 'Empresas', icon: 'briefcase', text: 'Inglés para reuniones, correos y presentaciones de tu equipo.', details: ['Diagnóstico inicial', 'Capacitación in-company', 'Reportes de avance'] },
+  { id: 'reading', title: 'Lecturas que dejan huella', audience: 'Libros y textos', icon: 'book', text: 'Elige una lectura en inglés y cuenta qué descubriste.', details: ['Nombre de la lectura', 'Lo que aprendiste', 'Imagen opcional'] },
+  { id: 'general', title: 'Inglés en la pantalla', audience: 'Películas y series', icon: 'chat', text: 'Comparte una historia, una expresión o algo que entendiste al mirar.', details: ['Película o serie', 'Tu experiencia', 'Frases opcionales'] },
+  { id: 'music', title: 'Canciones para aprender', audience: 'Música', icon: 'smile', text: 'Escucha una canción y registra una idea o expresión que aprendiste.', details: ['Canción o artista', 'Tu aprendizaje', 'Guárdalo o compártelo'] },
 ] as const
-
+export const activeContactPrograms = [
+  { id: 'general-info', title: 'Información general de CAI' },
+  { id: 'community-access', title: 'Acceso a la comunidad' },
+]
+/** Identificadores antiguos conservados para interpretar consultas históricas. */
 export const contactPrograms = [
-  ...programs.map(({ id, title }) => ({ id, title })),
+  ...activeContactPrograms,
+  { id: 'kids', title: 'English for Kids' },
+  { id: 'general', title: 'General English A1–C1' },
+  { id: 'business', title: 'Business English' },
   { id: 'certifications', title: 'Certificaciones (TOEFL / Cambridge / IELTS)' },
   { id: 'tutoring', title: 'Asesoría personalizada' },
 ]
-
 export const navigation = [
-  { href: '#trayectoria', label: 'Trayectoria' },
-  { href: '#alumnos', label: 'Alumnos' },
-  { href: '#plataforma', label: 'Plataforma' },
+  { href: '#trayectoria', label: 'Conoce CAI' },
+  { href: '#alumnos', label: 'Vida en CAI' },
+  { href: '#plataforma', label: 'Comunidad' },
 ]
-
 export const faqs = [
-  { question: '¿Necesito saber inglés para inscribirme?', answer: 'La propuesta contempla recibir alumnos desde cero y realizar un examen de ubicación para encontrar el nivel adecuado. El proceso definitivo debe confirmarse con CAI.' },
-  { question: '¿Cómo funcionaría la clase muestra?', answer: 'Se propone conocer una clase y realizar un examen de ubicación antes de elegir un programa. La gratuidad, disponibilidad y condiciones están pendientes de confirmación. Este prototipo no reserva citas.' },
-  { question: '¿Cuánto duraría cada nivel?', answer: 'La referencia propone entre 4 y 6 meses por nivel del Marco Común Europeo, dependiendo de la modalidad y frecuencia. Es una duración de muestra, no una oferta confirmada.' },
-  { question: '¿Cuánto costarían los cursos?', answer: 'Las tarifas no están definidas para esta demostración. Se propone diferenciarlas por programa y modalidad, grupal o individual. CAI debe validar los precios y condiciones antes de publicarlos.' },
-  { question: '¿Habría inscripción o materiales adicionales?', answer: 'La referencia contempla una inscripción y el libro de cada nivel por separado. Estos conceptos son provisionales y no representan un cobro ni una condición vigente.' },
-  { question: '¿Qué formas de pago se contemplan?', answer: 'La propuesta incluye efectivo, tarjeta, transferencia y depósito, así como facturación para empresas. Su disponibilidad está por confirmar. No se reciben pagos en el prototipo.' },
-  { question: '¿Habría descuentos o promociones?', answer: 'Se plantean descuentos por pago anticipado, familiares y grupos empresariales. No hay promociones confirmadas ni descuentos aplicables desde esta demostración.' },
-  { question: '¿Cuántos alumnos habría por grupo?', answer: 'Se propone trabajar con grupos de hasta 10 alumnos y ofrecer asesorías individuales. El tamaño de los grupos y las modalidades requieren validación con CAI.' },
-  { question: '¿Qué horarios se contemplan?', answer: 'La referencia plantea grupos entre semana y sabatinos. No se publican horarios como definitivos porque la disponibilidad debe confirmarse con el cliente.' },
-  { question: '¿La comunidad es una plataforma de cursos?', answer: 'Son experiencias distintas. La comunidad demo muestra el espacio previsto para logros y publicaciones de alumnos. Los cursos con vídeos, ejercicios y clases en vivo son una propuesta futura; no están implementados ni comprometidos.' },
-  { question: '¿Se entregaría una constancia?', answer: 'La propuesta contempla constancias de CAI al concluir un nivel y preparación para certificaciones internacionales. Su alcance y condiciones deben validarse; esta página no acredita afiliaciones con entidades certificadoras.' },
-  { question: '¿Se ofrecería capacitación para empresas?', answer: 'Se plantea Business English con diagnóstico inicial y reportes de avance. Las sedes, modalidades, precios y disponibilidad están pendientes de confirmación.' },
+  { question: '¿Cómo entro a la comunidad?', answer: 'Solicita tu acceso y completa tus datos. Coordinación revisará tu solicitud. Recibirás un correo cuando haya una respuesta.' },
+  { question: '¿Puedo entrar con Google?', answer: 'Sí. Google confirma tu identidad, pero la aprobación de CAI sigue siendo necesaria. También debes crear una contraseña de CAI para tu cuenta.' },
+  { question: '¿Cuándo creo mi contraseña?', answer: 'Después de la aprobación recibirás instrucciones por correo. Si entras con Google y todavía no la tienes, la plataforma te pedirá crearla antes de acceder a la comunidad.' },
+  { question: '¿Qué hago si no recibo el correo?', answer: 'Revisa la carpeta de SPAM y confirma que usaste el correo correcto. Conserva tu folio de solicitud y consulta con coordinación si necesitas ayuda.' },
+  { question: '¿Cómo funcionan los retos?', answer: 'Hay tres preguntas de inglés al día. Puedes responder una vez cada una y después revisar la explicación. Las nuevas actividades aparecen a medianoche, hora de Ciudad de México.' },
+  { question: '¿Qué se comparte con mis compañeros?', answer: 'Tu apodo, las publicaciones aprobadas, los logros que elijas compartir y tus insignias. El Top muestra puestos y puntos de Retos. Tus respuestas, datos de inscripción y logros privados no se muestran a tus compañeros.' },
+  { question: '¿Tengo que publicar todos mis logros?', answer: 'No. Puedes registrar tus aprendizajes en privado. Si decides compartirlos, coordinación revisará la publicación antes de que aparezca en la comunidad.' },
+  { question: '¿Dónde consulto cursos, precios y horarios?', answer: 'Envía una consulta a coordinación desde el formulario de contacto. La oferta, los horarios y las condiciones de inscripción se confirman directamente con CAI; el formulario no reserva clases ni recibe pagos.' },
 ]
-
 export const footerGroups = [
-  { title: 'Sobre CAI', links: [{ label: 'Nuestra historia', href: '#trayectoria' }, { label: 'Metodología', href: '#servicios' }, { label: 'Contacto', href: '#contacto' }] },
-  { title: 'Programas', links: programs.map(({ title }) => ({ label: title, href: '#programas' })) },
-  { title: 'Alumnos', links: [{ label: 'Vida en CAI', href: '#alumnos' }, { label: 'Comunidad demo', href: '/community' }, { label: 'Cursos: propuesta futura', href: '#plataforma' }] },
-  { title: 'Recursos', links: [{ label: 'Preguntas frecuentes', href: '#faq' }, { label: 'Revisar el prototipo', href: '#contacto' }] },
+  { title: 'Conoce CAI', links: [{ label: 'Cómo participar', href: '#trayectoria' }, { label: 'Aprender en comunidad', href: '#servicios' }, { label: 'Contacto', href: '#contacto' }] },
+  { title: 'Ideas para practicar', links: programs.map(({ title }) => ({ label: title, href: '#programas' })) },
+  { title: 'Alumnos', links: [{ label: 'Vida en CAI', href: '#alumnos' }, { label: 'Entrar a la comunidad', href: '/community' }, { label: 'Solicitar acceso', href: '/registro' }] },
+  { title: 'Ayuda', links: [{ label: 'Preguntas frecuentes', href: '#faq' }, { label: 'Hablar con coordinación', href: '#contacto' }] },
 ]

@@ -8,7 +8,7 @@ import { ContactSection, FaqSection, PlatformPreviewSection } from '../features/
 
 export function InstitutionalPage() {
   useEffect(() => {
-    document.title = 'CAI · Aprende inglés con confianza · Prototipo'
+    document.title = 'CAI · Aprende inglés con confianza'
   }, [])
 
   return (

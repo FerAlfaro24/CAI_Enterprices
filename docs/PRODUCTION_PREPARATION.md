@@ -60,7 +60,7 @@ CAI_DATA_DIR contiene cai.sqlite, sus archivos WAL/SHM y backups. Su ubicación 
 
 Estos pasos son para el entorno nuevo aprobado, **no para ejecutarlos ahora contra la instalación habitual**. No se copiaron ni abrieron datos reales para prepararlos.
 
-1. Proporcionar carpeta privada y variables del proceso. Elegir responsable/correo administrativo de CAI y guardar una frase inicial de 15 a 128 caracteres en un archivo privado, de una línea, dentro de CAI_DATA_DIR.
+1. Proporcionar carpeta privada y variables del proceso. Elegir responsable/correo administrativo de CAI y guardar una contraseña inicial de 8 a 128 caracteres en un archivo privado, de una línea, dentro de CAI_DATA_DIR. No requiere números ni símbolos. Regla actualizada el29-11-2026; no cambia contraseñas existentes.
 2. Solo para preparar una base nueva: definir CAI_BOOTSTRAP_EMAIL y CAI_BOOTSTRAP_PASSWORD_FILE con la ruta absoluta de ese archivo; ejecutar `npm.cmd run production:setup` (npm en un entorno sin PowerShell). No hay cuenta o contraseña predeterminada. No se imprime ni guarda la frase en documentación o logs.
 3. El comando reserva el archivo con creación exclusiva, aplica el esquema y guarda el hash del administrador. Si la base ya existe, se detiene antes de leer el archivo secreto. Una interrupción no autoriza borrar o reintentar sobre datos existentes: conservar la evidencia y revisar el estado.
 4. Ejecutar `npm.cmd run production:check`: comprobación de solo lectura, integridad, referencias, historial completo 1–23 y administrador activo. No crea, migra o restaura bases ni abre un puerto. Una versión anterior/futura o un hueco de migraciones bloquean el arranque; una actualización requiere respaldo y procedimiento explícito.
