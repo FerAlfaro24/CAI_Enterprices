@@ -1,6 +1,6 @@
 # CAI — empieza aquí
 
-**Perfiles/rangos preparados, pendientes de publicar:** [Entrega celeste](CELESTIAL_PROFILES.md), rama `feat/cai-perfiles-rangos-celestes-2026-11-28`. Foto/portada/apodo persistentes, rango visible entre compañeros y celebración implementados y probados; necesitan actualización autorizada 24→25 antes de adoptar en ops. El piloto sigue en 24/3464955. Rangos Destello/Estrella/Constelación/Galaxia/Universo. Premios y descuentos FUERA de la aplicación y del backlog.
+**Publicado: perfiles y rangos celestes.** `ops/cai-railway-pilot-2026-11-25`, esquema **25**, publicación `3f713e0` y cierre de autorización temporal. [Evidencia y límites](CELESTIAL_PROFILES.md). Foto/portada/apodo persistentes, rango visible entre compañeros y celebraciones integrados. Destello/Estrella/Constelación/Galaxia/Universo. Premios y descuentos fuera de la aplicación. No repetir la migración ni recrear esos bloques.
 
 **Diseño v2 y reorganización 28-11:** `design/cai-v2-integracion-2026-11-28`, desde 1069a03, reúne temas claros/crepúsculo, Inicio social, Perfil compacto/Mi espacio independiente, Logros sin Comunidad, Galería unificada y Retos simplificados. [Entrega, pruebas y límites](DESIGN_V2_INTEGRATION.md). Respaldo anterior en `backup/diseno-actual-2026-11-28`/1069a03. No recrear estos bloques ni cambiar datos; Top, avatar/portada y apodo libre siguen pendientes.
 

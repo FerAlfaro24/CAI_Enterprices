@@ -1,10 +1,6 @@
-## Publicación de perfiles autorizada — en curso
+## Perfiles y rangos celestes — publicados
 
-El titular autorizó publicar con respaldo y reinicio. Leer docs/CELESTIAL_PROFILES.md. Se permite integrar la rama de perfiles en ops y actualizar24→25 mediante el actualizador verificado. Acceso al panel privado Railway rechazado por revisión automática: no eludirlo ni extraer sesión. Vía segura de autodeploy GitHub con autorización temporal en Docker limitada al origen del piloto; retirar después de comprobar esquema25. Los avisos de pendiente anteriores conservan el estado previo a esta autorización.
-
-## Perfiles y rangos celestes — preparado, sin desplegar
-
-Leer docs/CELESTIAL_PROFILES.md. Rama feat/cai-perfiles-rangos-celestes-2026-11-28: foto/portada/apodo persistentes, rango público entre aprobados y celebración implementados. No recrearlos. Nuevo esquema 25 SOLO en fixtures; ops/piloto conservan 24/3464955. NO integrar en ops/publicar sin preparar y autorizar actualización 24→25 con respaldo verificado y reinicio. Premios/descuentos fuera de la aplicación por decisión del titular; no proponer canjes como pendiente. Rangos Destello → Estrella → Constelación → Galaxia → Universo.
+Leer docs/CELESTIAL_PROFILES.md. Continuar en ops/cai-railway-pilot-2026-11-25, esquema25; foto/portada/apodo, rango de compañeros y celebraciones implementados y publicados en3f713e0. Autorización expresa recibida, migración24→25 con respaldo como precondición del arranque y ready25 comprobado. Se retiran los dos ENV temporales del Dockerfile en este cierre; no repetir actualización ni pedir la misma autorización. No abrir el panel privado Railway bloqueado por revisión automática ni extraer su sesión. Premios/descuentos fuera de la aplicación. Rangos Destello → Estrella → Constelación → Galaxia → Universo. Las menciones anteriores a pendientes de fotos/esquema24 son históricas y no justifican rehacerlo. Ver límites de comprobación en la guía.
 
 ## Paleta visual vigente
 

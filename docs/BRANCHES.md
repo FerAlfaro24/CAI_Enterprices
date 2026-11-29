@@ -1,6 +1,6 @@
 # CAI — inventario de ramas
 
-**Perfiles/rangos preparados, pendientes de publicar:** [Entrega celeste](CELESTIAL_PROFILES.md), rama `feat/cai-perfiles-rangos-celestes-2026-11-28`. Foto/portada/apodo persistentes, rango visible entre compañeros y celebración implementados y probados; necesitan actualización autorizada 24→25 antes de adoptar en ops. El piloto sigue en 24/3464955. Rangos Destello/Estrella/Constelación/Galaxia/Universo. Premios y descuentos FUERA de la aplicación y del backlog.
+**Publicado: perfiles y rangos celestes.** `ops/cai-railway-pilot-2026-11-25`, esquema **25**, publicación `3f713e0` y cierre de autorización temporal. [Evidencia y límites](CELESTIAL_PROFILES.md). Foto/portada/apodo persistentes, rango visible entre compañeros y celebraciones integrados. Destello/Estrella/Constelación/Galaxia/Universo. Premios y descuentos fuera de la aplicación. No repetir la migración ni recrear esos bloques.
 
 **Paleta vigente:** [Equilibrio de colores](BALANCED_PALETTE.md). Crema/coral como base y acciones, amarillo/naranja/lila/turquesa/verde por apartado; noche grafito cálido. Sustituye el protagonismo verde agua. Formularios centrados, constelaciones y rangos se conservan.
 

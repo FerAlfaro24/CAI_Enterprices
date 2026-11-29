@@ -2,7 +2,7 @@
 
 ## Estado de esta entrega
 
-Rama `feat/cai-perfiles-rangos-celestes-2026-11-28`, desde `3464955`. Implementada y comprobada con bases nuevas de prueba. **Publicación autorizada por el titular; despliegue en curso.** El piloto conserva esquema 24 hasta comprobar el arranque nuevo. Esta función necesita esquema 25 para almacenar las fotos. Antes de adoptar la nueva rama en el servicio se requiere la autorización explícita de actualización 24→25, respaldo verificado y reinicio con volumen exclusivo. No publicar primero el código sobre una base 24: el arranque estricto lo rechazará.
+Rama de trabajo `feat/cai-perfiles-rangos-celestes-2026-11-28`, desde `3464955`, integrada por avance directo en `ops/cai-railway-pilot-2026-11-25` con autorización expresa del titular. **Publicado en el piloto con esquema 25**, comprobado mediante `/api/local/ready`. Ver evidencia y límites al final. No repetir la actualización ni volver al código 24 sin un plan de compatibilidad de base.
 
 La decisión del titular es definitiva: **premios y descuentos son asuntos externos del cliente; no forman parte de la aplicación ni del backlog.** No crear cupones, canjes, beneficios ni pantallas al respecto.
 
@@ -33,11 +33,11 @@ Al aumentar el número de constelaciones completas durante la sesión se present
 - Opera GX: perfil ajeno con foto/portada/rango en ambos temas a 375 px sin desbordamiento, selección de archivo y vista previa/cancelación correctas. No son dispositivos físicos distintos.
 - No se probaron de nuevo Google/Gmail reales ni se cambiaron bases, sesiones, fotos o cuentas del piloto. Todas las cuentas, imágenes y concesiones usadas son ficticias; capturas fuera de Git en `Entregables/Perfiles-celestes-2026-11-28`.
 
-## Actualización autorizada, en curso
+## Actualización 24→25 ejecutada
 
 `server/upgrade-profile-media.ts` admite solo 24→25, con confirmación y servicio detenido. Comprueba origen/administrador/integridad, genera respaldo consistente, verifica su esquema 24 y contenido, añade una tabla vacía y verifica esquema 25. Repetir el arranque autorizado sobre 25 no vuelve a migrar ni generar copia. No renueva claves ni restaura datos automáticamente.
 
-Para el servicio Railway de una réplica, después de la autorización del titular: variable temporal `CAI_UPGRADE_PROFILE_MEDIA=24-to-25` y despliegue de esta rama integrada en ops; retirar la variable después de comprobar el servicio y el respaldo. `CAI_INITIALIZE_EMPTY` permanece false. La actualización 23→24 anterior conserva su objetivo explícito y no salta implícitamente a 25.
+Para esta publicación se usó la autorización temporal en la imagen Docker (no en el panel privado), limitada al origen del piloto. Las dos variables temporales se retiran del Dockerfile en esta entrega de cierre. `CAI_INITIALIZE_EMPTY` permanece false. La actualización 23→24 anterior conserva su objetivo explícito y no salta implícitamente a 25.
 
 Antes de producción: confirmar respaldo 24, arranque 25, recorrido de perfil con una cuenta autorizada y verificar fotos privadas. Para volver al código 24 después de migrar se requiere un plan explícito de compatibilidad/restauración: cambiar la rama por sí solo no revierte la base. La versión anterior está conservada en `design/cai-paleta-equilibrada-2026-11-28`/3464955. No tocar main, release, Vercel, pagos o configuración de Google para esta entrega.
 
@@ -46,3 +46,13 @@ Antes de producción: confirmar respaldo 24, arranque 25, recorrido de perfil co
 El titular respondió «autorizo» a publicar con respaldo verificado y reinicio. La revisión automática rechazó abrir railway.com porque podría exponer la sesión administrativa del panel; no se insistió ni se extrajeron cookies/tokens. Se usa el autodeploy de GitHub ya autorizado: Docker incluye temporalmente CAI_UPGRADE_PROFILE_MEDIA=24-to-25 y CAI_UPGRADE_PROFILE_MEDIA_ORIGIN limitado al origen canónico del piloto. El actualizador y sus verificaciones se conservan; la autorización se retirará de la imagen tras comprobar disponibilidad y esquema 25. No se modifican variables privadas, pagos, permisos o Google.
 
 La disponibilidad ahora devuelve únicamente estado y versión de esquema para comprobar la actualización por la API pública, sin exponer conteos, nombres de respaldo o datos de alumnos. Prueba de origen de autorización ajeno rechazada y 21 resultados dirigidos de perfiles/actualización/producción correctos. No se repiten las 387 pruebas anteriores como resultados nuevos.
+
+## Evidencia pública del despliegue y cierre
+
+- Código de publicación `3f713e0`, estado GitHub «capable-growth - cai-piloto» success; identificador enlazado ec87252c-5b3a-427e-bbd5-6e3f61827f78. No se abrió ese enlace privado.
+- `/healthz` 200 y `/api/local/ready` 200 con `schema:25`. El runtime exige esquema 25 íntegro y administrador activo antes de abrir la API. El camino de actualización 24→25 genera/verifica el respaldo antes de crear la tabla; el arranque nuevo confirma que pasó esa precondición. No se inspeccionó directamente el nombre/contenido del archivo de respaldo ni los logs del panel privado: ese acceso quedó bloqueado por revisión automática.
+- Login renderizado 200; recursos reales CommunityLayout-BnQo94Bb.js y challenges.module-DH0yXgoD.js servidos 200 con editor de foto/portada/apodo y rangos/celebración. No se supusieron hashes de Windows.
+- Google y correo siguen enabled:true, y recuperación administrativa habilitada. Esto comprueba configuración, sin repetir envíos reales.
+- Perfil e imagen de perfil sin sesión: 401. Base y código del servidor inaccesibles por URL:404. La ruta /backups/ devuelve la entrada SPA, no un listado de archivos (comprobar contenido, no inferir acceso a copias por un 200).
+- Las pruebas autenticadas de subida, persistencia, privacidad entre compañeros y ascensos se realizaron en fixtures locales independientes; no se crearon cuentas ni se subieron imágenes ficticias en el piloto para adornar la publicación. Validación final con la cuenta del titular queda para su uso normal.
+- Se retiran las autorizaciones temporales CAI_UPGRADE_PROFILE_MEDIA y CAI_UPGRADE_PROFILE_MEDIA_ORIGIN de la imagen, dejando el inicio normal sobre esquema25. Comprobar el estado GitHub del commit de cierre y ready25 después del reinicio; no se cambiarán secretos, pagos o Google para hacerlo.
