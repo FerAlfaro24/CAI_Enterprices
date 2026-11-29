@@ -116,7 +116,7 @@
 .pullQuote > svg { flex: none; box-sizing: content-box; width: 26px; height: 26px; padding: 14px; border-radius: 50%; color: var(--v2-ink); background: var(--sun); transform: rotate(-8deg); }
 .pullQuote strong { display: block; color: var(--navy); font-size: 17px; letter-spacing: -.3px; }
 .pullQuote span { display: block; color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
-.cover { position: relative; display: block; width: calc(100% - 24px); min-width: 0; height: 206px; margin: 12px 12px 0; padding: 20px; overflow: hidden; border: 0; border-radius: 16px; background: var(--sky-strong); color: white; text-align: left; }
+.cover { position: relative; display: block; width: calc(100% - 24px); min-width: 0; height: 206px; margin: 12px 12px 0; padding: 20px; overflow: hidden; border: 0; border-radius: 16px; background: var(--brand-strong); color: white; text-align: left; }
 .coverKicker { position: absolute; top: 20px; left: 20px; z-index: 1; font-size: 9px; letter-spacing: 1.6px; font-weight: 800; }
 .cover strong { position: absolute; z-index: 1; left: 20px; bottom: 42px; font-size: 34px; line-height: .98; letter-spacing: -1.2px; font-weight: 800; }
 .coverFootnote { position: absolute; z-index: 1; left: 20px; bottom: 18px; padding-right: 4px; background: inherit; font-size: 10px; font-weight: 600; }
@@ -158,7 +158,7 @@
 .empty p { margin: 12px 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
 
 /* Three different intentions: invitation, welcome, recognition. */
-.challengePreview { position: relative; padding: 28px; border: 1px solid #356ee5; border-radius: 24px 24px 50px 24px; background: var(--sky-strong); color: white; box-shadow: var(--shadow-rest); }
+.challengePreview { position: relative; padding: 28px; border: 1px solid #356ee5; border-radius: 24px 24px 50px 24px; background: var(--brand-strong); color: white; box-shadow: var(--shadow-rest); }
 .moduleEyebrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
 .challengePreview .moduleEyebrow { color: #ffdc60; }
 .challengePreview h2 { margin: 20px 0 12px; color: white; font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.02; }
@@ -453,13 +453,13 @@
 
 
 /* Inicio v2: plaza social, sin el panel de métricas personales. */
-.home { --section-accent: var(--sky-strong); }
-.home .liveWelcome { position: relative; isolation: isolate; overflow: hidden; align-items: center; gap: 24px; padding: clamp(28px,5vw,56px); margin-bottom: 28px; border: 1px solid var(--line); border-radius: 32px 56px 32px 32px; background: var(--sky-soft); }
+.home { --section-accent: var(--brand-strong); }
+.home .liveWelcome { position: relative; isolation: isolate; overflow: hidden; align-items: center; gap: 24px; padding: clamp(28px,5vw,56px); margin-bottom: 28px; border: 1px solid var(--line); border-radius: 32px 56px 32px 32px; background: var(--brand-soft); }
 .liveWelcome::after { content: ''; position: absolute; z-index: -1; top: -100px; right: 8%; width: 350px; height: 350px; border: 62px solid var(--sun-soft); border-radius: 45% 55% 38% 62%; transform: rotate(18deg); pointer-events: none; }
 .home .liveWelcome h1 { font-family: var(--font-display); font-size: clamp(40px,5.8vw,76px); letter-spacing: -.055em; line-height: 1.03; color: var(--text); max-width: 850px; }
 .home .liveWelcome h1 em { color: var(--text); position: relative; font-style: normal; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 6px; text-underline-offset: 8px; }
 .home .liveWelcome p { color: var(--muted); font-size: 16px; margin-top: 20px; }
-.home .navyButton { background: var(--sky-strong); color: var(--on-strong); border-color: transparent; border-radius: var(--radius-pill); }
+.home .navyButton { background: var(--brand-strong); color: var(--on-strong); border-color: transparent; border-radius: var(--radius-pill); }
 .home .yellowButton { background: var(--sun); color: var(--on-accent); border: 0; box-shadow: var(--edge); border-radius: 16px; }
 .home .liveFeature { border-color: var(--line); border-radius: var(--radius-l); background: var(--paper); box-shadow: var(--shadow-2); }
 .home .livePhoto { border-radius: 24px; margin: 12px; overflow: hidden; }
@@ -468,7 +468,7 @@
 .home .liveCaption h2 { color: var(--text); font-family: var(--font-display); font-size: clamp(28px,3vw,42px); letter-spacing: -.045em; }
 .home .liveCaption p, .home .liveControls { color: var(--muted); }
 .home .liveControls button { color: var(--text); background: var(--canvas); border-color: var(--line); }
-.home .noticeVisual { background: var(--sky-soft); color: var(--text); border: 0; }
+.home .noticeVisual { background: var(--brand-soft); color: var(--text); border: 0; }
 .home .noticeVisual strong, .home .noticeVisual em { color: var(--text); }
 .home .noticeVisualStamp { color: var(--text); }
 .home .noticeVisualIcon { color: var(--on-accent); background: var(--sun); border: 4px solid var(--paper); border-radius: 30px; box-shadow: var(--shadow-2); transform: rotate(-8deg); }

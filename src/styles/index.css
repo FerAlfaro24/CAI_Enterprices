@@ -2,7 +2,7 @@
 @import './visual-tokens.css';
 
 :root {
-  --app-canvas: var(--v2-canvas); --app-secondary: var(--sky-soft); --app-paper: var(--v2-surface);
+  --app-canvas: var(--v2-canvas); --app-secondary: var(--brand-soft); --app-paper: var(--v2-surface);
   --app-ink: var(--v2-ink); --app-muted: var(--v2-muted); --app-line: var(--v2-line);
   --app-link: var(--link-ink); --app-focus: var(--focus-ring);
 }

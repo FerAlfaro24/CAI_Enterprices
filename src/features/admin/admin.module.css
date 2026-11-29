@@ -542,7 +542,10 @@ a.nav-item:hover { background: var(--blue-50); color: var(--ink); }
 .publicationAuthor select { width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit; }
 
 /* Administración v2: superficies sobrias, controles claros. */
-.admin { --navy: var(--sky-strong); --blue-100: var(--sky-soft); --blue-50: var(--sky-soft); --radius: 20px; }
+.admin { --navy: var(--brand-strong); --blue-100: var(--brand-soft); --blue-50: var(--brand-soft); --radius: 20px; }
 .admin h1,.admin h2,.admin h3 { font-family: var(--font-display); }.admin .sidebar { background: var(--surface); }.admin .card { border-radius: 20px; }
-.admin .nav-item--active,.admin a.nav-item--active:hover { background: var(--sky-soft); color: var(--ink); box-shadow: none; }.admin .nav-item--active .nav-count { background: var(--surface); color: var(--ink); }
+.admin .nav-item--active,.admin a.nav-item--active:hover { background: var(--brand-soft); color: var(--ink); box-shadow: none; }.admin .nav-item--active .nav-count { background: var(--surface); color: var(--ink); }
 .admin .page-title { font-family: var(--font-display); letter-spacing: -.04em; }
+
+/* Verde agua como acento principal; colores del logo preservados. */
+.admin { --blue-600: var(--brand-strong); --blue-700: var(--brand-strong); --blue-100: var(--brand-soft); }

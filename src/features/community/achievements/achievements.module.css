@@ -82,7 +82,7 @@
 .catalogIdentity h3 { color: var(--navy); font-weight: 800; }
 .catalogIdentity p { color: var(--muted); }
 .catalogCard > small { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
-.catalogCard > progress { display: block; width: 100%; height: 8px; margin-top: 10px; accent-color: var(--sky-strong); }
+.catalogCard > progress { display: block; width: 100%; height: 8px; margin-top: 10px; accent-color: var(--brand-strong); }
 .catalogCard > .status { margin-bottom: 6px; }
 .earnedCard, .catalogCard { border: 1px solid var(--line); border-radius: var(--radius-card); background: linear-gradient(145deg,var(--surface-sheen),transparent 55%),var(--paper); box-shadow: var(--shadow-rest); transition: box-shadow var(--duration-ui) var(--ease-ui), border-color var(--duration-ui); }
 .earnedCard:focus-within, .catalogCard:focus-within { border-color: var(--border-interactive); box-shadow: var(--shadow-lift); }
@@ -308,7 +308,7 @@
 .requestPreview h2 { font-size: 30px; letter-spacing: -.7px; }
 .requestPreview > p { margin-top: 8px; }
 .previewState { border-radius: 6px; margin-top: 16px; }
-.earnedCard { position: relative; padding: 20px; border-radius: 12px; border-top: 4px solid var(--sky-strong); background: var(--paper); }
+.earnedCard { position: relative; padding: 20px; border-radius: 12px; border-top: 4px solid var(--brand-strong); background: var(--paper); }
 .earnedCard[data-source='cai'] { border-top-color: var(--sun); }
 .badgeType { font-size: 10px; letter-spacing: 1px; color: var(--text-secondary); font-weight: 800; }
 .earnedCard h3 { font-size: 21px; letter-spacing: -.6px; }
@@ -344,7 +344,7 @@
 .recognitionCopy > p { line-height: 1.6; }
 .heroAuthor { flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .heroAuthor > button:last-child { justify-content: space-between; gap: 12px; min-height: 44px; min-width: 156px; margin-left: 0; border-radius: 6px; }
-.recognitionArt { display: flex; flex-direction: column; justify-content: center; padding: 18px; gap: 6px; min-height: 0; background: var(--sky-strong); }
+.recognitionArt { display: flex; flex-direction: column; justify-content: center; padding: 18px; gap: 6px; min-height: 0; background: var(--brand-strong); }
 .recognitionArt img { display: block; width: 100%; height: auto; object-fit: contain; }
 .recognitionArt > span { display: block; margin: 0; color: #edf3ff; font-size: 10px; letter-spacing: .6px; text-align: center; }
 .storyCard { padding: 18px; border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 10px; background: var(--paper); }
@@ -551,3 +551,4 @@
 .achievements .tabs [aria-selected='true'] { background: var(--orange-soft); color: var(--text); border-color: var(--orange); box-shadow: none; }
 .achievements .earnedCard { border-radius: 24px; background: var(--paper); }
 .achievements .badgeIcon { border: 4px solid #fff; border-radius: 24px; box-shadow: var(--shadow-2); transform: rotate(-4deg); }
+@media(max-width:650px) { .achievements .shareCallout { flex-direction: column; align-items: flex-start; }.achievements .shareCallout h2 { max-width: none; width: 100%; overflow-wrap: normal; }.achievements .shareCallout button { flex-shrink: 0; } }

@@ -30,7 +30,7 @@
 .dayTrack button[aria-current] { border-color: var(--primary); box-shadow: inset 0 -3px 0 var(--primary); color: var(--primary); }
 .dayTrack button[data-completed='true'] { background: var(--success-bg); color: var(--success-ink); }
 .challengeGrid { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 24px; align-items: start; margin-top: 28px; }
-.questionPanel { min-width: 0; border: 1px solid var(--line); border-top: 5px solid var(--sky-strong); border-radius: 6px 24px 24px; background: var(--paper); color: var(--navy); box-shadow: var(--shadow-rest); }
+.questionPanel { min-width: 0; border: 1px solid var(--line); border-top: 5px solid var(--brand-strong); border-radius: 6px 24px 24px; background: var(--paper); color: var(--navy); box-shadow: var(--shadow-rest); }
 .questionForm { display: flex; flex-direction: column; padding: 28px; }
 .questionMeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .questionMeta > span { display: inline-flex; align-items: center; min-height: 30px; color: var(--primary); font-size: 11px; font-weight: 800; line-height: 1.5; }
@@ -226,7 +226,7 @@
 .missionPath::before { content:''; position:absolute; left:15%; right:15%; top:25px; height:3px; background:#cfad58; }
 .missionPath>button { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; padding:0; border:0; min-width:0; background:transparent; color:var(--v2-ink); font-size:16px; font-weight:800; }
 .missionPath>button>span { display:grid; place-items:center; width:52px; height:52px; border:2px solid #fff9; border-radius:18px; background:#fff9; box-shadow:0 4px 0 #cfad58; }
-.missionPath>button[aria-current]>span { background:var(--sky-strong); color:white; box-shadow:0 4px 0 #103a9a; }
+.missionPath>button[aria-current]>span { background:var(--brand-strong); color:white; box-shadow:0 4px 0 #103a9a; }
 .missionPath>button[data-completed='true']>span { background:#18784b; color:#fff; box-shadow:0 4px 0 #105334; }
 .missionPath small { font-size:10px; line-height:1.35; }
 .mission>p { font-size:11px; color:#65501c; text-align:center; }

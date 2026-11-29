@@ -674,7 +674,7 @@
 .photoViewerHeading .iconButton { width:44px; height:44px; }
 
 /* Navegación v2: marca legible en ambos temas y cinco apartados. */
-.brandMark { background: var(--sky-strong); color: var(--on-strong); }
+.brandMark { background: var(--brand-strong); color: var(--on-strong); }
 .communityFooter { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
 .communityFooter a { color: var(--primary); }
 .communityFooter > span:first-child { color: var(--text); }
