@@ -9,6 +9,8 @@ export type ReactionCounts = Record<Reaction, number>
 
 export interface Member {
   avatarColor?: string
+  avatarPath?: string
+  coverPath?: string
   id: string
   alias: string
   initials: string

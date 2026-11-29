@@ -1,5 +1,6 @@
 .space { display: grid; gap: 28px; min-width: 0; color: var(--text); }
 .cover { position: relative; isolation: isolate; overflow: hidden; padding: clamp(26px, 5vw, 58px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--coral-soft); }
+.coverImage { display: block; width: calc(100% + clamp(52px,10vw,116px)); max-width: none; height: clamp(160px,24vw,290px); object-fit: cover; margin: calc(-1 * clamp(26px,5vw,58px)) calc(-1 * clamp(26px,5vw,58px)) 28px; }
 .cover::before { content: ''; position: absolute; width: 300px; height: 300px; border: 55px solid var(--green-soft); border-radius: 43% 57% 60% 40%; right: -80px; top: -110px; z-index: -1; transform: rotate(22deg); }
 .coverStars { position: absolute; right: 8%; top: 32%; color: var(--v2-ink); font-size: 58px; opacity: .4; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .13em; }

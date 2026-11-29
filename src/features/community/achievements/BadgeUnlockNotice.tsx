@@ -10,6 +10,8 @@ import { selectBadgeGrants } from './model'
 import { findBadge } from './catalog'
 import { BadgeArtwork } from './BadgeArtwork'
 import { connectedGrants } from './connectedBadges'
+import { constellationProgress } from './constellations'
+import { RankCelebration } from './RankCelebration'
 import type { BadgeDefinition, BadgeGrant } from './types'
 import s from './achievements.module.css'
 
@@ -30,19 +32,28 @@ function BadgeCelebration({ badge, grant, remaining, onClose, onCollection, soci
 }
 
 /** Only new confirmed grants while mounted. Existing grants never replay on reload. */
-export function BadgeUnlockNotice() {
+export function BadgeUnlockNotice({ blocked = false }: { blocked?: boolean }) {
   const { state, connection, dispatch } = useCommunity()
   const {setProfileId}=useCommunityDialogs()
   const grants = connection ? connectedGrants(connection) : selectBadgeGrants(state)
   const signature = grants.map(grant => grant.id).join('|')
   const [seen, setSeen] = useState(signature)
   const [queue, setQueue] = useState<BadgeGrant[]>([])
+  const progress = constellationProgress(connection?.badges.grants ?? [])
+  const [level, setLevel] = useState(progress.completed)
+  const [rank, setRank] = useState<string | null>(null)
+  if (progress.completed !== level) {
+    setLevel(progress.completed)
+    setRank(progress.completed > level ? progress.rank : null)
+  }
   if (signature !== seen) {
     const previous = new Set(seen.split('|')), active = new Set(grants.map(grant => grant.id))
     setSeen(signature)
     setQueue(current => [...current.filter(grant => active.has(grant.id)), ...grants.filter(grant => !previous.has(grant.id))])
   }
   const grant = queue[0], badge = grant ? connection?.badges.grants.find(item=>item.id===grant.id)?.badge ?? findBadge(grant.badgeId) : undefined
+  if (blocked) return null
+  if (rank) return <RankCelebration rank={rank} onClose={() => setRank(null)} onExplore={() => { setRank(null); setQueue([]); dispatch({ type: 'section', section: 'achievements', achievementTab: 'badges' }) }} />
   if (!grant || !badge) return null
   return <BadgeCelebration social={Boolean(connection)} key={grant.id} badge={badge} grant={grant} remaining={queue.length} onClose={() => setQueue(current => current.slice(1))} onCollection={() => { setQueue([]); setProfileId(null); dispatch({ type: 'section', section: 'achievements',achievementTab:'badges' }) }} />
 }

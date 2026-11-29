@@ -65,7 +65,7 @@ export function CommunityShell({ children }: { children: ReactNode }) {
       {connection?.error && <p role="alert" className={s.communityError}>{connection.error}</p>}
       <p className={connection ? s.noticeHidden : s.demoStatus} role="status" aria-live="polite" aria-atomic="true">{state.notice}</p>
       <main id="community-content" tabIndex={-1} className={s.workspace}>{children}</main>
-      {connection&&<BadgeUnlockNotice/>}
+      {connection&&<BadgeUnlockNotice blocked={Boolean(profileId || detail || notificationsOpen)}/>}
       <footer className={s.communityFooter}>{connection ? <><span>CAI Community · El inglés nos conecta.</span><Link to="/">Sitio institucional ↗</Link></> : <><span>CAI Community · Un prototipo para imaginar lo que podemos construir juntos.</span><span>Sin cuentas reales ni datos de alumnos. <Link to="/">Sitio institucional ↗</Link></span></>}</footer>
       {detail && <PostDetailDialog key={`${detail.postId}-${state.resetKey}`} />}
       {profileId && <MemberProfileDialog key={profileId} memberId={profileId} onClose={() => setProfileId(null)} onOpenNotifications={() => { setProfileId(null); setNotificationsOpen(true) }} />}

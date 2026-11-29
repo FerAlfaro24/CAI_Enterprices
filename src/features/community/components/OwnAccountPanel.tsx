@@ -18,6 +18,7 @@ export function OwnAccountPanel({ connection, onClose, onOpenNotifications }: {
     <div className={c.profileBody}>
       <div className={c.profileIdentity}><Avatar member={connection.resolveMember(connection.user.publicId)} /><div><strong>{connection.user.displayName}</strong><p className={s.accountIntro}>Tu nombre visible y las opciones de tu cuenta.</p></div></div>
       <p className={s.accountIntro}>✦ Rango {constellationProgress(connection.badges.grants).rank}</p>
+      <p className={s.accountIntro}>Nombre de inscripción: <strong>{connection.user.name}</strong></p>
       <OwnProfileForm connection={connection} />
       <div className={s.accountMenu}>
         <button type="button" onClick={() => { dispatch({ type: 'section', section: 'space' }); onClose() }}>Ver Mi espacio <span aria-hidden="true">↗</span></button>

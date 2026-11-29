@@ -675,6 +675,8 @@
 
 /* Navegación v2: marca legible en ambos temas y cinco apartados. */
 .brandMark { background: var(--brand-strong); color: var(--on-strong); }
+.avatar { position: relative; overflow: hidden; }
+.avatar:not(.institutionAvatar) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .communityFooter { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
 .communityFooter a { color: var(--primary); }
 .communityFooter > span:first-child { color: var(--text); }

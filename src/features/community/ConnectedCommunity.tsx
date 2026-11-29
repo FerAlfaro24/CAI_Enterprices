@@ -58,7 +58,7 @@ export function ConnectedCommunity({ children }: { children: ReactNode }) {
   if (checking) return <main className={s.workspace}><p role="status">Comprobando tu acceso…</p></main>
   if (!snapshot) return <main className={s.workspace}><h1>No pudimos actualizar tu comunidad</h1><p role="alert">{error}</p><button type="button" className={s.primaryButton} onClick={() => { void refresh() }}>Volver a intentar</button></main>
   const { user } = snapshot
-  const own = publicMember({ id: user.publicId, displayName: user.displayName, avatarColor: user.avatarColor })
+  const own = publicMember({ id: user.publicId, displayName: user.displayName, avatarColor: user.avatarColor, avatarPath: user.avatarPath, coverPath: user.coverPath })
   const members = snapshot.members.map(publicMember)
   const publicMembers = [own, ...members, ...snapshot.posts.map(post => publicMember(post.author))]
   const connection: CommunityConnection = {
@@ -81,7 +81,7 @@ export function ConnectedCommunity({ children }: { children: ReactNode }) {
     saveProfile: draft => write(async () => {
       try {
         const { profile } = await studentApi.updateProfile(draft)
-        setSnapshot(current => current ? { ...current, profile, user: { ...current.user, displayName: profile.displayName, avatarColor: profile.avatarColor } } : null)
+        setSnapshot(current => current ? { ...current, profile, user: { ...current.user, displayName: profile.displayName, avatarColor: profile.avatarColor, avatarPath: profile.avatarPath, coverPath: profile.coverPath } } : null)
       } catch (error) {
         if (error instanceof ApiError && (error.status === 0 || error.status >= 500)) throw new ApiError(error.status, 'No pudimos confirmar si se guardó tu perfil. Conservamos tu borrador; puedes volver a intentar o cargar el perfil actual.')
         throw error
@@ -96,7 +96,8 @@ export function ConnectedCommunity({ children }: { children: ReactNode }) {
     logout: async () => { await write(async () => { await studentApi.logout(); setSnapshot(null); setAnonymous(true); setProfileId(null); setDetail(null) }, 'Sesión cerrada.', { refresh: false }) },
   }
   const dispatch = (action: CommunityAction) => {
-    if (action.type === 'section') setUi(state => ({ ...state, section: action.section, achievementTab:action.achievementTab??'mine', focusRequest: state.focusRequest + 1 }))
+    if (action.type === 'section') setUi(state => ({ ...state, section: action.section, spaceMemberId: undefined, filter: 'recent', achievementTab:action.achievementTab??'mine', focusRequest: state.focusRequest + 1 }))
+    else if (action.type === 'openSpace') setUi(state => ({ ...state, section: 'space', spaceMemberId: action.memberId, focusRequest: state.focusRequest + 1 }))
     else if (action.type === 'achievementTab') setUi(state=>({...state,achievementTab:action.tab}))
     else if (action.type === 'filter') setUi(state => ({ ...state, filter: action.filter }))
     else if (action.type === 'focusPost') setDetail({ postId: action.postId, comments: false })

@@ -31,3 +31,4 @@
 .choices > button:nth-child(2) { background: var(--lilac-soft); }
 .choices > button:nth-child(3) { background: var(--turq-soft); }
 .socialPost { border-radius: 20px; }
+.refreshProfile { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--primary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }

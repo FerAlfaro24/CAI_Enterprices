@@ -15,6 +15,6 @@ export function BadgeConstellation({ connection }: { connection: CommunityConnec
     <div className={s.map}><svg viewBox="0 0 900 250" preserveAspectRatio="none" aria-hidden="true"><path d="M120 60 Q320 30 450 70 T780 70 Q700 200 450 180 T120 190" /></svg>
       <ol>{stars.map(badge => { const unlocked = earned.has(badge.id); return <m.li key={badge.id} data-earned={unlocked} whileHover={reduced ? undefined : { y: -4, rotate: 2 }}><span className={s.sticker}><BadgeArtwork badgeId={badge.id} symbol={badge.symbol} /></span><strong>{badge.title}</strong><span className={s.state}>{unlocked ? <><Check size={14} aria-hidden="true" /> Conseguida</> : <><LockKeyhole size={12} aria-hidden="true" /> {Math.min(badge.progress, badge.target)}/{badge.target}</>}</span><details><summary>Cómo conseguirla</summary><p>{badge.description}</p></details></m.li> })}</ol>
     </div>
-    <footer>18 insignias forman tu recorrido. Las 3 distinciones de coordinación son especiales y no bloquean tu avance. Las que ya ganaste cuentan. Solo ves la constelación actual; los premios y descuentos los define y entrega coordinación.</footer>
+    <footer>18 insignias forman tu recorrido. Las 3 distinciones de coordinación son especiales y no bloquean tu avance. Las que ya ganaste cuentan. Solo ves la constelación actual.</footer>
   </section>
 }
