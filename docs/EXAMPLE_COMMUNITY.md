@@ -18,7 +18,7 @@ Los correos usan el dominio reservado `.invalid`; no se crean contraseñas, sesi
 
 ## Carga y puntos de retorno
 
-Implementación privada en `server/example-community/data.ts`, `import.ts` y `assets/`. Sin migración:esquema25. No se crea un endpoint de importación. El arranque de Railway admite temporalmente la carga explícita y limitada al origen anterior; **retirar esa llamada al comprobar el despliegue**.
+Implementación privada en `server/example-community/data.ts`, `import.ts` y `assets/`. Sin migración:esquema25. No se crea un endpoint de importación. El arranque de Railway admitió temporalmente la carga explícita y limitada al origen anterior; **esa llamada se retira tras comprobarla**, conservando el conjunto ya almacenado. No reponerla para continuar trabajo de diseño.
 
 Antes de la primera carga se crea un respaldo SQLite consistente en la carpeta privada de respaldos del volumen y se comprueba su esquema/integridad/imágenes. Si falla la copia, no se carga el conjunto. Todas las inserciones se realizan en una sola transacción; cualquier error revierte el conjunto entero. Se conserva la configuración de participación, incluidas las reacciones y comentarios activados por el titular.
 
@@ -42,4 +42,8 @@ Conjunto de prompts:retratos naturales de diez adultos mexicanos ficticios, encu
 
 ## Publicación
 
-Pendiente de registrar el commit, el resultado del despliegue y la comprobación hospedada. No afirmar que los ejemplos ya están en el piloto hasta verificarlo.
+Publicado en `ops/cai-railway-pilot-2026-11-25` mediante `05979b6`/PR51. Railway `03caa8de-8593-4941-ba8c-4682717d171f`:success. Panel hospedado comprobado:17 alumnos activos/aprobados (antes7) y27 publicaciones (antes2). Los tres álbumes y las publicaciones ficticias aparecen en Ver comunidad; visor de los tres cerditos con archivo hospedado cargado1000×667. No se añadieron comentarios a publicaciones reales. La carga no puede completarse sin superar primero el respaldo privado verificado; no se descargó otra copia externa en esta tarea.
+
+La navegación que estaba abierta antes del despliegue tuvo un fallo transitorio al cargar un módulo de la vista administrativa; «Volver a cargar» abrió la comunidad correctamente. No se cambió la aplicación para ocultarlo. El recorrido visual de alumno, perfil ajeno, Tops y conversación se comprobó en la fixture aislada, no iniciando una sesión nueva de alumno real en el piloto.
+
+Cierre en `fix/cai-cierre-carga-ejemplos-2026-11-29`:se retiran las cinco líneas temporales del arranque y se conserva el importador privado/documentado para mantenimiento explícito. Ni los reinicios ni este cierre eliminan los ejemplos ya cargados. Fixture de revisión detenida y pestaña de prueba cerrada; el piloto permanece activo. No se accedió al panel privado de Railway ni a sus secretos.
