@@ -1,0 +1,59 @@
+:root {
+  --on-accent: #2B2A4C;
+  --on-strong: #FFFFFF;
+  color-scheme: light;
+  /* Base */
+  --canvas: #FFFBF3;        /* crema cálida, no blanco-azulado */
+  --surface: #FFFFFF;
+  --ink: #2B2A4C;           /* tinta índigo */
+  --muted: #5B5A7E;
+  --line: #ECE6D8;
+
+  /* Paleta viva: cada color con 3 variantes */
+  --sky-soft: #DDF0FF;   --sky: #2B8CFF;    --sky-strong: #0F66D1;
+  --sun-soft: #FFF1C2;   --sun: #FFC93C;    --sun-strong: #E5A100;
+  --orange-soft: #FFE3CF; --orange: #FF8A3D; --orange-strong: #C2410C;
+  --green-soft: #BFF0D4; --green: #3CCB7F;  --green-strong: #12804D;
+  --lilac-soft: #D9CCFF; --lilac: #A78BFA;  --violet-strong: #6D4AE0;
+  --turq-soft: #CFF5F2;  --turq: #19C3C8;   --turq-strong: #0E7C86;
+  --coral-soft: #FFD9D0; --coral: #FF7A66;  --coral-strong: #C23B2A;
+
+  /* Tipografía */
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --text-hero: clamp(2.75rem, 1rem + 7vw, 6rem);
+  --text-h2: clamp(2rem, 0.5rem + 4vw, 3.5rem);
+  --text-h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+
+  /* Forma */
+  --radius-s: 12px; --radius-m: 24px; --radius-l: 32px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(43 42 76 / .08);
+  --shadow-2: 0 10px 28px rgb(43 42 76 / .12);
+  --shadow-3: 0 28px 60px rgb(43 42 76 / .20);
+  --edge: 0 4px 0 rgb(43 42 76 / .16); /* borde inferior tipo botón "gordito" */
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-hero: 900ms;
+}
+
+/* Modo oscuro = "crepúsculo": más claro y violáceo, NO marino */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #2A2652;
+  --surface: #38336B;
+  --ink: #F6F4FF;
+  --muted: #C9C4EE;
+  --line: #4A4580;
+  /* Los colores vivos se mantienen; los -soft pasan a fondos translúcidos */
+  --sky-soft: rgb(43 140 255 / .22);   --sun-soft: rgb(255 201 60 / .20);
+  --orange-soft: rgb(255 138 61 / .22); --green-soft: rgb(60 203 127 / .20);
+  --lilac-soft: rgb(167 139 250 / .24); --turq-soft: rgb(25 195 200 / .20);
+  --coral-soft: rgb(255 122 102 / .22);
+}
+
+:root { --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink); --v2-muted: var(--muted); --v2-line: var(--line); --link-ink: #0F66D1; --focus-ring: #6D4AE0; }
+:root[data-theme='dark'] { --link-ink: #BEDDFF; --focus-ring: #FFC93C; }
+h1, h2, h3 { font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
