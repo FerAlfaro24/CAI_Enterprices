@@ -38,7 +38,11 @@ El titular autorizó la dirección de DESIGN_BRIEF y aprovecharla para reorganiz
 
 Capturas locales en `Entregables/Diseno-V2-2026-11-28`, fuera de Git; usan personas/cuentas/contenido ficticios y sustitutos de las fotos privadas. Procesos QA deben cerrarse al terminar. No publicar esos ejemplos en el piloto.
 
-## Límites y siguientes bloques
+## Publicación comprobada
+
+Código `851fb82` integrado y subido a `ops/cai-railway-pilot-2026-11-25`. El piloto recuperó HTTP 200 tras un 502 temporal del reinicio. Portada, registro y acceso renderizados en móvil con los dos temas, Bricolage aplicada, sin desbordamiento ni errores de ejecución: seis revisiones públicas nuevas. El recurso realmente servido `CommunityPage-BZTD45B2.js` respondió 200 e incluye Mi espacio, la constelación y el nuevo título del Inicio. Esto verifica la entrega del código; la comunidad autenticada se comprobó en la fixture local, sin abrir cuentas reales en producción. Vercel, main, release, esquema y datos conservados.
+
+## Pendientes funcionales
 
 **El Top sigue sin reglas definidas.** No se inventó un ranking ni una API de clasificación. Carga personal de foto de avatar/portada y apodo libre siguen pendientes de su bloque funcional: esta entrega mantiene el editor real actual, no muestra botones falsos ni guarda fotos solo en el navegador. Tampoco se amplió el nombre completo público de compañeros por el cambio visual; conservar privacidad requiere revisar ese contrato por separado. No decir que esas funciones ya existen porque haya una cubierta decorativa.
 
