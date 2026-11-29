@@ -55,4 +55,10 @@ Estas dependencias no justifican reconstruir funciones terminadas. El cierre glo
 
 ## Publicación
 
-Pendiente de verificar el despliegue del código de esta entrega; no confundir la fixture local con el piloto. La versión previa `a31ea90` sigue conservada como punto de retorno.
+Publicada e integrada por avance directo en `ops/cai-railway-pilot-2026-11-25`: código `c202423`, [PR#49](https://github.com/FerAlfaro24/CAI_Enterprices/pull/49). La versión previa `a31ea90` y la rama de trabajo siguen conservadas como puntos de retorno. Dos commits por bloques: contraseña `fc13045` y textos `c202423`.
+
+- GitHub informó `capable-growth - cai-piloto: success`; despliegue `a53946f9-638c-4be7-a03c-07bd000e0571`. No se abrió el panel privado de Railway.
+- Portada hospedada recargada: título sin Prototipo, texto nuevo, dos motivos de contacto y ausencia de las cifras/fechas ficticias comprobados. Formulario público administrativo con enlace ficticio no consumido muestra mínimo8 y el texto sin números obligatorios. No se envió ni se restableció una contraseña real.
+- `/healthz` y `/api/local/ready` responden200 con esquema25. Acceso de alumnos visible y configuración pública de Google habilitada; OAuth y envío no repetidos. Las pruebas autenticadas pertenecen a la fixture local, no a cuentas reales del piloto.
+- Servidor QA detenido; puertos4703/3303 cerrados. Capturas y bases ficticias conservadas fuera de Git. PR#44 sigue en borrador; main/release y producción Vercel conservados.
+- Este cierre técnico no convierte los datos comerciales ni el aviso de privacidad en información aprobada: siguen pendientes de CAI según la tabla anterior.
