@@ -17,6 +17,7 @@ import { contactRepository, validateContact } from './contact.ts'
 import { galleryRepository } from './gallery.ts'
 import { importOfficialMedia } from './official-media.ts'
 import { studentProfiles } from './public-profiles.ts'
+import { profileMediaBodyLimit, readProfileImage } from './profile-media.ts'
 import { adminRecovery, adminRecoveryMessage, type AdminRecoveryDelivery } from './admin-recovery.ts'
 import { adminTeam } from './admin-team.ts'
 import { studentRecords } from './student-records.ts'
@@ -280,6 +281,13 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       response.writeHead(200,{'Content-Type':'image/webp','Content-Length':bytes.length,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; sandbox"})
       response.end(bytes);return
     }
+    const profileImage = path.match(/^\/api\/local\/profile-images\/([a-f0-9-]{36})$/)
+    if (profileImage && method === 'GET') {
+      if (!studentAuth.session(request) && !auth.session(request)) throw new HttpError(401, 'Inicia sesión para ver la foto.')
+      const bytes = readProfileImage(db, profileImage[1]!)
+      response.writeHead(200, { 'Content-Type': 'image/webp', 'Content-Length': bytes.length, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'none'; sandbox" })
+      response.end(bytes); return
+    }
     if (path.startsWith('/api/local/student/')) {
       const user = studentAuth.session(request)
       if (!user) throw new HttpError(401, 'Tu sesión terminó o el acceso no está disponible. Vuelve a entrar o consulta con CAI.')
@@ -324,7 +332,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       if (path === '/api/local/student/profile' && method === 'GET') return json(response, 200, { profile: profiles.get(user) })
       if (path === '/api/local/student/profile' && method === 'PATCH') {
         limit(`profile:${user.id}`, 30, 15 * 60_000)
-        return json(response, 200, { profile: profiles.update(user, await protectedBody()) })
+        return json(response, 200, { profile: await profiles.update(user, await protectedBody(profileMediaBodyLimit), () => studentAuth.session(request)?.id === user.id) })
       }
       if (path === '/api/local/student/gallery' && method === 'GET') return json(response, 200, { images: gallery.forStudent(user) })
       if (path === '/api/local/student/notices' && method === 'GET') return json(response, 200, { notices: mail.forStudent(user) })

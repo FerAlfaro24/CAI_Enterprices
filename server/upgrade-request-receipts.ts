@@ -23,7 +23,7 @@ export async function upgradeRequestReceipts(config: RuntimeConfig, confirmation
     checkProductionDatabase(config, 23)
     migrateRequestReceipts(db)
   } finally { db.close() }
-  checkProductionDatabase(config)
+  checkProductionDatabase(config, 24)
   return { schema: 24, backupFile: basename(backupPath), before }
 }
 
@@ -31,7 +31,7 @@ export async function upgradeRequestReceipts(config: RuntimeConfig, confirmation
 export async function upgradeReceiptsAtStart(config: RuntimeConfig, authorization?: string) {
   if (authorization === undefined || authorization === '') return
   if (authorization !== '23-to-24') throw Error('Autorización de actualización no válida.')
-  try { checkProductionDatabase(config); return } catch { /* Únicamente se admite23 como origen. */ }
+  try { checkProductionDatabase(config, 24); return } catch { /* Únicamente se admite23 como origen. */ }
   return upgradeRequestReceipts(config, { confirmed: true, serviceStopped: true })
 }
 

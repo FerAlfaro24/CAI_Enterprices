@@ -4,6 +4,7 @@ import { transaction, type Database } from './database.ts'
 import { ageAt, HttpError, record } from './validation.ts'
 import { queueNotice } from './notices.ts'
 import { publicProfileId } from './public-profiles.ts'
+import { profileAppearance } from './profile-media.ts'
 import { administration } from './administration.ts'
 import { reactionSummary, saveReaction } from './reactions.ts'
 import { publicationCategories, publicationLimits, type OwnPost, type PublicationDecision, type PublicationDraft, type PublicationStatus, type PublishedPost, type ReviewPost, type StudentUser, type Submission } from './contracts.ts'
@@ -40,7 +41,7 @@ function publicPost(db: Database, row: Row): PublishedPost {
   const badge=grant?JSON.parse(String(grant.badge_json)) as {id:string;title:string}:null
   const learning=db.prepare('SELECT id FROM learning_achievements WHERE publication_id=?').get(row.id),photos=publicationPhotos(db,row.id)
   return { id: folio(row.id), title: row.title, body: row.body, category: row.category,
-    author: institutional ? {id:'cai-team',displayName:'Equipo CAI',avatarColor:'#1f56d6'} : { id: publicProfileId(db, row.author_id), displayName: profile!.displayName, avatarColor: profile!.avatarColor }, ...(institutional?{institutional:true,kind:row.kind,audience:row.audience,highlighted:row.highlighted===1,expiresAt:row.expires_at,showInGallery:row.show_in_gallery===1,photos:publicationPhotos(db,row.id)}:{}), ...(photos.length?{photos}:{}), ...(learning?{learningId:Number(learning.id)}:{}), createdAt: row.created_at, publishedAt: row.published_at, commentsOpen:row.comments_open===1,...(grant&&badge?{recognition:{badgeId:badge.id,title:badge.title,awardedAt:String(grant.awarded_at)}}:{}) }
+    author: institutional ? {id:'cai-team',displayName:'Equipo CAI',avatarColor:'#1f56d6'} : { id: publicProfileId(db, row.author_id), displayName: profile!.displayName, avatarColor: profile!.avatarColor, ...profileAppearance(db, row.author_id) }, ...(institutional?{institutional:true,kind:row.kind,audience:row.audience,highlighted:row.highlighted===1,expiresAt:row.expires_at,showInGallery:row.show_in_gallery===1,photos:publicationPhotos(db,row.id)}:{}), ...(photos.length?{photos}:{}), ...(learning?{learningId:Number(learning.id)}:{}), createdAt: row.created_at, publishedAt: row.published_at, commentsOpen:row.comments_open===1,...(grant&&badge?{recognition:{badgeId:badge.id,title:badge.title,awardedAt:String(grant.awarded_at)}}:{}) }
 }
 
 export function publications(db: Database) {

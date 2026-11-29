@@ -1,4 +1,5 @@
 import { migrateRequestReceipts } from './request-receipt-migration.ts'
+import { migrateProfileMedia } from './profile-media-migration.ts'
 import { migrateAccountEmail } from './account-email-migration.ts'
 import { migrateCommunityModeration } from './community-moderation-migration.ts'
 import { migrateNoticeHistory } from './notice-history-migration.ts'
@@ -322,6 +323,7 @@ export function migrateDatabase(db: DatabaseSync) {
   migrateCommunityModeration(db)
   migrateAccountEmail(db)
   migrateRequestReceipts(db)
+  migrateProfileMedia(db)
   return db
 }
 

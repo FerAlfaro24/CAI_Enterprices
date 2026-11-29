@@ -7,6 +7,7 @@ import { prepareProductionDatabase } from './production-storage.ts'
 import { startRuntime } from './runtime-server.ts'
 import { createRailwayProxy } from './railway-proxy.ts'
 import { upgradeReceiptsAtStart } from './upgrade-request-receipts.ts'
+import { upgradeProfileMediaAtStart } from './upgrade-profile-media.ts'
 
 async function main() {
   // No usar disco efímero como alternativa si falta el volumen. Una sola réplica.
@@ -42,11 +43,13 @@ async function main() {
   // Solo una autorización explícita permite actualizar23→24, con respaldo verificado.
   const upgrade = await upgradeReceiptsAtStart(config, process.env.CAI_UPGRADE_REQUEST_RECEIPTS)
   if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
+  const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA)
+  if (profileUpgrade) console.info(JSON.stringify({ event: 'profile_media_upgraded', schema: profileUpgrade.schema, backupFile: profileUpgrade.backupFile }))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })
   try { await new Promise<void>((done, fail) => { proxy.once('error', fail); proxy.listen(port, '0.0.0.0', () => { proxy.off('error', fail); done() }) }) }
   catch (error) { await app.stop(); throw error }
-  console.info(JSON.stringify({ event: 'railway_ready', schema: 24 }))
+  console.info(JSON.stringify({ event: 'railway_ready', schema: 25 }))
   let stopping = false
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => {
     if (stopping) return

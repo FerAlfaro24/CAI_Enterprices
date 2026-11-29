@@ -12,7 +12,7 @@ export async function verifyLocalBackup(path: string) {
     if (checks.length !== 1 || checks[0]?.quick_check !== 'ok') throw new Error('La copia no superó la comprobación de integridad de SQLite.')
     if (db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('La copia contiene referencias incompletas.')
     const version = Number(db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n)
-    if (![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(version)) throw new Error('La versión de esta copia no corresponde a un esquema local compatible. No se modificó ni migró.')
+    if (![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25].includes(version)) throw new Error('La versión de esta copia no corresponde a un esquema local compatible. No se modificó ni migró.')
     const counts = {
       requests: Number(db.prepare('SELECT COUNT(*) AS n FROM requests').get()!.n),
       students: Number(db.prepare('SELECT COUNT(*) AS n FROM students').get()!.n),
@@ -32,6 +32,12 @@ export async function verifyLocalBackup(path: string) {
     if(version>=19)for(const row of db.prepare('SELECT bytes,width,height FROM learning_images').iterate()) {
       const info=await sharp(row.bytes as Uint8Array).metadata()
       if(info.format!=='webp'||info.width!==Number(row.width)||info.height!==Number(row.height)||info.exif)throw Error('La copia contiene una imagen de logro inválida.')
+    }
+    if (version >= 25) for (const row of db.prepare('SELECT bytes,width,height FROM profile_images').iterate()) {
+      const image = sharp(row.bytes as Uint8Array, { failOn: 'warning', limitInputPixels: 1600 * 600 })
+      const meta = await image.metadata()
+      if (meta.format !== 'webp' || meta.width !== Number(row.width) || meta.height !== Number(row.height) || meta.exif) throw Error('La copia contiene una foto de perfil inválida.')
+      await image.timeout({ seconds: 8 }).stats()
     }
     return { schema: version, ...counts }
   } finally { db.close() }

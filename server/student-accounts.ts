@@ -6,6 +6,7 @@ import { hashPassword, tokenFrom, verifyPassword } from './auth.ts'
 import { transaction, type Database } from './database.ts'
 import { HttpError } from './validation.ts'
 import { publicProfileId } from './public-profiles.ts'
+import { profileAppearance } from './profile-media.ts'
 import { localCookies, sessionCookie, sessionCookieName, type CookiePolicy } from './session-cookie.ts'
 import { isValidStudentPassword, studentPasswordHint } from '../shared/student-password.ts'
 
@@ -24,7 +25,7 @@ type AccountRow = { id: number; payload: string; password_hash: string | null; r
 function userFrom(db: Database, row: AccountRow): StudentUser {
   const p = JSON.parse(row.payload) as Submission
   return { id: `CAI-${String(row.id).padStart(4, '0')}`, publicId: publicProfileId(db, row.id), role: 'student', name: `${p.firstName} ${p.lastName}`,
-    displayName: p.displayName, program: p.program, group: p.group, avatarColor: p.avatarColor }
+    displayName: p.displayName, program: p.program, group: p.group, avatarColor: p.avatarColor, ...profileAppearance(db, row.id) }
 }
 
 function idOf(id: string) {
@@ -145,7 +146,7 @@ export function studentAccounts(db: Database, cookies: CookiePolicy = localCooki
         WHERE r.status='aprobada' AND s.status='activo' ORDER BY s.joined_at DESC,r.id DESC`).all()
       return rows.map(row => {
         const p = JSON.parse(String(row.payload)) as Submission
-        return { id: publicProfileId(db, Number(row.id)), displayName: p.displayName, avatarColor: p.avatarColor, joinedAt: String(row.joined_at) }
+        return { id: publicProfileId(db, Number(row.id)), displayName: p.displayName, avatarColor: p.avatarColor, joinedAt: String(row.joined_at), ...profileAppearance(db, Number(row.id)) }
       })
     },
   }

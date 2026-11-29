@@ -80,12 +80,14 @@ export interface LocalStudent {
 export type StudentUser = {
   id: string; publicId: string; role: 'student'; name: string; displayName: string
   program: string; group: string; avatarColor: string
+  avatarPath?: string; coverPath?: string
 }
-export type GroupMember = { id: string; displayName: string; avatarColor: string; joinedAt?: string }
+export type GroupMember = { id: string; displayName: string; avatarColor: string; joinedAt?: string; avatarPath?: string; coverPath?: string }
 export type StudentProfile = {
   displayName: string; avatarColor: string; revision: number; nameOptions: string[] | null
+  avatarPath?: string; coverPath?: string
 }
-export type StudentProfileDraft = Pick<StudentProfile, 'displayName' | 'avatarColor' | 'revision'>
+export type StudentProfileDraft = Pick<StudentProfile, 'displayName' | 'avatarColor' | 'revision'> & { avatar?: string | null; cover?: string | null }
 export type ActivationInvitation = { path: string; expiresAt: string }
 export type AdminAccount = { id:number; name:string; email:string; active:boolean; activated:boolean; revision:number }
 export type StudentRecordValues = {

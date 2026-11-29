@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { transaction, type Database } from './database.ts'
 import type { StudentProfile, StudentUser, Submission } from './contracts.ts'
-import { abbreviatedNames, ageAt, HttpError, record, revisionOf } from './validation.ts'
+import { HttpError, record, revisionOf } from './validation.ts'
+import { prepareProfileImage, profileAppearance, sameProfileImage, storeProfileImages } from './profile-media.ts'
 
 /** Identificador público estable; no expone el folio privado de inscripción. */
 export function publicProfileId(db: Database, requestId: number): string {
@@ -22,26 +23,29 @@ export function studentProfiles(db: Database) {
   }
   const view = (row: ReturnType<typeof own>): StudentProfile => ({
     displayName: row.submission.displayName, avatarColor: row.submission.avatarColor, revision: row.revision,
-    nameOptions: ageAt(row.submission.birthDate) < 18 ? abbreviatedNames(row.submission.firstName, row.submission.lastName) : null,
+    nameOptions: null, ...profileAppearance(db, row.id),
   })
   return {
     get(user: StudentUser) { return view(own(user)) },
-    update(user: StudentUser, value: unknown): StudentProfile {
+    async update(user: StudentUser, value: unknown, authorized: () => boolean = () => true): Promise<StudentProfile> {
       const data = record(value)
-      if (Object.keys(data).some(key => !['revision', 'displayName', 'avatarColor'].includes(key))) throw new HttpError(400, 'El perfil contiene datos no admitidos.')
+      if (Object.keys(data).some(key => !['revision', 'displayName', 'avatarColor', 'avatar', 'cover'].includes(key))) throw new HttpError(400, 'El perfil contiene datos no admitidos.')
       const revision = revisionOf(data.revision)
       if (typeof data.displayName !== 'string' || !data.displayName.trim() || data.displayName.trim().length > 141 || /[\p{Cc}\p{Cf}]/u.test(data.displayName)) throw new HttpError(400, 'Escribe un nombre visible de 1 a 141 caracteres, en una sola línea.')
       if (typeof data.avatarColor !== 'string' || !/^#[a-f0-9]{6}$/i.test(data.avatarColor)) throw new HttpError(400, 'Revisa el color del avatar.')
       const displayName = data.displayName.trim(), avatarColor = data.avatarColor.toLowerCase()
+      const avatar = await prepareProfileImage(data.avatar, 'avatar'), cover = await prepareProfileImage(data.cover, 'cover')
       return transaction(db, () => {
+        if (!authorized()) throw new HttpError(401, 'Tu sesión terminó antes de guardar el perfil. Vuelve a entrar.')
         const row = own(user), current = view(row)
+        const matches = current.displayName === displayName && current.avatarColor.toLowerCase() === avatarColor && sameProfileImage(db, row.id, 'avatar', avatar) && sameProfileImage(db, row.id, 'cover', cover)
         // Un reintento idéntico confirma lo guardado sin repetir cambios ni auditoría.
         if (row.revision !== revision) {
-          if (row.revision === revision + 1 && current.displayName === displayName && current.avatarColor.toLowerCase() === avatarColor) return current
+          if (row.revision === revision + 1 && matches) return current
           throw new HttpError(409, 'Tu perfil cambió en otra ventana o coordinación actualizó tu ficha. Carga el perfil actual antes de guardar.')
         }
-        if (current.nameOptions && !current.nameOptions.includes(displayName)) throw new HttpError(400, 'El perfil de un menor debe conservar un nombre abreviado.')
-        if (current.displayName === displayName && current.avatarColor.toLowerCase() === avatarColor) return current
+        if (matches) return current
+        storeProfileImages(db, row.id, { avatar, cover })
         const submission = { ...row.submission, displayName, avatarColor }
         db.prepare('UPDATE requests SET payload=?, revision=revision+1 WHERE id=?').run(JSON.stringify(submission), row.id)
         db.prepare('UPDATE students SET revision=revision+1 WHERE request_id=?').run(row.id)

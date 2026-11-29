@@ -22,14 +22,14 @@ async function fixture() {
   const db = openDatabase(config.databasePath)
   const receipt = accessRepository(db).submit(validateSubmission({ className: 'Inglés', firstName: 'Alumno', lastName: 'Anterior', birthDate: '2000-01-01', email: 'old@example.test', displayName: 'Alumno A.', avatarColor: '#1f56d6', visibility: 'privado', message: '', acceptRules: true, acceptPrivacy: true }), randomUUID())
   const passwordHash = db.prepare('SELECT password_hash FROM admin_users').get()!.password_hash
-  db.exec('DROP TABLE request_receipts; DELETE FROM migrations WHERE version=24')
+  db.exec('DROP TABLE IF EXISTS profile_images; DELETE FROM migrations WHERE version=25; DROP TABLE request_receipts; DELETE FROM migrations WHERE version=24')
   db.close()
   return { config, receipt, passwordHash }
 }
 
 test('Actualización explícita 23→24 respalda, conserva datos/accesos y no envía acuses históricos', async () => {
   const f = await fixture()
-  assert.throws(() => checkProductionDatabase(f.config), /esquema 24/)
+  assert.throws(() => checkProductionDatabase(f.config), /esquema 25/)
   checkProductionDatabase(f.config, 23)
   const result = await upgradeRequestReceipts(f.config, { confirmed: true, serviceStopped: true })
   assert.equal(result.schema, 24)
@@ -41,7 +41,7 @@ test('Actualización explícita 23→24 respalda, conserva datos/accesos y no en
   await copyFile(join(f.config.dataDirectory, 'backups', result.backupFile), restoredPath)
   assert.deepEqual(await verifyLocalBackup(restoredPath), backup)
   checkProductionDatabase({ ...f.config, dataDirectory: restored, databasePath: restoredPath }, 23)
-  checkProductionDatabase(f.config)
+  checkProductionDatabase(f.config, 24)
   const db = new DatabaseSync(f.config.databasePath, { readOnly: true })
   try {
     assert.equal(db.prepare('SELECT password_hash FROM admin_users').get()!.password_hash, f.passwordHash)
