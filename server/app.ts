@@ -98,8 +98,8 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
     limit(`all:${clientAddress}`, 600, 60_000)
     if (path === '/api/local/health' && method === 'GET') return json(response, 200, { status: 'ok', mode: policy.mode === 'production' ? 'production' : 'local-test' })
     if (path === '/api/local/ready' && method === 'GET') {
-      db.prepare('SELECT 1').get()
-      return json(response, 200, { status: 'ok' })
+      const schema = Number(db.prepare('SELECT max(version) AS version FROM migrations').get()!.version)
+      return json(response, 200, { status: 'ok', schema })
     }
     if (path === '/api/local/delivery/config' && method === 'GET') return json(response, 200, { enabled:emails.enabled, adminEnabled:Boolean(options.adminRecoveryDelivery) })
     if (path === '/api/local/catalog' && method === 'GET') return json(response, 200, config.publicCatalog())

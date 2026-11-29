@@ -43,7 +43,7 @@ async function main() {
   // Solo una autorización explícita permite actualizar23→24, con respaldo verificado.
   const upgrade = await upgradeReceiptsAtStart(config, process.env.CAI_UPGRADE_REQUEST_RECEIPTS)
   if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
-  const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA)
+  const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA, process.env.CAI_UPGRADE_PROFILE_MEDIA_ORIGIN)
   if (profileUpgrade) console.info(JSON.stringify({ event: 'profile_media_upgraded', schema: profileUpgrade.schema, backupFile: profileUpgrade.backupFile }))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })

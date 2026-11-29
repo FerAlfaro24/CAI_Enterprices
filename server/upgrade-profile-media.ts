@@ -26,9 +26,10 @@ export async function upgradeProfileMedia(config: RuntimeConfig, confirmation: {
   return { schema: 25, backupFile: basename(path), before }
 }
 
-export async function upgradeProfileMediaAtStart(config: RuntimeConfig, authorization?: string) {
+export async function upgradeProfileMediaAtStart(config: RuntimeConfig, authorization?: string, authorizedOrigin?: string) {
   if (!authorization) return
   if (authorization !== '24-to-25') throw Error('Autorización de actualización no válida.')
+  if (authorizedOrigin && (config.policy.mode !== 'production' || config.policy.publicOrigin !== authorizedOrigin)) throw Error('La autorización de actualización pertenece a otro sitio.')
   try { checkProductionDatabase(config, 25); return } catch { /* Solo admite 24 como origen. */ }
   return upgradeProfileMedia(config, { confirmed: true, serviceStopped: true })
 }

@@ -21,6 +21,7 @@ test('Fotos de perfil persistentes: autorización, imágenes y edición atómica
   const listen = async () => { app.server.listen(0, '127.0.0.1'); await once(app.server, 'listening'); const address = app.server.address(); assert.ok(address && typeof address === 'object'); base = `http://127.0.0.1:${address.port}` }
   const close = () => new Promise<void>((done, fail) => app.server.close(error => error ? fail(error) : done()))
   await listen(); t.after(async () => { if (app.server.listening) await close() })
+  assert.deepEqual(await (await fetch(base + '/api/local/ready')).json(), { status: 'ok', schema: 25 })
   const password = 'Contraseña exclusivamente ficticia 2026', hash = await hashPassword(password)
   const admin = Number(app.db.prepare("INSERT INTO admin_users(email,name,password_hash,role) VALUES ('admin@example.test','Prueba',?,'admin')").run(hash).lastInsertRowid)
   const ids: number[] = [], cookies: string[] = []
