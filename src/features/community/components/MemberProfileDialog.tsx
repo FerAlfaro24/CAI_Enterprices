@@ -1,4 +1,5 @@
 import { GoogleAccountLink } from '../../local-access/GoogleAccountLink'
+import { OwnAccountPanel } from './OwnAccountPanel'
 import { SocialProfileContent } from './SocialProfileContent'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
@@ -26,6 +27,7 @@ export function MemberProfileDialog({ memberId, onClose, onOpenNotifications }: 
   const personalPosts = state.posts.filter((post) => post.authorId === member.id)
   if (connection) {
     const isOwn=member.id===connection.user.publicId
+    if (isOwn) return <OwnAccountPanel connection={connection} onClose={onClose} onOpenNotifications={onOpenNotifications} />
     const recent=connection.badges.grants.filter(grant=>grant.status==='active').slice(0,3)
     return <dialog ref={dialog} className={`${s.profileDialog} ${s.memberDialog}`} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onCancel={event=>{event.preventDefault();if(!connection.busy)onClose()}}>
       <div className={s.dialogHeading}><div><span className={s.eyebrow}>{isOwn?'MI ESPACIO':'MIEMBRO DEL GRUPO'}</span><h2 id={`${id}-title`}>{member.alias}</h2></div><button className={s.iconButton} disabled={connection.busy} type="button" onClick={onClose} aria-label="Cerrar perfil"><CommunityIcon name="close"/></button></div>

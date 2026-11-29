@@ -6,7 +6,7 @@
   --canvas: #FFFBF3;        /* crema cálida, no blanco-azulado */
   --surface: #FFFFFF;
   --ink: #2B2A4C;           /* tinta índigo */
-  --muted: #5B5A7E;
+  --muted: #555474;
   --line: #ECE6D8;
 
   /* Paleta viva: cada color con 3 variantes */
@@ -44,7 +44,7 @@
   --canvas: #2A2652;
   --surface: #38336B;
   --ink: #F6F4FF;
-  --muted: #C9C4EE;
+  --muted: #D2CEF2;
   --line: #4A4580;
   /* Los colores vivos se mantienen; los -soft pasan a fondos translúcidos */
   --sky-soft: rgb(43 140 255 / .22);   --sun-soft: rgb(255 201 60 / .20);

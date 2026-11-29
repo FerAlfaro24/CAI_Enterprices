@@ -7,7 +7,7 @@ import { communityHighlights, type CommunityHighlight } from './highlights'
 import s from './home.module.css'
 
 export function ConnectedHomeHero() {
-  const { state, dispatch } = useCommunity(), { setDetail } = useCommunityDialogs()
+  const { state, dispatch, connection } = useCommunity(), { setDetail } = useCommunityDialogs()
   const reduced = useReducedMotionPreference(), id = useId()
   const slides = useMemo(() => communityHighlights(state.posts), [state.posts])
   const [selected, setSelected] = useState(() => slides[0]?.id ?? '')
@@ -34,7 +34,7 @@ export function ConnectedHomeHero() {
     else dispatch({ type: 'section', section: 'gallery' })
   }
   return <section className={s.liveHero} aria-labelledby="community-title">
-    <header className={s.liveWelcome}><div><span className={s.sectionEyebrow}>EL INGLÉS NOS CONECTA</span><h1 id="community-title" tabIndex={-1}>Tu comunidad, <em>al día.</em></h1><p>Avisos, historias y momentos para seguir conectados.</p></div><button className={s.navyButton} type="button" onClick={() => dispatch({ type: 'section', section: 'challenges' })}>Practicar inglés <CommunityIcon name="arrow" size={17} /></button></header>
+    <header className={s.liveWelcome}><div><span className={s.sectionEyebrow}>QUÉ GUSTO VERTE, {connection?.user.displayName ?? 'COMUNIDAD'}</span><h1 id="community-title" tabIndex={-1}>Aquí conectan<br /><em>nuestras historias.</em></h1><p>Algo que aprendiste. Una foto. Un pequeño gran momento.</p></div><button className={s.navyButton} type="button" onClick={() => dispatch({ type: 'section', section: 'challenges' })}>Mi reto de hoy <CommunityIcon name="arrow" size={17} /></button></header>
     {slide ? <>
 
       <div className={s.liveFeature} data-highlight-kind={slide.kind} role="region" aria-roledescription="carrusel" aria-label="Avisos de CAI" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>

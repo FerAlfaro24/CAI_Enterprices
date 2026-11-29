@@ -6,12 +6,14 @@ import s from './community.module.css'
 import { MemberDirectory } from './components/MemberDirectory'
 import { ModerationPanel, MySubmissions } from './components/ModerationPanel'
 import { CommunitySectionLayout } from './components/CommunitySectionLayout'
+import { PersonalSpace } from './components/PersonalSpace'
 import { HomeView } from './home/HomeView'
 import { ChallengesView } from './challenges/ChallengesView'
 import { GalleryView } from './gallery/GalleryView'
 import { AchievementsView } from './achievements/AchievementsView'
 
 const headings: Record<Section, { eyebrow: string; title: string; description: string }> = {
+  space: { eyebrow: '', title: '', description: '' },
   home: { eyebrow: '', title: '', description: '' },
   achievements: { eyebrow: 'AVANCES A TU PROPIO RITMO', title: 'Celebramos el paso, no la perfección.', description: 'Una palabra que por fin sale, una conversación que empieza. Aquí todos los avances tienen un lugar.' },
   gallery: { eyebrow: 'MOMENTOS QUE NOS ACERCAN', title: 'Una comunidad, muchas historias.', description: 'Un álbum de inspiración con fotografías de stock. Ninguna imagen representa a alumnos o instalaciones de CAI.' },
@@ -34,6 +36,7 @@ export function CommunityWorkspace() {
     return () => cancelAnimationFrame(frame)
   }, [state.focusedPostId, state.focusRequest, state.section])
 
+  if (state.section === 'space') return <PersonalSpace key={state.spaceMemberId ?? connection?.user.publicId ?? 'demo'} />
   if (state.section === 'home') return <HomeView key={state.resetKey} />
   if (state.section === 'challenges') return <ChallengesView />
   if (state.section === 'gallery') return <GalleryView key={state.resetKey} />

@@ -672,3 +672,14 @@
 .photoViewer { margin:auto; font:inherit; }
 .photoViewerHeading h2 { font-weight:750; }
 .photoViewerHeading .iconButton { width:44px; height:44px; }
+
+/* Navegación v2: marca legible en ambos temas y cinco apartados. */
+.brandMark { background: var(--sky-strong); color: var(--on-strong); }
+.sectionNav { gap: clamp(4px,1vw,20px); }
+.community h1, .community h2, .community h3 { font-family: var(--font-display); }
+@media(max-width:700px) { .sectionNav { justify-content: space-between; gap: 4px; overflow-x: auto; }.sectionNav button { flex-shrink: 0; font-size: 12px; padding-inline: 10px; } }
+
+@media(max-width:700px) {
+ .connectedHeader .sectionNav { display:flex; flex-wrap:nowrap; justify-content:space-between; gap:2px; width:100%; overflow-x:auto; }
+ .connectedHeader .sectionNav button { flex-shrink:0; font-size:12px; padding:8px 5px; min-height:44px; white-space:nowrap; }
+}

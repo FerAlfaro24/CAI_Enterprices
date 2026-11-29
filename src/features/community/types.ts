@@ -1,6 +1,6 @@
 import type { BadgeRequest } from './achievements/types'
 
-export type Section = 'home' | 'achievements' | 'gallery' | 'challenges' | 'members'
+export type Section = 'home' | 'achievements' | 'gallery' | 'challenges' | 'members' | 'space'
 export type FeedFilter = 'recent' | 'achievements' | 'experiences' | 'celebrated'
 export type DemoMode = 'student' | 'moderator'
 export type Category = 'announcement' | 'achievement' | 'experience' | 'gallery' | 'event'
@@ -81,6 +81,7 @@ export interface Attempt {
 export interface CommunityState {
   posts: Post[]
   mode: DemoMode
+  spaceMemberId?: string
   section: Section
   achievementTab?: 'mine' | 'badges' | 'community'
   filter: FeedFilter
@@ -97,6 +98,7 @@ export interface CommunityState {
 export type CommunityAction =
   | { type: 'section'; section: Section; achievementTab?: 'mine' | 'badges' | 'community' }
   | { type: 'achievementTab'; tab: 'mine' | 'badges' | 'community' }
+  | { type: 'openSpace'; memberId: string }
   | { type: 'filter'; filter: FeedFilter }
   | { type: 'mode'; mode: DemoMode }
   | { type: 'react'; postId: string; reaction: Reaction }
