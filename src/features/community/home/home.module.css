@@ -480,6 +480,16 @@
 .feedFilterControl { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
 .feedFilterControl select { min-height: 44px; max-width: 100%; padding: 10px 36px 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper); color: var(--text); font: inherit; }
 .home .recentAlbums { border-radius: var(--radius-m); }
+.home .recognition h2, .home .recognition .moduleEyebrow { color: var(--on-accent); }
+/* Mantener cabecera, filtros y publicaciones dentro de una misma sección móvil. */
+@media(max-width:700px) {
+  .home .feedArea { display: block; order: 1; }
+  .home .socialFeed { display: block; }
+  .home .feedMeta { margin: 18px 0; }
+  .home .challengeArea { order: 2; }
+  .home .welcomeArea { order: 3; }
+  .home .recognitionArea { order: 4; }
+}
 @media(max-width:650px) { .home .liveWelcome { padding: 26px 22px; border-radius: 26px; }.home .liveWelcome h1 { font-size: clamp(34px,9vw,48px); }.home .liveWelcome h1 em { text-decoration-thickness: 4px; }.home .liveWelcome > button { align-self: flex-start; }.home .livePhoto { margin: 8px; }.home .liveCaption { padding: 24px; }.home .liveCaption h2 { font-size: 30px; } }
 
 .home .liveWelcome { padding-block: 34px; }.home .liveWelcome h1 { font-size: clamp(40px,5vw,64px); }.home .liveWelcome p { margin-top: 14px; }

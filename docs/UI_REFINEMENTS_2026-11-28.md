@@ -1,5 +1,7 @@
 # Ajustes de interfaz acordados — 28-11-2026
 
+**Integración vigente:** [Diseño v2 y reorganización](DESIGN_V2_INTEGRATION.md). Inicio, Perfil/Mi espacio, Logros, Galería y presentación de Retos ahora se trabajan juntos. Los pendientes históricos siguientes no significan que haya que repetir esos cambios; carga de avatar/portada, apodo libre y reglas del Top conservan su estado pendiente.
+
 ## Primera entrega: puntos1–3
 
 Rama `fix/cai-registration-review-ui-2026-11-28`, desde ops/03847e1. Casilla de privacidad provisional retirada del registro normal y Google. Se elimina su validación obligatoria en el registro por clase y se guarda acceptPrivacy=false: no se fabrica consentimiento. Contratos/bases históricas conservados, sin migración; normas de comunidad siguen obligatorias.

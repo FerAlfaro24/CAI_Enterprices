@@ -1,5 +1,7 @@
 # CAI — estado vigente
 
+**Diseño v2 y reorganización 28-11:** `design/cai-v2-integracion-2026-11-28`, desde 1069a03, reúne temas claros/crepúsculo, Inicio social, Perfil compacto/Mi espacio independiente, Logros sin Comunidad, Galería unificada y Retos simplificados. [Entrega, pruebas y límites](DESIGN_V2_INTEGRATION.md). Respaldo anterior en `backup/diseno-actual-2026-11-28`/1069a03. No recrear estos bloques ni cambiar datos; Top, avatar/portada y apodo libre siguen pendientes.
+
 **Registro rediseñado28-11:** `design/cai-registration-2026-11-28`, desde7b59ec4; conserva opciones, tres pasos y acceso. Nueva composición CAI, ilustración CSS, tipografía/colores/pasos/tarjetas y móvil; Google, nacimiento y SPAM conservados. [Evidencia y continuidad](UI_REFINEMENTS_2026-11-28.md#rediseño-completo-del-registro). No repetir funciones ni migraciones.
 
 **Ajustes de interfaz28-11:** puntos1–3 implementados en `fix/cai-registration-review-ui-2026-11-28`, desde ops/03847e1: registro sin casilla provisional ni consentimiento inventado, solicitud en revisión rediseñada y sin Consultar estado.26 pruebas específicas, build/lint y revisión Brave adaptable correctas. [Entrega y lista pendiente4–10](UI_REFINEMENTS_2026-11-28.md). Esta lista nueva prevalece sobre reglas visuales históricas; Top ahora autorizado, reglas por concretar.

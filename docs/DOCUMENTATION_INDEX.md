@@ -1,5 +1,7 @@
 # CAI — índice y clasificación de toda la documentación
 
+**Diseño v2 y reorganización 28-11:** `design/cai-v2-integracion-2026-11-28`, desde 1069a03, reúne temas claros/crepúsculo, Inicio social, Perfil compacto/Mi espacio independiente, Logros sin Comunidad, Galería unificada y Retos simplificados. [Entrega, pruebas y límites](DESIGN_V2_INTEGRATION.md). Respaldo anterior en `backup/diseno-actual-2026-11-28`/1069a03. No recrear estos bloques ni cambiar datos; Top, avatar/portada y apodo libre siguen pendientes.
+
 **Publicado y comprobado — 28-11:** continuar en `ops/cai-railway-pilot-2026-11-25`, con acuse por correo y contraseña de CAI obligatoria también para Google. Integración autorizada hasta `03aba45`; base24 tras respaldo23 verificado, autorización temporal retirada y bootstrap=false. CAI-0005 registrada/aprobada; acuse y aprobación recibidos en Recibidos del buzón institucional, formulario de contraseña abierto. [Despliegue, evidencia y pendientes](PILOT_DEPLOYMENT_2026-11-28.md). Google real pendiente de comprobación manual por bloqueo de permisos del navegador; no crear contraseñas por el titular. Vercel/main/release y claves existentes conservados.
 
 Los estados fechados siguientes conservan evidencia histórica; ante contradicciones prevalece el informe del28-11. No repetir permisos, migración o envíos históricos.

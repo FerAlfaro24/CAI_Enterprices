@@ -675,6 +675,9 @@
 
 /* Navegación v2: marca legible en ambos temas y cinco apartados. */
 .brandMark { background: var(--sky-strong); color: var(--on-strong); }
+.communityFooter { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
+.communityFooter a { color: var(--primary); }
+.communityFooter > span:first-child { color: var(--text); }
 .sectionNav { gap: clamp(4px,1vw,20px); }
 .community h1, .community h2, .community h3 { font-family: var(--font-display); }
 @media(max-width:700px) { .sectionNav { justify-content: space-between; gap: 4px; overflow-x: auto; }.sectionNav button { flex-shrink: 0; font-size: 12px; padding-inline: 10px; } }

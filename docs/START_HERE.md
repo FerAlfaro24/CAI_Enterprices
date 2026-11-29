@@ -1,5 +1,7 @@
 # CAI — empieza aquí
 
+**Diseño v2 y reorganización 28-11:** `design/cai-v2-integracion-2026-11-28`, desde 1069a03, reúne temas claros/crepúsculo, Inicio social, Perfil compacto/Mi espacio independiente, Logros sin Comunidad, Galería unificada y Retos simplificados. [Entrega, pruebas y límites](DESIGN_V2_INTEGRATION.md). Respaldo anterior en `backup/diseno-actual-2026-11-28`/1069a03. No recrear estos bloques ni cambiar datos; Top, avatar/portada y apodo libre siguen pendientes.
+
 **Publicado y comprobado — 28-11:** continuar en `ops/cai-railway-pilot-2026-11-25`, con acuse por correo y contraseña de CAI obligatoria también para Google. Integración autorizada hasta `03aba45`; base24 tras respaldo23 verificado, autorización temporal retirada y bootstrap=false. CAI-0005 registrada/aprobada; acuse y aprobación recibidos en Recibidos del buzón institucional, formulario de contraseña abierto. [Despliegue, evidencia y pendientes](PILOT_DEPLOYMENT_2026-11-28.md). Google real pendiente de comprobación manual por bloqueo de permisos del navegador; no crear contraseñas por el titular. Vercel/main/release y claves existentes conservados.
 
 Los estados fechados siguientes conservan evidencia histórica; ante contradicciones prevalece el informe del28-11. No repetir permisos, migración o envíos históricos.
@@ -33,13 +35,13 @@ Node >=24.12.0 y npm >=10. Para un clon existente, comprobar `git status`, guard
 
 ## Abrir una muestra segura
 
-[RUN_LOCAL](RUN_LOCAL.md) explica cómo iniciar una fixture nueva de comunidad, separada de `.local/cai.sqlite`, con cuenta exclusivamente ficticia. No ejecutar setup o backend sobre una instalación previa para probar la rama. La rama ops actual requiere esquema24 en sus nuevas fixtures; las bases antiguas no retroceden al cambiar de rama.
+[RUN_LOCAL](RUN_LOCAL.md) explica cómo iniciar una fixture nueva de comunidad, separada de `.local/cai.sqlite`, con cuenta exclusivamente ficticia. No ejecutar setup o backend sobre una instalación previa para probar la rama. La rama ops actual requiere esquema 24 en sus nuevas fixtures; las bases antiguas no retroceden al cambiar de rama.
 
 Rutas: `/` portada, `/registro` solicitud, `/login` alumno, `/community` comunidad protegida, `/admin` panel. El alumno necesita aprobación y acceso activado; administrar no crea una sesión de alumno. Verificar renderizado además de HTTP. El piloto Railway indicado arriba ya está publicado; los servidores de pruebas locales no se mantienen activos por tener esta documentación.
 
 ## Qué está integrado
 
-Sitio público, registro simplificado, comunidad compartida entre clases, panel completo, alumnos/expediente/equipo, publicaciones/avisos/carrusel, comentarios inmediatos y moderación, reacciones, fotos privadas/visor, perfiles, Logros con imágenes,21 insignias y Retos diarios de inglés. Backend y SQLite esquema24 en ops; Google y envío real por SMTP comprobados en muestras locales.
+Sitio público, registro simplificado, comunidad compartida entre clases, panel completo, alumnos/expediente/equipo, publicaciones/avisos/carrusel, comentarios inmediatos y moderación, reacciones, fotos privadas/visor, perfiles, Logros con imágenes,21 insignias y Retos diarios de inglés. Backend y SQLite esquema 24 en ops; Google y envío real por SMTP comprobados en muestras locales.
 
 No volver a desarrollar funciones por leer los próximos pasos de un informe antiguo. [PROJECT_STATE](PROJECT_STATE.md) y los informes especializados detallan sus pruebas y límites.
 
