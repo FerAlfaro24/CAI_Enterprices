@@ -30,7 +30,7 @@
 .dayTrack button[aria-current] { border-color: var(--primary); box-shadow: inset 0 -3px 0 var(--primary); color: var(--primary); }
 .dayTrack button[data-completed='true'] { background: var(--success-bg); color: var(--success-ink); }
 .challengeGrid { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 24px; align-items: start; margin-top: 28px; }
-.questionPanel { min-width: 0; border: 1px solid var(--line); border-top: 5px solid #1f56d6; border-radius: 6px 24px 24px; background: var(--paper); color: var(--navy); box-shadow: var(--shadow-rest); }
+.questionPanel { min-width: 0; border: 1px solid var(--line); border-top: 5px solid var(--sky-strong); border-radius: 6px 24px 24px; background: var(--paper); color: var(--navy); box-shadow: var(--shadow-rest); }
 .questionForm { display: flex; flex-direction: column; padding: 28px; }
 .questionMeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .questionMeta > span { display: inline-flex; align-items: center; min-height: 30px; color: var(--primary); font-size: 11px; font-weight: 800; line-height: 1.5; }
@@ -46,8 +46,8 @@
 .optionLetter { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--selected-border); border-radius: 10px; background: var(--paper); color: var(--primary); font-size: 19px; font-weight: 800; }
 .optionText { font-size: 21px; font-weight: 700; line-height: 1.25; }
 .optionState { grid-column: 2; min-height: 15px; font-size: 11px; font-weight: 750; line-height: 1.4; }
-.selected { color: #0a1f4d; background: #fff3c7; border-color: #a77b0c; box-shadow: inset 4px 0 0 #ffcd1f; }
-.selected .optionLetter { background: #ffcd1f; color: #0a1f4d; border-color: #a77b0c; }
+.selected { color: var(--v2-ink); background: #fff3c7; border-color: #a77b0c; box-shadow: inset 4px 0 0 var(--sun); }
+.selected .optionLetter { background: var(--sun); color: var(--v2-ink); border-color: #a77b0c; }
 .correct { color: #164632; background: #e2f5e9; border-color: #2d7655; box-shadow: inset 4px 0 0 #2d7655; }
 .correct .optionLetter { background: #164632; color: white; border-color: #164632; }
 .incorrect { color: #7c3028; background: #ffede7; border-color: #bd6553; box-shadow: inset 4px 0 0 #bd6553; }
@@ -67,13 +67,13 @@
 .result > span { display: block; margin-top: 14px; font-weight: 750; font-size: 14px; }
 .result small { display: block; margin-top: 8px; color: inherit; font-size: 11px; line-height: 1.6; }
 .rewards { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.rewardCard { padding: 24px; border: 1px solid #dcae15; border-radius: 4px 24px 24px; background: #ffcd1f; color: #0a1f4d; }
-.rewardCard .eyebrow { color: #0a1f4d; }
+.rewardCard { padding: 24px; border: 1px solid #dcae15; border-radius: 4px 24px 24px; background: var(--sun); color: var(--v2-ink); }
+.rewardCard .eyebrow { color: var(--v2-ink); }
 .rewardArtwork { float: right; display: block; width: 112px; height: 112px; margin: 14px -8px 0 6px; }
 .rewardArtwork img { display: block; width: 100%; height: 100%; }
 .rewardCard h2 { margin: 18px 0 12px; font-size: 35px; font-weight: 800; line-height: 1.02; letter-spacing: -1px; }
 .rewardCard > p { font-size: 14px; line-height: 1.6; }
-.rewardStrip { clear: both; display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #a77b0c; color: #0a1f4d; font-size: 13px; font-weight: 800; }
+.rewardStrip { clear: both; display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #a77b0c; color: var(--v2-ink); font-size: 13px; font-weight: 800; }
 .collection { padding: 22px 0; border-top: 2px solid var(--line); border-bottom: 1px solid var(--line); }
 .collection h2, .learnCard h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--navy); font-size: 22px; font-weight: 750; line-height: 1.15; letter-spacing: -.5px; }
 .badges { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
@@ -210,13 +210,13 @@
 }
 
 /* Retos: recorrido diario, puntuación protagonista y controles táctiles. */
-.mission { padding:24px; min-width:0; border:1px solid #dfb844; border-radius:26px; background:linear-gradient(135deg,#fff5c9,#ffe69b); color:#14284a; box-shadow:0 5px 0 #dfb844, 0 12px 24px #10255210; }
+.mission { padding:24px; min-width:0; border:1px solid #dfb844; border-radius:26px; background:linear-gradient(135deg,#fff5c9,#ffe69b); color:var(--v2-ink); box-shadow:0 5px 0 #dfb844, 0 12px 24px #10255210; }
 .missionTop { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
 .mission .sectionKicker { color:#71571a; margin:0; }
-.streakPill { display:flex; align-items:center; gap:5px; padding:6px 10px; border-radius:999px; background:#14284a; color:#fff; font-size:11px; font-weight:750; }
+.streakPill { display:flex; align-items:center; gap:5px; padding:6px 10px; border-radius:999px; background:var(--v2-surface); color:#fff; font-size:11px; font-weight:750; }
 .score { display:flex; align-items:center; gap:15px; margin:20px 0; }
 .scoreStar { display:grid; place-items:center; flex:none; height:68px; width:68px; font-size:56px; color:#896008; text-shadow:0 2px 0 #fff9; transform:rotate(-10deg); }
-.score strong { display:block; color:#14284a; font-size:clamp(40px,4vw,62px); line-height:1; letter-spacing:-2px; font-weight:850; }
+.score strong { display:block; color:var(--v2-ink); font-size:clamp(40px,4vw,62px); line-height:1; letter-spacing:-2px; font-weight:850; }
 .score>div>span { display:block; margin-top:7px; font-size:11px; color:#5e501e; }
 .missionProgress { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; }
 .missionProgress>span { font-weight:750; }
@@ -224,9 +224,9 @@
 .progressTrack>span { display:block; height:100%; min-width:0; border-radius:999px; background:#18784b; transition:width .35s ease; }
 .missionPath { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 14px; }
 .missionPath::before { content:''; position:absolute; left:15%; right:15%; top:25px; height:3px; background:#cfad58; }
-.missionPath>button { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; padding:0; border:0; min-width:0; background:transparent; color:#14284a; font-size:16px; font-weight:800; }
+.missionPath>button { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; padding:0; border:0; min-width:0; background:transparent; color:var(--v2-ink); font-size:16px; font-weight:800; }
 .missionPath>button>span { display:grid; place-items:center; width:52px; height:52px; border:2px solid #fff9; border-radius:18px; background:#fff9; box-shadow:0 4px 0 #cfad58; }
-.missionPath>button[aria-current]>span { background:#1f56d6; color:white; box-shadow:0 4px 0 #103a9a; }
+.missionPath>button[aria-current]>span { background:var(--sky-strong); color:white; box-shadow:0 4px 0 #103a9a; }
 .missionPath>button[data-completed='true']>span { background:#18784b; color:#fff; box-shadow:0 4px 0 #105334; }
 .missionPath small { font-size:10px; line-height:1.35; }
 .mission>p { font-size:11px; color:#65501c; text-align:center; }
@@ -315,3 +315,28 @@
 
 .connected .finished h2,.history h2 { font-weight:800; }
 @media(max-width:560px) { .connected .finished .finishMedal { display:none; } }
+
+
+.challenges { --section-accent: var(--violet-strong); }
+.challenges.connected .pageHeading { grid-template-columns: minmax(0,1fr); gap: 18px; padding: clamp(26px,4vw,46px); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--lilac-soft); }
+.challenges .pageHeading h1 { color: var(--text); font-family: var(--font-display); font-size: clamp(38px,5vw,64px); letter-spacing: -.05em; }
+.challenges .pageHeading h1 em, .challenges .pageHeading .eyebrow { color: var(--text); }
+.challenges .howItWorks { margin-top: 16px; }
+.challenges .questionPanel { border: 1px solid var(--line); border-top: 5px solid var(--lilac); border-radius: var(--radius-l); box-shadow: var(--shadow-1); }
+.challenges .questionForm legend { font-family: var(--font-display); font-weight: 700; letter-spacing: -.04em; }
+.challenges .mission { align-self: start; position: sticky; top: 110px; background: var(--green-soft); border: 1px solid var(--line); border-radius: var(--radius-l); color: var(--text); box-shadow: var(--edge); }
+.challenges .mission p,.challenges .mission .sectionKicker,.challenges .score strong,.challenges .score span,.challenges .missionProgress,.challenges .totalPoints { color: var(--text); }
+.challenges .streakPill { background: var(--paper); color: var(--text); border: 1px solid var(--line); }
+.challenges .scoreStar { color: var(--text); }
+.challenges .checkButton { background: var(--violet-strong); color: var(--on-strong); border-radius: 16px; box-shadow: var(--edge); }
+.challenges .finished { background: var(--green-soft); color: var(--text); border-radius: var(--radius-l); border-color: var(--line); }
+.challenges .finished h2,.challenges .finished p,.challenges .finished strong { color: var(--text); }
+.dailyFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--paper); }
+.dailyFooter span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }.dailyFooter strong { font-size: 15px; }.dailyFooter p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 6px 0 0; }
+@media(max-width:700px) { .challenges .mission { position: static; }.challenges .challengeGrid { display: flex; flex-direction: column; }.challenges .questionStage,.challenges .mission { width: 100%; } }
+
+.challenges.connected .pageHeading { padding: 28px 36px; }.challenges .pageHeading h1 { font-size: clamp(34px,4.5vw,54px); }
+@media(max-width:650px) { .challenges.connected .pageHeading { padding: 24px; }.challenges .pageHeading h1 { font-size: 34px; } }
+
+.challenges .missionPath button[data-result='pending'] > span { background: var(--paper); color: var(--text); border-color: var(--line); }
+.challenges .missionPath button[aria-current='step'][data-result='pending'] > span { background: var(--violet-strong); color: var(--on-strong); border-color: var(--violet-strong); }
