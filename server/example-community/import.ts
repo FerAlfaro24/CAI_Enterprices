@@ -17,10 +17,11 @@ import { exampleAlbums, exampleDataset, exampleOrigin, examplePeople, exampleWor
 
 const marker = exampleDataset + '.applied'
 const stamp = (time: number) => new Date(time).toISOString()
-const key = (value: string) => {
+export const exampleKey = (value: string) => {
   const hex = createHash('sha256').update(exampleDataset + ':' + value).digest('hex')
   return `${hex.slice(0,8)}-${hex.slice(8,12)}-4${hex.slice(13,16)}-a${hex.slice(17,20)}-${hex.slice(20,32)}`
 }
+const key = exampleKey
 type Image = { bytes: Buffer; width: number; height: number }
 export type ExampleAssets = { portraits: Image[]; covers: Image[]; scenes: Record<string, Image> }
 

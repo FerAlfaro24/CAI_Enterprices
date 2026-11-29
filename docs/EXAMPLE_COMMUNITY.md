@@ -1,3 +1,5 @@
+**Material e idiomas vigentes29-11:** el titular conserva los avatares y sustituye las demás imágenes de ejemplo por sus propios archivos. Se renuevan25 entradas (16 logros,6 conversaciones y3 álbumes),34 logros/57 comentarios y10 portadas; textos en español, inglés y bilingües. [Contenido, edición selectiva con respaldo, pruebas y publicación](SUPPLIED_COMMUNITY_CONTENT.md). Rama feat/cai-publicaciones-material-real-2026-11-29 desde042b4e6; destino ops, esquema25. No volver a sembrar perfiles ni usar las escenas generadas históricas. Datos reales, avatares y progresos conservados.
+
 # Comunidad poblada para revisión de diseño — 29-11-2026
 
 El titular pidió y autorizó cargar personas y actividad ficticias **en el piloto actual, conservando los alumnos reales**. Es una excepción expresa a las instrucciones históricas de no adoptar ejemplos implícitamente; no autoriza su traslado a producción definitiva, main, release ni Vercel.

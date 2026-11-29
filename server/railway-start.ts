@@ -8,6 +8,8 @@ import { startRuntime } from './runtime-server.ts'
 import { createRailwayProxy } from './railway-proxy.ts'
 import { upgradeReceiptsAtStart } from './upgrade-request-receipts.ts'
 import { upgradeProfileMediaAtStart } from './upgrade-profile-media.ts'
+import { refreshExamplesAtStart } from './example-community/refresh.ts'
+import { suppliedRevision } from './example-community/supplied-content.ts'
 
 async function main() {
   // No usar disco efímero como alternativa si falta el volumen. Una sola réplica.
@@ -45,6 +47,9 @@ async function main() {
   if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
   const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA, process.env.CAI_UPGRADE_PROFILE_MEDIA_ORIGIN)
   if (profileUpgrade) console.info(JSON.stringify({ event: 'profile_media_upgraded', schema: profileUpgrade.schema, backupFile: profileUpgrade.backupFile }))
+  // Edición única autorizada29-11: sustituir medios/textos del conjunto ficticio, nunca datos reales.
+  const refreshed = await refreshExamplesAtStart(config, { revision: suppliedRevision, origin: 'https://cai-piloto-production.up.railway.app' })
+  if (refreshed) console.info(JSON.stringify({ event: 'example_content_refreshed', ...refreshed }))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })
   try { await new Promise<void>((done, fail) => { proxy.once('error', fail); proxy.listen(port, '0.0.0.0', () => { proxy.off('error', fail); done() }) }) }
