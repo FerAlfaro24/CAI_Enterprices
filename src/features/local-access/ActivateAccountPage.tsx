@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Check, Eye, EyeOff, X } from 'lucide-react'
 import { isValidStudentPassword, studentPasswordHint, studentPasswordPolicy } from '../../../shared/student-password'
+import { adminPasswordHint, adminPasswordPolicy, isValidAdminPassword } from '../../../shared/admin-password'
 import { AccessFrame } from '../login/AccessFrame'
 import { adminRecoveryApi, adminTeamApi, ApiError, googleApi, studentApi } from './api'
 import s from '../login/login.module.css'
@@ -23,16 +24,16 @@ function ActivationForm({ token, recovery, admin, adminActivation, googleSetup =
   const [error, setError] = useState('')
   const [password, setPassword] = useState(''), [confirm, setConfirm] = useState('')
   const [showPassword, setShowPassword] = useState(false), [showConfirm, setShowConfirm] = useState(false)
-  const minimum = admin ? 15 : studentPasswordPolicy.minLength
+  const minimum = admin ? adminPasswordPolicy.minLength : studentPasswordPolicy.minLength
   const matches = password === confirm
-  const passwordHint = admin ? 'Elige una contraseña de 15 a 128 caracteres. Puede ser una frase fácil de recordar.' : studentPasswordHint
+  const passwordHint = admin ? adminPasswordHint : studentPasswordHint
   const clearPasswords = () => { setPassword(''); setConfirm(''); setShowPassword(false); setShowConfirm(false) }
   const [uncertain,setUncertain]=useState(false)
   const sending=useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (done) heading.current?.focus() }, [done])
   useEffect(() => {
-    document.title = googleSetup ? 'Crea tu contraseña de CAI' : adminActivation ? 'Activar cuenta administrativa · CAI' : admin ? 'Recuperar contraseña administrativa · CAI' : recovery ? 'Cambiar contraseña · CAI' : 'Activa tu acceso · CAI · Prueba local'
+    document.title = googleSetup ? 'Crea tu contraseña de CAI' : adminActivation ? 'Activar cuenta administrativa · CAI' : admin ? 'Recuperar contraseña administrativa · CAI' : recovery ? 'Cambiar contraseña · CAI' : 'Activa tu acceso · CAI'
     // No conservar el enlace privado en la barra ni en el historial de esta página.
     window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
   }, [recovery,admin,adminActivation,googleSetup])
@@ -40,7 +41,7 @@ function ActivationForm({ token, recovery, admin, adminActivation, googleSetup =
     event.preventDefault()
     if (sending.current) return
     const form = event.currentTarget
-    const valid = admin ? [...password].length >= 15 && password.trim().length >= 15 && password.length <= 128 : isValidStudentPassword(password)
+    const valid = admin ? isValidAdminPassword(password) : isValidStudentPassword(password)
     if (!valid) { setError(passwordHint); return }
     if (password !== confirm) { setError('Las contraseñas no coinciden.'); return }
     sending.current=true;setBusy(true); setError('')

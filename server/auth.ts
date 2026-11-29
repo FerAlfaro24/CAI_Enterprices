@@ -4,6 +4,7 @@ import { transaction, type Database } from './database.ts'
 import type { LocalUser } from './contracts.ts'
 import { HttpError, record } from './validation.ts'
 import { administrationAudit } from './administration.ts'
+import { adminPasswordHint, isValidAdminPassword } from '../shared/admin-password.ts'
 import { localCookies, sessionCookie, sessionCookieName, type CookiePolicy } from './session-cookie.ts'
 
 const duration = 8 * 60 * 60
@@ -54,7 +55,7 @@ export function authRepository(db: Database, cookies: CookiePolicy = localCookie
       const data = record(value)
       if (Object.keys(data).some(key => !['currentPassword', 'password', 'confirm'].includes(key))) throw new HttpError(400, 'El cambio contiene datos no admitidos.')
       if (typeof data.currentPassword !== 'string' || !data.currentPassword.length || data.currentPassword.length > 128) throw new HttpError(400, 'Escribe tu contraseña actual.')
-      if (typeof data.password !== 'string' || [...data.password].length < 15 || data.password.length > 128 || data.password.trim().length < 15) throw new HttpError(400, 'Elige una contraseña de 15 a 128 caracteres. Puedes usar una frase.')
+      if (!isValidAdminPassword(data.password)) throw new HttpError(400, adminPasswordHint)
       if (data.confirm !== data.password) throw new HttpError(400, 'Las contraseñas no coinciden.')
       if (data.currentPassword === data.password) throw new HttpError(400, 'Elige una contraseña diferente de la actual.')
       const original = account(user.id)

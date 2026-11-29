@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { closeSync, existsSync, lstatSync, openSync, readFileSync, realpathSync } from 'node:fs'
 import { isAbsolute } from 'node:path'
 import { hashPassword } from './auth.ts'
+import { isValidAdminPassword } from '../shared/admin-password.ts'
 import { openDatabase } from './database.ts'
 import { isWithin, type RuntimeConfig } from './runtime-config.ts'
 
@@ -24,7 +25,7 @@ export async function prepareProductionDatabase(config: RuntimeConfig, email: st
   if (config.policy.mode !== 'production') throw Error('La preparación requiere configuración de producción.')
   if (existsSync(config.databasePath)) throw Error('La base ya existe. No se sobrescribe ni se renuevan accesos al repetir la preparación.')
   if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Error('CAI_BOOTSTRAP_EMAIL debe ser un correo válido.')
-  if ([...password].length < 15 || password.trim().length < 15 || password.length > 128 || /[\r\n]/.test(password)) throw Error('La contraseña inicial requiere una frase de 15 a 128 caracteres en una sola línea.')
+  if (!isValidAdminPassword(password) || /[\r\n]/.test(password)) throw Error('La contraseña inicial requiere de 8 a 128 caracteres en una sola línea. No necesita números ni símbolos.')
   const encoded = await hashPassword(password)
   // wx evita que dos preparaciones simultáneas reemplacen un archivo creado entre tanto.
   closeSync(openSync(config.databasePath, 'wx', 0o600))
