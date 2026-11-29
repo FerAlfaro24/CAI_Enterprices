@@ -1,5 +1,7 @@
 ## Identidad visual Canela — prioridad vigente29-11
 
+Publicada en ops/cai-railway-pilot-2026-11-25:2ec4bcb/PR50, despliegue success y colores/patrón hospedados comprobados; esquema25. Respaldo remoto9d90bae. El modo oscuro anterior y la paleta por apartados son antecedentes, no la dirección vigente. No reiniciar QA ni repetir Google/correos para revisar colores.
+
 Leer docs/CINNAMON_DESIGN.md. El titular autorizó rojo canela como color principal, fondos arena/crema tostada sin blanco puro y café/grafito oscuro más claro. Mostaza/naranja apoyan; oliva/ciruela solo acentos o estados con función clara. Sustituye todas las paletas históricas y el color dominante por apartado. Tokens en src/styles/visual-tokens.css; patrones originales compartidos, avatares/fotos/logos conservados. Rama design/cai-canela-otono-2026-11-29 desde9d90bae; respaldo backup/cai-antes-canela-2026-11-29. Funciones/datos/esquema25/permisos intactos. Ver publicación y límites en la guía. No rehacer perfiles/Top/registro ni repetir migraciones o Google/Gmail por este cambio visual.
 
 ## Cierre administrativo y contenido — 29-11-2026

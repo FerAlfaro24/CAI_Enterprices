@@ -60,4 +60,8 @@ La aceptación visual final corresponde al titular. Datos comerciales/contacto/a
 
 ## Publicación
 
-Preparada para integrar al piloto tras guardar la rama; comprobar el despliegue y registrar aquí su evidencia. main/release y presentación Vercel permanecen independientes.
+**Publicada en [CAI](https://cai-piloto-production.up.railway.app/)** mediante avance directo de `ops/cai-railway-pilot-2026-11-25`: `2ec4bcb`, [PR#50](https://github.com/FerAlfaro24/CAI_Enterprices/pull/50). Commits por bloques: tokens `077d12b`, pantallas/documentación `2ec4bcb`. Rama de diseño y respaldo subidos a GitHub. main/release y producción Vercel independientes.
+
+- Estado GitHub `capable-growth - cai-piloto: success`, despliegue `3269d9f2-6d10-478c-affe-4b7ebd25a273`. Sin abrir el panel privado de Railway.
+- Acceso hospedado recargado: claro `#ede0cf`/`#f7ecdd`, oscuro `#423d37`/`#50483f`, acción `#bc4833` en ambos; campos crema/café y máscara de patrón presentes. `/api/local/ready`200 con esquema25. No se repitió inicio real de sesión, Google o correo: las pruebas autenticadas se hicieron en la fixture local.
+- Servidor QA detenido y puertos4705/3305 cerrados. Bases y capturas ficticias quedan fuera de Git. No se importó contenido de ejemplo en el piloto. Falta la valoración visual del titular; no se declara aceptación humana por haber pasado comprobaciones técnicas.
