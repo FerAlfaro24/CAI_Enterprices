@@ -23,6 +23,7 @@ import { adminTeam } from './admin-team.ts'
 import { studentRecords } from './student-records.ts'
 import { commentsRepository, commentCursor, commentStatus } from './comments.ts'
 import { challengesRepository } from './challenges.ts'
+import { leaderboardsRepository } from './leaderboards.ts'
 import { badgesRepository } from './badges.ts'
 import { galleryLimits } from './contracts.ts'
 import { HttpError, record, revisionOf, validateSubmission } from './validation.ts'
@@ -81,6 +82,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   const comments=commentsRepository(db)
   const moderation=communityModeration(db)
   const challenges=challengesRepository(db,options.challengeClock)
+  const leaderboards = leaderboardsRepository(db, options.challengeClock)
   const badges=badgesRepository(db)
   const learning=learningRepository(db), socialProfile=socialProfiles(db)
   const limits = new Map<string, { count: number; until: number }>()
@@ -321,6 +323,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       const badgeGrant=path.match(/^\/api\/local\/student\/badges\/(BDG-\d+)$/)
       if(badgeGrant&&method==='GET')return json(response,200,badges.grantDetail(user,badgeGrant[1]!))
       if(path==='/api/local/student/challenges'&&method==='GET')return json(response,200,challenges.snapshot(user))
+      if(path==='/api/local/student/leaderboards'&&method==='GET')return json(response,200,leaderboards.snapshot(user))
       if(path==='/api/local/student/challenges/history'&&method==='GET')return json(response,200,challenges.history(user,commentCursor(url.searchParams.get('before'))))
       const challenge=path.match(/^\/api\/local\/student\/challenges\/(Q-\d+)\/answer$/)
       if(challenge&&method==='POST'){
