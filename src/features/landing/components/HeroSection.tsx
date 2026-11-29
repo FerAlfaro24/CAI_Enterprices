@@ -7,7 +7,7 @@ import { ButtonLink, ContentNote, Icon } from './ui'
 export function HeroSection() {
   return (
     <section className={s.hero} aria-labelledby="hero-title">
-      <img className={s.hero__img} src={photos.hero} alt="Taza de CAI con lápices, plumas y materiales de estudio." width="1080" height="1080" fetchPriority="high" />
+      <img className={s.hero__img} src={photos.hero} alt="Una actividad de inglés junto al pizarrón del aula de CAI." width="1080" height="1080" fetchPriority="high" />
       <div className={s.hero__overlay} aria-hidden="true" />
       <div className={cx(s.container, s.hero__content)}>
         <span className={s.hero__chip}><span className={s.dot} aria-hidden="true" /> Una nueva etapa para aprender · Prototipo</span>
