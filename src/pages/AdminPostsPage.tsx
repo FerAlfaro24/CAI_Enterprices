@@ -24,8 +24,9 @@ export function AdminPostsPage() {
   const [status, setStatus] = useState<PostStatus>('pendiente')
   const [type, setType] = useState<PostType | 'todas'>('todas')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const counts = countByStatus(state.posts, postStatuses)
-  const visible = state.posts.filter((p) => (origin==='all'||Boolean(connection?.posts.find(raw=>raw.id===p.id)?.institutional)===(origin==='cai')) && p.status === status && (type === 'todas' || p.type === type) && normalizeSearch(`${p.title} ${p.author} ${p.program} ${p.id} ${p.body}`).includes(normalizeSearch(query)))
+  const feedPosts=state.posts.filter(post=>connection?.posts.find(raw=>raw.id===post.id)?.feedVisible!==false)
+  const counts = countByStatus(feedPosts, postStatuses)
+  const visible = feedPosts.filter((p) => (origin==='all'||Boolean(connection?.posts.find(raw=>raw.id===p.id)?.institutional)===(origin==='cai')) && p.status === status && (type === 'todas' || p.type === type) && normalizeSearch(`${p.title} ${p.author} ${p.program} ${p.id} ${p.body}`).includes(normalizeSearch(query)))
   const flagged = state.posts.filter((p) => p.status === 'pendiente' && (connection || p.checks)).length
 
   if(official)return <Navigate to="/admin/crear-publicacion" replace/>

@@ -75,12 +75,12 @@ export function galleryRepository(db: Database) {
         })
       } finally { inFlight-- }
     },
-    list(): GalleryReview[] { return (db.prepare(`SELECT ${columns},(SELECT publication_id FROM publication_images WHERE image_id=gallery_images.id) AS linked_post,(SELECT CASE WHEN p.status<>'publicada' OR (p.expires_at IS NOT NULL AND p.expires_at<=strftime('%Y-%m-%dT%H:%M:%fZ','now')) THEN 1 ELSE 0 END FROM publication_images x JOIN publications p ON p.id=x.publication_id WHERE x.image_id=gallery_images.id) AS hidden_by_publication FROM gallery_images ORDER BY created_at DESC,id DESC`).all() as Row[]).map(review) },
+    list(): GalleryReview[] { return (db.prepare(`SELECT ${columns},(SELECT publication_id FROM publication_images WHERE image_id=gallery_images.id) AS linked_post,(SELECT CASE WHEN p.status<>'publicada' OR (p.expires_at IS NOT NULL AND p.expires_at<=strftime('%Y-%m-%dT%H:%M:%fZ','now')) THEN 1 ELSE 0 END FROM publication_images x JOIN publications p ON p.id=x.publication_id WHERE x.image_id=gallery_images.id) AS hidden_by_publication FROM gallery_images WHERE NOT EXISTS(SELECT 1 FROM publication_images px JOIN publications pp ON pp.id=px.publication_id WHERE px.image_id=gallery_images.id AND (pp.author_id IS NOT NULL OR pp.show_in_gallery=0)) ORDER BY created_at DESC,id DESC`).all() as Row[]).map(review) },
     forStudent(user: StudentUser): GalleryItem[] {
-      return db.prepare(`SELECT g.*,p.id AS post_id,p.title AS post_title,p.body AS post_body,p.published_at AS post_date FROM gallery_images g
+      return db.prepare(`SELECT g.*,p.id AS post_id,p.title AS post_title,p.body AS post_body,p.published_at AS post_date,p.kind AS post_kind,p.feed_visible FROM gallery_images g
         LEFT JOIN publication_images x ON x.image_id=g.id LEFT JOIN publications p ON p.id=x.publication_id
         WHERE g.withdrawn_at IS NULL AND ${imageAudience} AND ((x.publication_id IS NULL AND g.draft=0) OR
-        (p.show_in_gallery=1 AND ${livePublication} AND ${publicationAudience})) ORDER BY COALESCE(p.published_at,g.created_at) DESC,x.position,g.id`).all(user.program,user.group,user.program,user.group).map(galleryItem)
+        (p.admin_author_id IS NOT NULL AND p.show_in_gallery=1 AND ${livePublication} AND ${publicationAudience})) ORDER BY COALESCE(p.published_at,g.created_at) DESC,x.position,g.id`).all(user.program,user.group,user.program,user.group).map(galleryItem)
     },
     image(id: string, user: StudentUser | null, admin: boolean) {
       const row = current(id)

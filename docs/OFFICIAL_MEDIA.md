@@ -1,3 +1,5 @@
+**Galería editorial vigente29-11:** solo fotos de coordinación; las publicaciones/avisos aportan fotos sueltas y los álbumes explícitos agrupan imágenes. Administración permite guardar el álbum solo en Galería o «Publicar también en Inicio», y compartirlo después. [Diseño, permisos, esquema26 con respaldo25, pruebas y publicación](EDITORIAL_GALLERY.md). Rama feat/cai-galeria-editorial-2026-11-29 desde4262dfa; destino ops. Fotos oficiales privadas fuera de Git; no volver a mostrar álbumes de portadas de referencia. Los estados25 siguientes son históricos y no justifican repetir Google/correos/siembra.
+
 # Fotografías oficiales de CAI
 
 > Continuación del mismo día: [Inicio, historias y álbumes](COMMUNITY_HOME_STORIES.md), esquema 18. Las fotos se pueden vincular a publicaciones de Equipo CAI desde un único formulario; las conversaciones se comparten entre Inicio y Galería. Esta guía conserva la selección y evidencia del corte de fotografías. El preflight actual exige 1–18.

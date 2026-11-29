@@ -45,7 +45,7 @@ export async function prepareExampleAssets(): Promise<ExampleAssets> {
 /** Solo añade este conjunto. Ningún expediente, ajuste o publicación existente se actualiza. */
 export function seedExampleCommunity(db: Database, assets: ExampleAssets, now = new Date()) {
   if (db.prepare('SELECT 1 FROM audit_log WHERE action=?').get(marker)) return { applied: false as const, dataset: exampleDataset }
-  if (Number(db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n) !== 25) throw Error('El conjunto requiere el esquema25 existente.')
+  if (Number(db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n) !== 26) throw Error('El conjunto requiere el esquema26 existente.')
   const admin = Number(db.prepare("SELECT id FROM admin_users WHERE role='admin' AND active=1 AND activated=1 ORDER BY id LIMIT 1").get()?.id)
   if (!admin) throw Error('El piloto debe tener coordinación preparada antes de añadir ejemplos.')
   if (assets.portraits.length !== 10 || assets.covers.length !== 10 || Object.keys(assets.scenes).length !== 6) throw Error('Faltan imágenes del conjunto.')
@@ -126,7 +126,7 @@ export function seedExampleCommunity(db: Database, assets: ExampleAssets, now = 
     // Álbumes propios: no se reutilizan ni cambian las fotos oficiales existentes.
     for (const [albumIndex, album] of exampleAlbums.entries()) {
       const at = stamp(nowMs - (5000 + albumIndex * 1440) * 60000)
-      const publication = Number(db.prepare("INSERT INTO publications(admin_author_id,idempotency_key,title,body,category,program,group_name,status,created_at,published_at,audience,kind,show_in_gallery,content_fingerprint) VALUES (?,?,?,?,'experience','','','publicada',?,?,'community','album',1,?)").run(admin, key('album:' + albumIndex), album.title, album.description, at, at, exampleDataset).lastInsertRowid)
+      const publication = Number(db.prepare("INSERT INTO publications(admin_author_id,idempotency_key,title,body,category,program,group_name,status,created_at,published_at,audience,kind,show_in_gallery,content_fingerprint) VALUES (?,?,?,?,'experience','','','publicada',?,?,'community','album',0,?)").run(admin, key('album:' + albumIndex), album.title, album.description, at, at, exampleDataset).lastInsertRowid)
       posts.push(publication)
       for (const [position, scene] of album.images.entries()) {
         const image = assets.scenes[scene]!, imageId = randomUUID()
@@ -160,14 +160,14 @@ export function seedExampleCommunity(db: Database, assets: ExampleAssets, now = 
 export async function importExamplesAtStart(config: RuntimeConfig, authorization?: { dataset: string; origin: string }) {
   if (!authorization) return
   if (authorization.dataset !== exampleDataset || authorization.origin !== exampleOrigin || config.policy.mode !== 'production' || config.policy.publicOrigin !== exampleOrigin) throw Error('Esta carga no está autorizada en otro sitio.')
-  checkProductionDatabase(config, 25)
+  checkProductionDatabase(config, 26)
   const db = new DatabaseSync(config.databasePath)
   try {
     db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;')
     if (db.prepare('SELECT 1 FROM audit_log WHERE action=?').get(marker)) return { applied: false as const, dataset: exampleDataset }
     const backup = await createProductionBackup(config)
     const verified = await verifyLocalBackup(backup)
-    if (verified.schema !== 25) throw Error('El respaldo previo no corresponde al esquema25.')
+    if (verified.schema !== 26) throw Error('El respaldo previo no corresponde al esquema26.')
     const assets = await prepareExampleAssets()
     return { ...seedExampleCommunity(db, assets), backupFile: basename(backup) }
   } finally { db.close() }

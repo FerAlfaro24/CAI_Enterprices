@@ -108,6 +108,6 @@ test('Top de Retos: puntos oficiales, privacidad, límite y periodos', async t =
     assert.equal(december.month.entries.length, 0); assert.equal(december.week.entries.length, 0)
     assert.equal(december.global.me.points, 5)
     assert.equal(app.db.prepare('SELECT count(*) AS n FROM challenge_attempts').get()!.n, count)
-    assert.equal(app.db.prepare('SELECT max(version) AS n FROM migrations').get()!.n, 25)
+    assert.equal(app.db.prepare('SELECT max(version) AS n FROM migrations').get()!.n, 26)
   })
 })

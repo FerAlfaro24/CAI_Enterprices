@@ -21,7 +21,7 @@ test('Fotos de perfil persistentes: autorización, imágenes y edición atómica
   const listen = async () => { app.server.listen(0, '127.0.0.1'); await once(app.server, 'listening'); const address = app.server.address(); assert.ok(address && typeof address === 'object'); base = `http://127.0.0.1:${address.port}` }
   const close = () => new Promise<void>((done, fail) => app.server.close(error => error ? fail(error) : done()))
   await listen(); t.after(async () => { if (app.server.listening) await close() })
-  assert.deepEqual(await (await fetch(base + '/api/local/ready')).json(), { status: 'ok', schema: 25 })
+  assert.deepEqual(await (await fetch(base + '/api/local/ready')).json(), { status: 'ok', schema:26 })
   const password = 'Contraseña exclusivamente ficticia 2026', hash = await hashPassword(password)
   const admin = Number(app.db.prepare("INSERT INTO admin_users(email,name,password_hash,role) VALUES ('admin@example.test','Prueba',?,'admin')").run(hash).lastInsertRowid)
   const ids: number[] = [], cookies: string[] = []
@@ -76,7 +76,7 @@ test('Fotos de perfil persistentes: autorización, imágenes y edición atómica
   })
   await t.test('respaldo y reinicio conservan las fotos; eliminarlas invalida las URLs', async () => {
     const before = await profile(), copy = await backupLocalDatabase(database, join(directory, 'copies'))
-    assert.equal((await verifyLocalBackup(copy)).schema, 25)
+    assert.equal((await verifyLocalBackup(copy)).schema,26)
     await close(); app = createApplication(database); await listen()
     assert.deepEqual(await profile(), before)
     assert.equal((await call(saved.coverPath!)).status, 200)

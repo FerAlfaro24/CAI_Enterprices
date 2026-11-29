@@ -10,8 +10,14 @@ import { AlbumCard, type AlbumCardLayout } from './AlbumCard'
 import { AlbumDialog } from './AlbumDialog'
 import { useGalleryMotion } from './useGalleryMotion'
 import s from './gallery.module.css'
+import { OfficialGallery } from './OfficialGallery'
 
 export function GalleryView() {
+  const {connection}=useCommunity()
+  return connection?<OfficialGallery images={connection.gallery}/>:<LegacyGalleryView/>
+}
+
+function LegacyGalleryView() {
   const { state, connection } = useCommunity()
   const reduced = useGalleryMotion()
   const [filter, setFilter] = useState<AlbumFilter>('all')

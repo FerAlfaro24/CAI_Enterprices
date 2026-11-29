@@ -6,7 +6,7 @@ import { isValidAdminPassword } from '../shared/admin-password.ts'
 import { openDatabase } from './database.ts'
 import { isWithin, type RuntimeConfig } from './runtime-config.ts'
 
-export function checkProductionDatabase(config: RuntimeConfig, expectedSchema: 23 | 24 | 25 = 25) {
+export function checkProductionDatabase(config: RuntimeConfig, expectedSchema: 23 | 24 | 25 | 26 = 26) {
   if (config.policy.mode !== 'production') throw Error('Esta comprobación requiere configuración de producción.')
   try {
     if (lstatSync(config.databasePath).isSymbolicLink() || !isWithin(realpathSync(config.dataDirectory), realpathSync(config.databasePath))) throw Error('unsafe-path')

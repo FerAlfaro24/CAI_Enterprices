@@ -10,7 +10,7 @@ import { reactionSummary, saveReaction } from './reactions.ts'
 import { publicationCategories, publicationLimits, type OwnPost, type PublicationDecision, type PublicationDraft, type PublicationStatus, type PublishedPost, type ReviewPost, type StudentUser, type Submission } from './contracts.ts'
 
 type Row = {
-  id: number; author_id: number; admin_author_id:number|null; audience:'group'|'community'; kind:'story'|'notice'|'album';show_in_gallery:number;highlighted:number;expires_at:string|null; title: string; body: string; category: PublicationDraft['category']; status: PublicationStatus
+  id: number; author_id: number; admin_author_id:number|null; audience:'group'|'community'; kind:'story'|'notice'|'album';show_in_gallery:number;feed_visible:number;highlighted:number;expires_at:string|null; title: string; body: string; category: PublicationDraft['category']; status: PublicationStatus
   program: string; group_name: string; created_at: string; published_at: string | null; reason: string | null; revision: number
   payload: string; student_status: string | null; request_status: string; comments_open:number;badge_grant_id:number|null
 }
@@ -41,7 +41,7 @@ function publicPost(db: Database, row: Row): PublishedPost {
   const badge=grant?JSON.parse(String(grant.badge_json)) as {id:string;title:string}:null
   const learning=db.prepare('SELECT id FROM learning_achievements WHERE publication_id=?').get(row.id),photos=publicationPhotos(db,row.id)
   return { id: folio(row.id), title: row.title, body: row.body, category: row.category,
-    author: institutional ? {id:'cai-team',displayName:'Equipo CAI',avatarColor:'#1f56d6'} : { id: publicProfileId(db, row.author_id), displayName: profile!.displayName, avatarColor: profile!.avatarColor, ...profileAppearance(db, row.author_id) }, ...(institutional?{institutional:true,kind:row.kind,audience:row.audience,highlighted:row.highlighted===1,expiresAt:row.expires_at,showInGallery:row.show_in_gallery===1,photos:publicationPhotos(db,row.id)}:{}), ...(photos.length?{photos}:{}), ...(learning?{learningId:Number(learning.id)}:{}), createdAt: row.created_at, publishedAt: row.published_at, commentsOpen:row.comments_open===1,...(grant&&badge?{recognition:{badgeId:badge.id,title:badge.title,awardedAt:String(grant.awarded_at)}}:{}) }
+    author: institutional ? {id:'cai-team',displayName:'Equipo CAI',avatarColor:'#1f56d6'} : { id: publicProfileId(db, row.author_id), displayName: profile!.displayName, avatarColor: profile!.avatarColor, ...profileAppearance(db, row.author_id) }, ...(institutional?{institutional:true,kind:row.kind,audience:row.audience,highlighted:row.highlighted===1,expiresAt:row.expires_at,showInGallery:row.show_in_gallery===1,feedVisible:row.feed_visible===1,photos:publicationPhotos(db,row.id)}:{}), ...(photos.length?{photos}:{}), ...(learning?{learningId:Number(learning.id)}:{}), createdAt: row.created_at, publishedAt: row.published_at, commentsOpen:row.comments_open===1,...(grant&&badge?{recognition:{badgeId:badge.id,title:badge.title,awardedAt:String(grant.awarded_at)}}:{}) }
 }
 
 export function publications(db: Database) {
@@ -60,7 +60,7 @@ export function publications(db: Database) {
   const visible = (user:StudentUser,id:string) => {
     const profile = activeProfile(user)
     const row = db.prepare(`${select} WHERE p.id = ?`).get(idOf(id, 'PUB')) as Row | undefined
-    if (!row || row.status !== 'publicada' || !available(row) || (row.expires_at && row.expires_at<=new Date().toISOString()) || (row.audience!=='community' && (profile.group === 'Por asignar' || row.program !== profile.program || row.group_name !== profile.group))) throw new HttpError(404, 'Esta publicación ya no está disponible para tu cuenta.')
+    if (!row || row.feed_visible===0 || row.status !== 'publicada' || !available(row) || (row.expires_at && row.expires_at<=new Date().toISOString()) || (row.audience!=='community' && (profile.group === 'Por asignar' || row.program !== profile.program || row.group_name !== profile.group))) throw new HttpError(404, 'Esta publicación ya no está disponible para tu cuenta.')
     return row
   }
   return {
@@ -92,7 +92,7 @@ export function publications(db: Database) {
     },
     feed(user: StudentUser): PublishedPost[] {
       const profile = activeProfile(user)
-      return (db.prepare(`${select} WHERE p.status = 'publicada' AND (p.expires_at IS NULL OR p.expires_at>?) AND (p.audience='community' OR (p.program=? AND p.group_name=? AND p.group_name<>'Por asignar')) ORDER BY p.published_at DESC,p.id DESC`).all(new Date().toISOString(),profile.program,profile.group) as Row[]).filter(available).map(row=>({...publicPost(db,row),engagement:reactionSummary(db,row.id,idOf(user.id,'CAI'),row.program,row.group_name,row.audience==='community')}))
+      return (db.prepare(`${select} WHERE p.status = 'publicada' AND p.feed_visible=1 AND (p.expires_at IS NULL OR p.expires_at>?) AND (p.audience='community' OR (p.program=? AND p.group_name=? AND p.group_name<>'Por asignar')) ORDER BY p.published_at DESC,p.id DESC`).all(new Date().toISOString(),profile.program,profile.group) as Row[]).filter(available).map(row=>({...publicPost(db,row),engagement:reactionSummary(db,row.id,idOf(user.id,'CAI'),row.program,row.group_name,row.audience==='community')}))
     },
     react(user: StudentUser, id: string, value: unknown, key: string) {
       transaction(db, () => {

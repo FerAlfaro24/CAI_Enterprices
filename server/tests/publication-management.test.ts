@@ -62,7 +62,7 @@ test('Publicador, avisos exclusivos y eliminación administrativa con historial'
   official=posts.institutional().find(x=>x.id==='PUB-'+String(id).padStart(4,'0'))!
   assert.equal(official.photos!.length,1);assert.equal(app.db.prepare('SELECT count(*) AS n FROM publication_images WHERE publication_id=?').get(id)!.n,1)
   assert.ok(posts.feed(bob).some(x=>x.id===official.id));assert.equal(official.highlighted,false)
-  assert.equal(gallery.forStudent(bob).some(x=>x.id===image.id),false)
+  assert.equal(gallery.forStudent(bob).some(x=>x.id===image.id),true)
  })
  await t.test('carrusel solo con avisos vigentes del equipo, más reciente primero, sin requisito destacado',()=>{
   const notice={id:official.id,status:'approved',authorId:'cai-team',category:'announcement',title:official.title,body:official.body,createdAt:official.createdAt,photos:official.photos!.map(image=>({src:image.imagePath,alt:image.alt}))},old={...notice,id:'PUB-0099',createdAt:'2026-01-01T00:00:00.000Z'},latest={...notice,id:'PUB-0100',createdAt:'2026-01-02T00:00:00.000Z'}
@@ -83,7 +83,7 @@ test('Publicador, avisos exclusivos y eliminación administrativa con historial'
   assert.equal(status,401);assert.ok(posts.feed(bob).some(x=>x.id===student.id))
  })
  await t.test('respaldo y reinicio conservan eliminaciones e historial sin migrar esquema',async()=>{
-  const copy=await backupLocalDatabase(path,join(directory,'copies'));assert.equal((await verifyLocalBackup(copy)).schema,25)
+  const copy=await backupLocalDatabase(path,join(directory,'copies'));assert.equal((await verifyLocalBackup(copy)).schema,26)
   const before=app.db.prepare('SELECT id,status,reason,revision FROM publications ORDER BY id').all();await close();app=createApplication(path);await start();assert.deepEqual(app.db.prepare('SELECT id,status,reason,revision FROM publications ORDER BY id').all(),before)
  })
 })

@@ -165,6 +165,7 @@ export const googleApi = {
 export type { GalleryItem, GalleryReview, GalleryUpload, ContactInquiry, ContactReceipt, ContactSubmission, ContactStatus, StudentNotice, CatalogGroup, CommunityControls, PublicCatalog, ActivationInvitation, GroupMember, LocalRequest, LocalStudent, LocalUser, OwnPost, PublicationDecision, PublicationDraft, PublishedPost, RequestDecision, ReviewPost, StudentUser, Submission }
 
 export const institutionalApi={
+ setFeedVisibility:(post:ReviewPost,feedVisible:boolean)=>call(`/institutional-posts/${post.id}`,'PATCH',{revision:post.revision,confirmed:true,withdraw:false,highlighted:false,expiresAt:post.expiresAt??null,feedVisible}),
  list:()=>call<{posts:ReviewPost[]}>('/institutional-posts'),
  create:(draft:import('../../../server/contracts').InstitutionalDraft,key:string)=>call<{id:number}>('/institutional-posts','POST',draft,{'Idempotency-Key':key}),
  update:(post:ReviewPost,withdraw=false,reason?:string)=>call(`/institutional-posts/${post.id}`,'PATCH',{revision:post.revision,confirmed:true,withdraw,highlighted:withdraw?false:post.kind==='notice',expiresAt:post.expiresAt??null,...(reason?{reason}:{})}),
