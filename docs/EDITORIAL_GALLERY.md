@@ -44,4 +44,8 @@ La actualización productiva25→26 se autoriza temporalmente solo en el origen 
 
 ## Publicación y carga real
 
-Pendientes de registrar:commit/despliegue, migración hospedada comprobada y carga privada de las seis fotos. La evidencia de una fixture no demuestra que ya estén cargadas en el piloto. No volver a sembrar perfiles ni restablecer galerías de referencia para llenar esta vista.
+Publicado en el piloto mediante `b072ade` / PR55. Railway `0793d866-bc7f-48ab-83a9-1a6c484bf8df` terminó correctamente y `/api/local/ready` devolvió200, esquema26. La actualización exige y verifica el respaldo25 antes de modificar la base; no se abrió el panel privado ni se descargó esa copia. Rama de cierre `ops/cai-cierre-galeria-editorial-2026-11-29`: retira la llamada temporal de autorización; el arranque mantiene la comprobación estricta26.
+
+Carga real comprobada por el formulario privado de administración: **seis fotografías oficiales**, álbum «Cumpleaños en CAI» (3), álbum «Convivencias para recordar» (2) y publicación/foto suelta «Una mesa para compartir» (1). Ambos álbumes se crearon con «Publicar también en Inicio» marcado. El panel confirmó los dos álbumes compartidos, seis imágenes publicadas, cero borradores y destinatarios «Todos los alumnos aprobados». Ver comunidad mostró las tres entradas nuevas y las seis imágenes cargadas correctamente. No se inventaron fechas de encuentros ni se subieron las caras a GitHub.
+
+La vista del alumno y los permisos se comprobaron con la fixture aislada descrita arriba; en el piloto se comprobó administración/comunidad administrativa con la sesión existente. No se repitió Google ni se creó una cuenta real para esta comprobación. No volver a sembrar perfiles ni restablecer galerías de referencia para llenar esta vista. Conservar las fotos privadas del volumen y el respaldo previo al migrar.
