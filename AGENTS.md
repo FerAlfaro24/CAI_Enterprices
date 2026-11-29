@@ -1,3 +1,7 @@
+## Perfiles y rangos celestes — preparado, sin desplegar
+
+Leer docs/CELESTIAL_PROFILES.md. Rama feat/cai-perfiles-rangos-celestes-2026-11-28: foto/portada/apodo persistentes, rango público entre aprobados y celebración implementados. No recrearlos. Nuevo esquema 25 SOLO en fixtures; ops/piloto conservan 24/3464955. NO integrar en ops/publicar sin preparar y autorizar actualización 24→25 con respaldo verificado y reinicio. Premios/descuentos fuera de la aplicación por decisión del titular; no proponer canjes como pendiente. Rangos Destello → Estrella → Constelación → Galaxia → Universo.
+
 ## Paleta visual vigente
 
 Leer docs/BALANCED_PALETTE.md: el titular rechazó el protagonismo azul y verde agua; ahora crema/coral con colores por apartado y noche grafito cálido. Esta decisión sustituye las paletas anteriores. Funciones, constelaciones, rangos, datos y permisos conservados.

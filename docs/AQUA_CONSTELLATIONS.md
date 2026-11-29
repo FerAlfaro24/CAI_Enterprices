@@ -1,5 +1,7 @@
 # Verde agua, logros centrados y constelaciones
 
+**Perfiles/rangos preparados, pendientes de publicar:** [Entrega celeste](CELESTIAL_PROFILES.md), rama `feat/cai-perfiles-rangos-celestes-2026-11-28`. Foto/portada/apodo persistentes, rango visible entre compañeros y celebración implementados y probados; necesitan actualización autorizada 24→25 antes de adoptar en ops. El piloto sigue en 24/3464955. Rangos Destello/Estrella/Constelación/Galaxia/Universo. Premios y descuentos FUERA de la aplicación y del backlog.
+
 **Paleta vigente:** [Equilibrio de colores](BALANCED_PALETTE.md). Crema/coral como base y acciones, amarillo/naranja/lila/turquesa/verde por apartado; noche grafito cálido. Sustituye el protagonismo verde agua. Formularios centrados, constelaciones y rangos se conservan.
 
 Petición del titular tras revisar v2, 28-11-2026. Rama `design/cai-aqua-constelaciones-2026-11-28`, desde `4cae4a9`. Sustituye la dirección púrpura dominante y azul principal del brief anterior. Retorno: esa revisión conserva v2; `backup/diseno-actual-2026-11-28` conserva el diseño previo a v2.
@@ -22,7 +24,7 @@ Petición del titular tras revisar v2, 28-11-2026. Rama `design/cai-aqua-constel
 
 Rango inicial: Aprendiz. Los grupos tienen 3/5/5/5 insignias: cubren las 18 automáticas exactamente una vez. Se requiere completar los grupos anteriores; conseguir antes una insignia posterior no la pierde ni salta grupos. Terminado el recorrido, se mantiene la última constelación completa y el rango Referente. Las 3 distinciones institucionales (Sin miedo al inglés, Buen compañero y Constancia) siguen otorgándose por CAI y no bloquean rangos.
 
-**Beneficios:** esta entrega no genera cupones, decide importes, canjea premios ni aplica descuentos. Coordinación define/entrega los beneficios. Antes de automatizar canjes se necesita acordar beneficios por rango y registrar su concesión/uso en el servidor para evitar duplicados. El rango visual no es un comprobante de canje.
+**Decisión posterior del titular:** premios y descuentos quedan fuera de la aplicación y del backlog. No desarrollar cupones ni canjes.
 
 ## Pruebas nuevas
 
