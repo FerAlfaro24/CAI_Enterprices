@@ -10,3 +10,6 @@
   body { margin: 0; min-width: 0; background-color: var(--app-canvas); color: var(--app-ink); font-family: var(--font-body); }
   :focus-visible { outline: 3px solid var(--app-focus); outline-offset: 4px; }
 }
+
+/* El velo de los diálogos comparte la tinta cálida, sin azul marino. */
+[data-theme] dialog::backdrop { background: rgb(43 32 26 / .72); backdrop-filter: blur(5px); }

@@ -1,62 +1,84 @@
+/* CAI Canela: una identidad compartida; el color responde a una función. */
 :root {
-  --on-accent: #42362F;
-  --on-strong: #FFFFFF;
   color-scheme: light;
-  /* Base */
-  --canvas: #FFF8EC;        /* crema cálida, no blanco-azulado */
-  --surface: #FFFFFF;
-  --ink: #42362F;           /* tinta café para lectura */
-  --muted: #60534A;
-  --line: #E9DDCC;
+  --canvas: #EDE0CF;
+  --surface: #F7ECDD;
+  --surface-muted: #E5D3BD;
+  --field: #FCF2E4;
+  --ink: #3F3029;
+  --muted: #685244;
+  --line: #C6AE93;
+  --control-border: #9D8067;
+  --brand: #D26747;
+  --brand-soft: #EBC9B6;
+  --brand-strong: #BC4833;
+  --brand-hover: #A63D2D;
+  --on-strong: #FFFAF2;
+  --on-accent: #3F3029;
+  --link-ink: #9E3828;
+  --focus-ring: #9E3828;
 
-  --brand: #FF8266; --brand-soft: #FFE8DD; --brand-strong: #C44532;
+  --sun: #EABA57; --sun-soft: #EFDCAD; --sun-strong: #945610;
+  --orange: #CF793F; --orange-soft: #EED5B9; --orange-strong: #A34E26;
+  --green: #7E9363; --green-soft: #DCE1CA; --green-strong: #3E622E;
+  --lilac: #A68A9A; --lilac-soft: #E4D8DC; --violet-strong: #765568;
+  /* Compatibilidad: los nombres antiguos heredan tonos tierra, no otra paleta. */
+  --sky: #AD8766; --sky-soft: #EADAC8; --sky-strong: #79523B;
+  --turq: #92916D; --turq-soft: #DEDCC7; --turq-strong: #58613B;
+  --coral: var(--brand); --coral-soft: var(--brand-soft); --coral-strong: var(--brand-strong);
+  --danger-bg: #F1D3C9; --danger-ink: #992D32; --danger-line: #B54B4C;
+  --success-text: #385528;
+  --panel-welcome: var(--brand-soft);
+  --panel-practice: var(--sun-soft);
+  --panel-gallery: var(--surface-muted);
+  --footer-surface: #62463A; --footer-ink: #FFF0DD; --footer-muted: #E6CAB0;
+  --pattern-ink: #895C40; --pattern-opacity: .075;
+  --learning-pattern: url('../features/community/assets/learning-pattern.svg');
 
-  /* Paleta viva: cada color con 3 variantes */
-  --sky-soft: #DDF0FF;   --sky: #2B8CFF;    --sky-strong: #0F66D1;
-  --sun-soft: #FFF1C2;   --sun: #FFC93C;    --sun-strong: #E5A100;
-  --orange-soft: #FFE3CF; --orange: #FF8A3D; --orange-strong: #C2410C;
-  --green-soft: #BFF0D4; --green: #3CCB7F;  --green-strong: #12804D;
-  --lilac-soft: #D9CCFF; --lilac: #A78BFA;  --violet-strong: #6D4AE0;
-  --turq-soft: #CFF5F2;  --turq: #19C3C8;   --turq-strong: #0E7C86;
-  --coral-soft: #FFD9D0; --coral: #FF7A66;  --coral-strong: #C23B2A;
-
-  /* Tipografía */
-  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-  --font-body: "Figtree", system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
   --text-hero: clamp(2.75rem, 1rem + 7vw, 6rem);
-  --text-h2: clamp(2rem, 0.5rem + 4vw, 3.5rem);
+  --text-h2: clamp(2rem, .5rem + 4vw, 3.5rem);
   --text-h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-
-  /* Forma */
   --radius-s: 12px; --radius-m: 24px; --radius-l: 32px; --radius-pill: 999px;
-  --shadow-1: 0 1px 2px rgb(43 42 76 / .08);
-  --shadow-2: 0 10px 28px rgb(43 42 76 / .12);
-  --shadow-3: 0 28px 60px rgb(43 42 76 / .20);
-  --edge: 0 4px 0 rgb(43 42 76 / .16); /* borde inferior tipo botón "gordito" */
-
-  /* Movimiento */
+  --shadow-1: 0 2px 4px rgb(79 49 30 / .06);
+  --shadow-2: 0 10px 28px rgb(79 49 30 / .11);
+  --shadow-3: 0 28px 60px rgb(79 49 30 / .18);
+  --edge: 0 4px 0 rgb(79 49 30 / .16);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-hero: 900ms;
 }
 
-/* Modo noche: grafito cálido neutro y acentos de varios colores. */
+/* Café/grafito más luminoso; se conserva el rojo canela aprobado. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #34322F;
-  --surface: #44413C;
-  --ink: #FFF9ED;
-  --muted: #E2D7C8;
-  --line: #756D63;
-  --brand-soft: rgb(255 130 102 / .18);
-  /* Los colores vivos se mantienen; los -soft pasan a fondos translúcidos */
-  --sky-soft: rgb(43 140 255 / .22);   --sun-soft: rgb(255 201 60 / .20);
-  --orange-soft: rgb(255 138 61 / .22); --green-soft: rgb(60 203 127 / .20);
-  --lilac-soft: rgb(167 139 250 / .24); --turq-soft: rgb(25 195 200 / .20);
-  --coral-soft: rgb(255 122 102 / .22);
+  --canvas: #423D37;
+  --surface: #50483F;
+  --surface-muted: #5D5144;
+  --field: #5A5046;
+  --ink: #FFF2DF;
+  --muted: #E5D0B7;
+  --line: #867564;
+  --control-border: #B8A28A;
+  --brand: #E18A67; --brand-soft: #654A3F;
+  --link-ink: #FFBE9F; --focus-ring: #EABA57;
+  --sun-soft: #65573C; --orange-soft: #694E3B;
+  --green-soft: #4A5441; --lilac-soft: #5E4C57;
+  --sky-soft: #5D5144; --turq-soft: #52523E;
+  --danger-bg: #684044; --danger-ink: #FFD1CC; --danger-line: #E69D94;
+  --success-text: #C6DEA8;
+  --footer-surface: #51453B;
+  --pattern-ink: #F3DEC5; --pattern-opacity: .045;
+  --shadow-1: 0 2px 5px rgb(30 21 16 / .12);
+  --shadow-2: 0 10px 28px rgb(30 21 16 / .18);
+  --shadow-3: 0 28px 60px rgb(30 21 16 / .30);
 }
 
-:root { --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink); --v2-muted: var(--muted); --v2-line: var(--line); --link-ink: #B83D2C; --focus-ring: #C44532; }
-:root[data-theme='dark'] { --link-ink: #FFBAA4; --focus-ring: #FFC93C; }
+/* Alias conservados para las pantallas existentes. */
+:root {
+  --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink);
+  --v2-muted: var(--muted); --v2-line: var(--line);
+}
 h1, h2, h3 { font-family: var(--font-display); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
