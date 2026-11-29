@@ -1,5 +1,7 @@
 # Verde agua, logros centrados y constelaciones
 
+**Paleta vigente:** [Equilibrio de colores](BALANCED_PALETTE.md). Crema/coral como base y acciones, amarillo/naranja/lila/turquesa/verde por apartado; noche grafito cálido. Sustituye el protagonismo verde agua. Formularios centrados, constelaciones y rangos se conservan.
+
 Petición del titular tras revisar v2, 28-11-2026. Rama `design/cai-aqua-constelaciones-2026-11-28`, desde `4cae4a9`. Sustituye la dirección púrpura dominante y azul principal del brief anterior. Retorno: esa revisión conserva v2; `backup/diseno-actual-2026-11-28` conserva el diseño previo a v2.
 
 ## Implementación

@@ -1,5 +1,7 @@
 # CAI — Brief de diseño visual (v2)
 
+**Paleta vigente:** [Equilibrio de colores](BALANCED_PALETTE.md). Crema/coral como base y acciones, amarillo/naranja/lila/turquesa/verde por apartado; noche grafito cálido. Sustituye el protagonismo verde agua. Formularios centrados, constelaciones y rangos se conservan.
+
 **Ajuste posterior de v2:** [Verde agua y constelaciones](AQUA_CONSTELLATIONS.md): azul principal sustituido por verde agua, noche gris verdosa, editor de Logros centrado y recorrido de 18 insignias automáticas en 4 constelaciones con rangos. Solo se ve la actual; 3 distinciones institucionales aparte. Sin canjes automáticos ni cambios de requisitos/datos.
 
 > Archivo para agentes. Para trabajo visual, leer este archivo, `docs/COMMUNITY_DESIGN.md` y las decisiones vigentes en `docs/UI_REFINEMENTS_2026-11-28.md`. Comprobar rama y cambios antes de editar.
@@ -31,15 +33,15 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
 ## 2. Reglas de color (lo más importante)
 
 - **Prohibido** usar azul marino/negro azulado como color de fondo dominante. Fondos claros y cálidos en
-  modo claro; noche gris verdosa (sin púrpura dominante) en modo oscuro.
+  modo claro; noche grafito cálido neutro en modo oscuro.
 - **Ningún bloque grande de azul oscuro.** El azul fuerte solo para botones, enlaces y detalles.
-- Texto con **tinta verde grisácea `--ink`**, no azul marino.
+- Texto con **tinta café `--ink`**, no azul marino.
 - **Color por sección ("mundos")**: cada apartado tiene su par color fuerte + color suave, usados en la
   cabecera de página, chips, tarjetas destacadas y fondos de ilustración:
 
 | Sección | Color principal | Apoyo |
 |---|---|---|
-| Inicio | Verde agua | Amarillo sol |
+| Inicio | Amarillo sol | Coral y lila |
 | Logros | Naranja | Amarillo sol |
 | Galería | Turquesa | Coral |
 | Retos | Lila/violeta | Verde |
@@ -54,17 +56,17 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
 
 ```css
 :root {
-  --on-accent: #25423C;
+  --on-accent: #42362F;
   --on-strong: #FFFFFF;
   color-scheme: light;
   /* Base */
-  --canvas: #FFFBF3;        /* crema cálida, no blanco-azulado */
+  --canvas: #FFF8EC;        /* crema cálida, no blanco-azulado */
   --surface: #FFFFFF;
-  --ink: #25423C;           /* tinta índigo */
-  --muted: #486056;
-  --line: #ECE6D8;
+  --ink: #42362F;           /* tinta café para lectura */
+  --muted: #60534A;
+  --line: #E9DDCC;
 
-  --brand: #28D5BC; --brand-soft: #D4F8EE; --brand-strong: #087F70;
+  --brand: #FF8266; --brand-soft: #FFE8DD; --brand-strong: #C44532;
 
   /* Paleta viva: cada color con 3 variantes */
   --sky-soft: #DDF0FF;   --sky: #2B8CFF;    --sky-strong: #0F66D1;
@@ -95,15 +97,15 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
   --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-hero: 900ms;
 }
 
-/* Modo noche: gris verdoso, superficies suaves y acentos vivos. */
+/* Modo noche: grafito cálido neutro y acentos de varios colores. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #263D3A;
-  --surface: #34504B;
-  --ink: #F2FFF8;
-  --muted: #D4E8DF;
-  --line: #58756C;
-  --brand-soft: rgb(40 213 188 / .17);
+  --canvas: #34322F;
+  --surface: #44413C;
+  --ink: #FFF9ED;
+  --muted: #E2D7C8;
+  --line: #756D63;
+  --brand-soft: rgb(255 130 102 / .18);
   /* Los colores vivos se mantienen; los -soft pasan a fondos translúcidos */
   --sky-soft: rgb(43 140 255 / .22);   --sun-soft: rgb(255 201 60 / .20);
   --orange-soft: rgb(255 138 61 / .22); --green-soft: rgb(60 203 127 / .20);
@@ -111,8 +113,8 @@ formas orgánicas, color por sección, microanimaciones con resorte. Debe dar ga
   --coral-soft: rgb(255 122 102 / .22);
 }
 
-:root { --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink); --v2-muted: var(--muted); --v2-line: var(--line); --link-ink: #087F70; --focus-ring: #087F70; }
-:root[data-theme='dark'] { --link-ink: #8DF3D7; --focus-ring: #FFC93C; }
+:root { --v2-canvas: var(--canvas); --v2-surface: var(--surface); --v2-ink: var(--ink); --v2-muted: var(--muted); --v2-line: var(--line); --link-ink: #B83D2C; --focus-ring: #C44532; }
+:root[data-theme='dark'] { --link-ink: #FFBAA4; --focus-ring: #FFC93C; }
 h1, h2, h3 { font-family: var(--font-display); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 ```

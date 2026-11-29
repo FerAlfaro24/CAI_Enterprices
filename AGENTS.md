@@ -1,3 +1,7 @@
+## Paleta visual vigente
+
+Leer docs/BALANCED_PALETTE.md: el titular rechazó el protagonismo azul y verde agua; ahora crema/coral con colores por apartado y noche grafito cálido. Esta decisión sustituye las paletas anteriores. Funciones, constelaciones, rangos, datos y permisos conservados.
+
 ## Ajuste visual posterior vigente
 
 Leer docs/AQUA_CONSTELLATIONS.md. El titular sustituyó azul principal/púrpura dominante por verde agua/noche gris verdosa. Constelaciones 3/5/5/5 y rangos implementados sobre concesiones existentes; no volver a la muestra de seis ni al catálogo futuro visible. Premios manuales de coordinación, sin canje automático.

@@ -72,4 +72,4 @@
 
 .story { background: var(--brand-soft); color: var(--app-ink); }.story .brand { color: var(--app-ink); }.story .brand img { background: var(--brand-strong); border-radius: 12px; padding: 4px; }
 .story .eyebrow,.story .statement em,.story .intro,.story .paths,.story .storyFooter { color: var(--app-ink); }.story .statement { font-family: var(--font-display); }.story .statement em { text-decoration: underline; text-decoration-color: var(--sun); }
-.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-strong); }.primary:hover { background: #06685D; }
+.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-strong); }.primary:hover { background: #AA392B; }
