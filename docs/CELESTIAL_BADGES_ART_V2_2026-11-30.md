@@ -4,6 +4,8 @@
 
 Comprobación específica: lint/tipos/build correctos; Brave1440/375, ambos temas, sin desbordamiento. Capturas de cabecera revisadas en `Entregables/Insignias-cabecera-color-2026-11-30`, fuera de Git. Contraste entre tintas y tonos base: título claro6,70:1, cuerpo claro7,14:1 y tinta oscura sobre el tono más claro del degradado oscuro4,58:1. No se repite la batería funcional para un cambio de color. Servidor QA y navegador cerrados.
 
+Código de color `62fac59`, [PR#69 y cierre de publicación](https://github.com/FerAlfaro24/CAI_Enterprices/pull/69). La evidencia de publicación de la primera intervención artística sigue en PR#68 al final de esta guía.
+
 ## Decisión y continuidad
 
 El titular pidió corregir la ejecución artística tras revisar la primera entrega. Esta versión conserva su estructura/rangos y aumenta el protagonismo de la constelación: nodos mayores, halos y anillos de progreso reales, conexiones que se iluminan y paisaje ilustrado con profundidad. **Tu colección** sustituye a Mis insignias y mezcla conseguidas, pendientes y adelantos reales del catálogo; reemplaza la decisión anterior de mostrar únicamente las activas y el relleno decorativo vacío.
