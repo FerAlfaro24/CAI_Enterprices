@@ -1,3 +1,5 @@
+**Mi espacio refinado30-11:** portada/avatar y rango celeste con más presencia, colecciones expresivas, publicaciones Mosaico/Feed y guardados privados compactos con listado filtrable. Colección propia busca/filtra/ordena toda la base del propietario, con cursores por fecha real. [Alcance, archivos y comprobaciones](docs/PERSONAL_SPACE_REFINEMENT_2026-11-30.md). Rama design/cai-mi-espacio-personal-2026-11-30 desde625de05, destino piloto ops; esquema27 sin migración. No repetir siembras, cargas, Google ni migraciones. Publicación final en PR/evidencia privada, sin segundo despliegue solo documental.
+
 **Acciones de Inicio30-11:** Ver más/Me interesa en fila flexible con separación y salto de línea. Ver docs/FEED_CONVERSATIONS_2026-11-29.md. No reintroducir acciones inline contiguas. Solo interfaz, esquema27 y privacidad intactos.
 
 **Álbum oficial añadido30-11:** «La vida en CAI», PUB-0032,12 fotos (3 nuevas+9 previas), solo Galería para todos los aprobados; carga ordinaria sin migración/despliegue.12 imágenes/visor/ampliación comprobados con Sofía. No duplicar carga ni publicar fotos privadas en Git. Inventario30 fuentes en docs/OFFICIAL_MEDIA.md.

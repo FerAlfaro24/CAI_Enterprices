@@ -191,6 +191,8 @@ export type LearningAchievement = Omit<LearningDraft, 'images'> & {
   reason: string | null; createdAt: string; validatedAt: string | null; images: LearningImage[];
   publication: { id: string; status: PublicationStatus; revision: number } | null;
 }
+export type LearningCollectionQuery = {q:string;category:'all'|LearningCategory;status:'all'|'private'|'published'|'draft';sort:'recent'|'oldest'}
+export type LearningCollectionPage = LearningPage & {counts:Record<'all'|LearningCategory,number>;filteredTotal:number}
 export type LearningPage = { items: LearningAchievement[]; nextCursor: number | null }
 export type LearningReview = LearningAchievement & { studentName: string; studentId: string }
 export type SocialProfile = {

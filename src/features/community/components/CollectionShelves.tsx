@@ -10,8 +10,8 @@ const shelves = [
 ] as const
 
 /** Solo recibe obras ya autorizadas por su contenedor; no consulta datos privados. */
-export function CollectionShelves({ items, own, onCreate, preview = false }: { items: ShelfItem[]; own: boolean; onCreate?: (category: LearningCategory) => void; preview?: boolean }) {
-  return <div className={s.shelves}>{shelves.map(({ category, title, hint, Icon }) => {
+export function CollectionShelves({ items, own, onCreate, preview = false, category = 'all' }: { category?: 'all' | LearningCategory; items: ShelfItem[]; own: boolean; onCreate?: (category: LearningCategory) => void; preview?: boolean }) {
+  return <div className={s.shelves}>{shelves.filter(shelf=>category==='all'||shelf.category===category).map(({ category, title, hint, Icon }) => {
     const works = items.filter(item => item.category === category)
     return <section key={category} className={s.shelf} data-category={category} aria-label={title}>
       <header><div><h2><Icon size={21} aria-hidden="true" />{own ? title : title.replace('Mi ', 'Su ')}</h2><p>{hint}</p></div>{own && onCreate && <button className={s.addWork} type="button" aria-label={`Registrar ${category === 'reading' ? 'lectura' : category === 'music' ? 'música' : 'película o serie'}`} onClick={() => onCreate(category)}><Plus size={19} aria-hidden="true" /></button>}</header>

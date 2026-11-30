@@ -1,3 +1,5 @@
+import { queryLearningCollection } from './learning-collection-query.ts';
+import type { LearningCollectionQuery, LearningCollectionPage } from './contracts.ts';
 import { learningLimits, learningPublicationBody } from '../shared/learning.ts';
 import { learningDetails, validateLearningDetails } from './learning-details.ts';
 import { learningRecommendations } from './learning-recommendations.ts';
@@ -60,6 +62,7 @@ export function learningRepository(db: Database) {
     return {
         pendingCount() { return Number(db.prepare("SELECT COUNT(*) AS n FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE a.review='pending' AND r.status='aprobada' AND s.status='activo' AND (a.publication_id IS NULL OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente'))").get()!.n) },
         mine(user: StudentUser, before = 0) { const owner = active(user); return page(db.prepare('SELECT * FROM learning_achievements WHERE student_id=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21').all(owner.id, before, before) as Row[]); },
+        browse(user: StudentUser, query: LearningCollectionQuery, before = 0): LearningCollectionPage { const owner = active(user); const {ids,...metadata} = queryLearningCollection(db,owner.id,query,before); return {...metadata,items:ids.map(id=>view(row(id)))}; },
         async save(user: StudentUser, id: number | null, value: unknown, key: string, session: () => boolean) {
             const data = record(value), revision = id ? revisionOf(data.revision) : null;
             if (Object.keys(data).some(k => ![...fields, ...(id ? ['revision'] : [])].includes(k)) || !/^[a-f0-9-]{36}$/i.test(key))

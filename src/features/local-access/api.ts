@@ -175,9 +175,10 @@ export const institutionalApi={
 
 
 export const learningApi={
+  collection:(query:import('../../../server/contracts').LearningCollectionQuery,before=0)=>call<import('../../../server/contracts').LearningCollectionPage>('/student/achievements?'+new URLSearchParams({...query,collection:'1',before:String(before)})),
   recommendation:(id:string)=>call<import('../../../server/contracts').LearningRecommendation>(`/student/learning-saved/${id}`),
   discover:(before=0)=>call<{items:import('../../../server/contracts').LearningRecommendation[];nextCursor:number|null}>(`/student/learning-discover?before=${before}`),
-  saved:(before=0)=>call<{items:import('../../../server/contracts').SavedLearning[];nextCursor:number|null}>(`/student/learning-saved?before=${before}`),
+  saved:(before=0,category='all')=>call<{items:import('../../../server/contracts').SavedLearning[];nextCursor:number|null}>(`/student/learning-saved?before=${before}&category=${encodeURIComponent(category)}`),
   interest:(id:string,saved:boolean)=>call<{saved:boolean}>(`/student/learning-saved/${id}`,'PATCH',{saved}),
   prefill:(id:string)=>call<import('../../../server/contracts').LearningPrefill>(`/student/learning-saved/${id}/prefill`),
   mine:(before=0)=>call<import('../../../server/contracts').LearningPage>(`/student/achievements?before=${before}`),

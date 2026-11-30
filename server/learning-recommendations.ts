@@ -27,10 +27,13 @@ export function learningRecommendations(db: Database) {
       const entries = posts.feed(user).filter(post => post.learningCard && (!before || Number(post.id.slice(4)) < before)).sort((a, b) => Number(b.id.slice(4)) - Number(a.id.slice(4)))
       return { items: entries.slice(0, 6).map(post => summary(user, post)), nextCursor: entries.length > 6 ? Number(entries[5]!.id.slice(4)) : null }
     },
-    list(user: StudentUser, before = 0): { items: SavedLearning[]; nextCursor: number | null } {
+    list(user: StudentUser, before = 0, category = 'all'): { items: SavedLearning[]; nextCursor: number | null } {
       // Valida acceso incluso cuando la colección está vacía.
       posts.assertActive(user)
-      const rows = db.prepare('SELECT publication_id,created_at FROM learning_saved WHERE student_id=? AND (?=0 OR publication_id<?) ORDER BY publication_id DESC LIMIT 21').all(owner(user), before, before)
+      if(!['all','reading','music','screen'].includes(category))throw new HttpError(400,'Revisa el tipo de aventura.')
+      const student=owner(user),anchor=before?db.prepare('SELECT created_at FROM learning_saved WHERE student_id=? AND publication_id=?').get(student,before):null
+      if(before&&!anchor)throw new HttpError(409,'Tu lista cambió. Actualízala para continuar.')
+      const rows = db.prepare(`SELECT x.publication_id,x.created_at FROM learning_saved x WHERE x.student_id=? AND (?='' OR x.created_at<? OR (x.created_at=? AND x.publication_id<?)) AND (?='all' OR EXISTS(SELECT 1 FROM learning_achievements a WHERE a.publication_id=x.publication_id AND a.category=?)) ORDER BY x.created_at DESC,x.publication_id DESC LIMIT 21`).all(student,anchor?.created_at??'',anchor?.created_at??'',anchor?.created_at??'',before,category,category)
       return { items: rows.slice(0, 20).map(row => {
         const id = `PUB-${String(row.publication_id).padStart(4, '0')}`
         let recommendation: LearningRecommendation | null = null

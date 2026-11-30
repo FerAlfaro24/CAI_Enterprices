@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, BookOpen, Clapperboard, Music2 } from 'lucide-react'
+import { useCommunityDialog } from '../useCommunityDialog'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { ArrowUpRight, BookOpen, Clapperboard, MoreHorizontal, Music2, X } from 'lucide-react'
 import type { LearningCategory, LearningRecommendation, SavedLearning, LearningPrefill } from '../../../../server/contracts'
 import type { CommunityConnection } from '../connection'
 import { learningApi } from '../../local-access/api'
@@ -67,20 +68,44 @@ export function LearningLanding({ connection }: { connection: CommunityConnectio
 }
 
 export function NextAdventure({ connection, compact = false }: { connection: CommunityConnection; compact?: boolean }) {
-  const {state}=useCommunity()
-  const page = usePaged<SavedLearning>(learningApi.saved, connection.user.id), [prefill, setPrefill] = useState<LearningPrefill | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), lock = useRef(false)
-  const start = async (id: string) => {
-    if (lock.current) return
-    lock.current = true; setBusy(true); setError('')
-    try { setPrefill(await learningApi.prefill(id)) }
-    catch (error) { setError((error as Error).message); void page.load() }
-    finally { lock.current = false; setBusy(false) }
+  const page=usePaged<SavedLearning>(learningApi.saved,connection.user.id)
+  const [prefill,setPrefill]=useState<LearningPrefill|null>(null),[expanded,setExpanded]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),lock=useRef(false)
+  const start=async(id:string)=>{
+    if(lock.current)return
+    lock.current=true;setBusy(true);setError('')
+    try {const value=await learningApi.prefill(id);setExpanded(false);setPrefill(value)}
+    catch(error){setError((error as Error).message);void page.load()}
+    finally{lock.current=false;setBusy(false)}
   }
-  const remove = async (id: string) => { if (lock.current) return; lock.current = true; setBusy(true); setError(''); try { await learningApi.interest(id, false); window.dispatchEvent(new CustomEvent('cai-learning-saved')) } catch (error) { setError((error as Error).message) } finally { lock.current = false; setBusy(false) } }
-  return <section className={compact ? space.adventures : s.studio} aria-label="Mi próxima aventura"><header className={compact ? space.savedHeading : s.sectionHeading}><div><span className={s.kicker}>GUARDADO PARA DESPUÉS · SOLO TÚ</span><h2>Mi próxima aventura</h2><p>Obras que te interesan. Todavía no son logros: primero viene tu experiencia.</p></div></header>
-    {page.loading && <p role="status">Cargando tus pendientes…</p>}{!page.loading && !page.error && !page.items.length && <div className={compact ? space.savedEmpty : s.empty}><strong>Una lista llena de posibilidades.</strong><p>Toca «Me interesa» en un logro compartido para guardarlo aquí.</p></div>}
-    <div className={compact ? space.savedList : s.grid}>{page.items.map(item => <article key={item.publicationId} className={s.discoveryItem}>{item.recommendation&&state.posts.some(post=>post.id===item.publicationId&&post.status==='approved') ? <>{compact ? <div className={space.savedWork}>{item.recommendation.post.photos?.[0] && <img src={item.recommendation.post.photos[0].imagePath} alt="" loading="lazy"/>}<div><strong>{item.recommendation.post.learningCard!.title}</strong><small>{learningActivities[item.recommendation.post.learningCard!.category].label}</small></div></div> : <LearningCard card={{ ...item.recommendation.post.learningCard!, practice: '', expression: '', details: { creator: item.recommendation.post.learningCard!.details.creator } }} cover={item.recommendation.post.photos?.[0]?.imagePath} />}<div className={s.savedActions}><button type="button" className={s.primary} disabled={busy} onClick={() => { void start(item.publicationId) }}>Ya lo hice · Registrar</button><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar</button></div></> : <div className={s.unavailable}><h3>Esta recomendación ya no está disponible.</h3><p>Su autor dejó de compartirla o cambió el acceso. Puedes retirarla de tu lista.</p><div className={s.savedActions}><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar pendiente</button></div></div>}</article>)}</div>
-    {(page.error || error) && <p role="alert" className={s.error}>{error || page.error}<button type="button" onClick={() => { void page.load() }}>Actualizar lista</button></p>}{page.cursor && <button type="button" className={s.loadMore} disabled={page.loading} onClick={() => { void page.load(page.cursor!) }}>Ver más pendientes</button>}
-    {prefill && <LearningEditor category={prefill.category} prefill={prefill} connection={connection} onClose={() => setPrefill(null)} />}
+  const remove=async(id:string)=>{
+    if(lock.current)return
+    lock.current=true;setBusy(true);setError('')
+    try{await learningApi.interest(id,false);window.dispatchEvent(new CustomEvent('cai-learning-saved'))}
+    catch(error){setError((error as Error).message)}
+    finally{lock.current=false;setBusy(false)}
+  }
+  return <section className={compact?space.adventures:s.studio} aria-label="Mi próxima aventura"><header className={compact?space.savedHeading:s.sectionHeading}><div><span className={s.kicker}>GUARDADO PARA DESPUÉS · SOLO TÚ</span><h2>Mi próxima aventura</h2><p>Una lista de pequeños descubrimientos pendientes.</p></div></header>
+    {page.loading&&<p role="status">Cargando tus pendientes…</p>}{!page.loading&&!page.error&&!page.items.length&&<div className={space.savedEmpty}><strong>Una lista llena de posibilidades.</strong><p>Toca «Me interesa» en un logro compartido para guardarlo aquí.</p></div>}
+    <SavedRows items={compact?page.items.slice(0,3):page.items} busy={busy} onStart={id=>{void start(id)}} onRemove={id=>{void remove(id)}}/>
+    {(page.error||error)&&<p role="alert" className={s.error}>{error||page.error}<button type="button" onClick={()=>{void page.load()}}>Actualizar lista</button></p>}
+    {compact&&!!page.items.length&&<button type="button" className={space.allSaved} onClick={()=>setExpanded(true)}>Ver todos mis guardados <ArrowUpRight size={16} aria-hidden="true"/></button>}
+    {!compact&&page.cursor&&<button type="button" className={s.loadMore} disabled={page.loading} onClick={()=>{void page.load(page.cursor!)}}>Ver más pendientes</button>}
+    {expanded&&<SavedAdventureDialog connection={connection} busy={busy} error={error} onStart={id=>{void start(id)}} onRemove={id=>{void remove(id)}} onClose={()=>setExpanded(false)}/>}
+    {prefill&&<LearningEditor category={prefill.category} prefill={prefill} connection={connection} onClose={()=>setPrefill(null)}/>}
   </section>
+}
+
+function SavedRows({items,busy,onStart,onRemove}:{items:SavedLearning[];busy:boolean;onStart:(id:string)=>void;onRemove:(id:string)=>void}) {
+  const {state}=useCommunity()
+  return <div className={space.savedList}>{items.map(item=>{
+    const post=item.recommendation?.post,available=post?.learningCard&&state.posts.some(current=>current.id===post.id&&current.status==='approved')
+    return <article key={item.publicationId} className={space.savedItem}>{available&&post?<><div className={space.savedWork}>{post.photos?.[0]&&<img src={post.photos[0].imagePath} alt="" loading="lazy"/>}<div><strong>{post.learningCard!.title}</strong><small>{post.learningCard!.category==='reading'?'Por leer':post.learningCard!.category==='music'?'Por escuchar':'Por ver'}</small></div><details className={space.savedOptions}><summary aria-label={'Opciones de '+post.learningCard!.title}><MoreHorizontal size={20} aria-hidden="true"/></summary><button type="button" disabled={busy} onClick={()=>onRemove(item.publicationId)}>Quitar de mis guardados</button></details></div><button className={space.startSaved} type="button" disabled={busy} onClick={()=>onStart(item.publicationId)}>Ya practiqué · Registrar logro <ArrowUpRight size={15} aria-hidden="true"/></button></>:<div className={space.savedUnavailable}><strong>Esta recomendación ya no está disponible.</strong><p>Su autor dejó de compartirla o cambió el acceso.</p><button type="button" disabled={busy} onClick={()=>onRemove(item.publicationId)}>Quitar pendiente</button></div>}</article>
+  })}</div>
+}
+
+function SavedAdventureDialog({connection,busy,error,onStart,onRemove,onClose}:{connection:CommunityConnection;busy:boolean;error:string;onStart:(id:string)=>void;onRemove:(id:string)=>void;onClose:()=>void}) {
+  const dialog=useCommunityDialog(),id=useId(),[category,setCategory]=useState('all')
+  const fetchSaved=useCallback((cursor=0)=>learningApi.saved(cursor,category),[category])
+  const page=usePaged<SavedLearning>(fetchSaved,connection.user.id+category)
+  return <dialog ref={dialog} className={space.savedDialog} aria-labelledby={id} onCancel={event=>{event.preventDefault();if(!busy)onClose()}}><header className={space.savedDialogHeading}><div><span className={space.eyebrow}>TU LISTA PRIVADA</span><h2 id={id}>Mis próximas aventuras</h2></div><button type="button" className={space.closeItem} aria-label="Cerrar guardados" onClick={onClose} disabled={busy}><X size={20}/></button></header><p>Guárdalo hoy. Conviértelo en un logro cuando lo hayas practicado.</p><div className={space.collectionChips} role="group" aria-label="Filtrar guardados">{([['all','Todo'],['reading','Leer'],['music','Escuchar'],['screen','Ver']] as const).map(([key,label])=><button type="button" key={key} aria-pressed={category===key} onClick={()=>setCategory(key)}>{label}</button>)}</div>{page.loading&&<p role="status">Cargando guardados…</p>}<SavedRows items={page.items} busy={busy} onStart={onStart} onRemove={onRemove}/>{!page.loading&&!page.error&&!page.items.length&&<p>No tienes pendientes de este tipo. Puedes guardar más con «Me interesa».</p>}{(page.error||error)&&<p role="alert">{error||page.error}<button type="button" onClick={()=>{void page.load()}}>Actualizar guardados</button></p>}{page.cursor&&<button type="button" className={space.allSaved} disabled={page.loading} onClick={()=>{void page.load(page.cursor!)}}>Ver más guardados</button>}</dialog>
 }

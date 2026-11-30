@@ -1,3 +1,5 @@
+import { SpacePublications } from './SpacePublications'
+import { useCommunity } from '../context'
 import {LearningCard} from '../achievements/LearningCard'
 import { useEffect, useRef, useState } from 'react';
 import type { SocialProfile } from '../../../../server/contracts';
@@ -16,6 +18,8 @@ export function SocialProfileContent({ memberId, connection, onClose, onProfileL
     onProfileLoaded?: (profile: SocialProfile | null) => void;
 }) {
     const [data, setData] = useState<SocialProfile | null>(null), [localTab, setTab] = useState<'posts' | 'achievements' | 'badges' | 'photos'>('posts'), [loading, setLoading] = useState(true), [error, setError] = useState(''), sequence = useRef(0);
+    const {state}=useCommunity();
+    const feedVersion=state.posts.filter(post=>post.authorId===memberId).map(post=>`${post.id}:${post.reactionRevision}:${post.commentCount}`).join('|');
     const tab = view ?? localTab;
     const { setDetail } = useCommunityDialogs();
     const identity = connection.resolveMember(memberId)
@@ -54,7 +58,8 @@ export function SocialProfileContent({ memberId, connection, onClose, onProfileL
         onProfileLoaded?.(null);
         setError((error as Error).message);
     } }).finally(() => { if (active && sequence.current === version)
-        setLoading(false); }); return () => { active = false; generation.current++; }; }, [memberId, identityVersion, onProfileLoaded]);
+        setLoading(false); }); return () => { active = false; generation.current++; }; }, [memberId, identityVersion, onProfileLoaded, feedVersion]);
+    if(view)return <section aria-label="Publicaciones compartidas del espacio">{error&&<p role="alert">{error}<button type="button" onClick={()=>{void read()}}>Volver a cargar</button></p>}{loading&&<p role="status">Cargando publicaciones…</p>}{!preview&&!hidePosts&&data?.nextCursor&&<p className={s.help}>Los filtros se aplican a las publicaciones cargadas. Puedes ampliar la selección con «Ver publicaciones anteriores».</p>}{!hidePosts&&data&&<SpacePublications posts={data.posts} preview={preview} onClose={onClose}/>} {!preview&&data?.nextCursor&&<button type="button" className={s.refreshProfile} disabled={loading} onClick={()=>{void read(data.nextCursor!)}}>{hidePosts?'Ver descubrimientos anteriores':'Ver publicaciones anteriores'}</button>}</section>;
     const matches = data?.posts.filter(post => tab !== 'achievements' || post.learningId !== undefined) ?? [];
     const posts = preview ? matches.slice(0, 3) : matches;
     return <section aria-label={memberId === connection.user.publicId ? 'Mi perfil compartido' : 'Actividad compartida del compañero'}><div hidden={!!view}><h3>{memberId === connection.user.publicId ? 'Lo que compartes' : 'Su recorrido en CAI'}</h3><p className={s.help}>Publicaciones, logros compartidos e insignias. Los registros privados permanecen privados.</p><div className={s.socialTabs} role="group" aria-label="Colección del perfil">{([['posts', 'Publicaciones'], ['achievements', 'Logros'], ['badges', 'Insignias'], ['photos', 'Fotos']] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>)}</div></div>
