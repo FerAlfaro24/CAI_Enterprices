@@ -11,6 +11,7 @@ import { LearningCard } from './LearningCard'
 import { learningActivities } from './learningActivities'
 import { LearningEditor } from './LearningEditor'
 import s from './collectibles.module.css'
+import space from '../components/personalSpace.module.css'
 
 export function InterestButton({ publicationId }: { publicationId: string }) {
   const [value, setValue] = useState<LearningRecommendation | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), lock = useRef(false)
@@ -65,7 +66,7 @@ export function LearningLanding({ connection }: { connection: CommunityConnectio
   </div>
 }
 
-export function NextAdventure({ connection }: { connection: CommunityConnection }) {
+export function NextAdventure({ connection, compact = false }: { connection: CommunityConnection; compact?: boolean }) {
   const {state}=useCommunity()
   const page = usePaged<SavedLearning>(learningApi.saved, connection.user.id), [prefill, setPrefill] = useState<LearningPrefill | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), lock = useRef(false)
   const start = async (id: string) => {
@@ -76,9 +77,9 @@ export function NextAdventure({ connection }: { connection: CommunityConnection 
     finally { lock.current = false; setBusy(false) }
   }
   const remove = async (id: string) => { if (lock.current) return; lock.current = true; setBusy(true); setError(''); try { await learningApi.interest(id, false); window.dispatchEvent(new CustomEvent('cai-learning-saved')) } catch (error) { setError((error as Error).message) } finally { lock.current = false; setBusy(false) } }
-  return <section className={s.studio} aria-label="Mi próxima aventura"><header className={s.sectionHeading}><div><span className={s.kicker}>GUARDADO PARA DESPUÉS · SOLO TÚ</span><h2>Mi próxima aventura</h2><p>Obras que te interesan. Todavía no son logros: primero viene tu experiencia.</p></div></header>
-    {page.loading && <p role="status">Cargando tus pendientes…</p>}{!page.loading && !page.error && !page.items.length && <div className={s.empty}><strong>Una lista llena de posibilidades.</strong><p>Toca «Me interesa» en un logro compartido para guardarlo aquí.</p></div>}
-    <div className={s.grid}>{page.items.map(item => <article key={item.publicationId} className={s.discoveryItem}>{item.recommendation&&state.posts.some(post=>post.id===item.publicationId&&post.status==='approved') ? <><LearningCard card={{ ...item.recommendation.post.learningCard!, practice: '', expression: '', details: { creator: item.recommendation.post.learningCard!.details.creator } }} cover={item.recommendation.post.photos?.[0]?.imagePath} /><div className={s.savedActions}><button type="button" className={s.primary} disabled={busy} onClick={() => { void start(item.publicationId) }}>Ya lo hice · Registrar</button><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar</button></div></> : <div className={s.unavailable}><h3>Esta recomendación ya no está disponible.</h3><p>Su autor dejó de compartirla o cambió el acceso. Puedes retirarla de tu lista.</p><div className={s.savedActions}><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar pendiente</button></div></div>}</article>)}</div>
+  return <section className={compact ? space.adventures : s.studio} aria-label="Mi próxima aventura"><header className={compact ? space.savedHeading : s.sectionHeading}><div><span className={s.kicker}>GUARDADO PARA DESPUÉS · SOLO TÚ</span><h2>Mi próxima aventura</h2><p>Obras que te interesan. Todavía no son logros: primero viene tu experiencia.</p></div></header>
+    {page.loading && <p role="status">Cargando tus pendientes…</p>}{!page.loading && !page.error && !page.items.length && <div className={compact ? space.savedEmpty : s.empty}><strong>Una lista llena de posibilidades.</strong><p>Toca «Me interesa» en un logro compartido para guardarlo aquí.</p></div>}
+    <div className={compact ? space.savedList : s.grid}>{page.items.map(item => <article key={item.publicationId} className={s.discoveryItem}>{item.recommendation&&state.posts.some(post=>post.id===item.publicationId&&post.status==='approved') ? <>{compact ? <div className={space.savedWork}>{item.recommendation.post.photos?.[0] && <img src={item.recommendation.post.photos[0].imagePath} alt="" loading="lazy"/>}<div><strong>{item.recommendation.post.learningCard!.title}</strong><small>{learningActivities[item.recommendation.post.learningCard!.category].label}</small></div></div> : <LearningCard card={{ ...item.recommendation.post.learningCard!, practice: '', expression: '', details: { creator: item.recommendation.post.learningCard!.details.creator } }} cover={item.recommendation.post.photos?.[0]?.imagePath} />}<div className={s.savedActions}><button type="button" className={s.primary} disabled={busy} onClick={() => { void start(item.publicationId) }}>Ya lo hice · Registrar</button><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar</button></div></> : <div className={s.unavailable}><h3>Esta recomendación ya no está disponible.</h3><p>Su autor dejó de compartirla o cambió el acceso. Puedes retirarla de tu lista.</p><div className={s.savedActions}><button type="button" disabled={busy} onClick={() => { void remove(item.publicationId) }}>Quitar pendiente</button></div></div>}</article>)}</div>
     {(page.error || error) && <p role="alert" className={s.error}>{error || page.error}<button type="button" onClick={() => { void page.load() }}>Actualizar lista</button></p>}{page.cursor && <button type="button" className={s.loadMore} disabled={page.loading} onClick={() => { void page.load(page.cursor!) }}>Ver más pendientes</button>}
     {prefill && <LearningEditor category={prefill.category} prefill={prefill} connection={connection} onClose={() => setPrefill(null)} />}
   </section>
