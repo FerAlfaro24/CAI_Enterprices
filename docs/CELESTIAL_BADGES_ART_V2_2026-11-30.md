@@ -50,4 +50,6 @@ Cabecera:
 
 ## Publicación
 
-Pendiente de registrar la PR y la comprobación de recursos públicos hospedados. No repetir OAuth, correos, migraciones o concesiones reales para verificar este ajuste visual.
+Código `f6ce9cd`, [PR#68 y evidencia de cierre](https://github.com/FerAlfaro24/CAI_Enterprices/pull/68), con destino al piloto habitual. Consultar esa PR para el estado final de integración, despliegue y comprobación de recursos/ilustraciones públicos. La copia anterior66a9c25 permanece recuperable.
+
+No repetir OAuth, correos, migraciones o concesiones reales para verificar este ajuste visual. La comprobación hospedada pública no equivale a iniciar una nueva sesión real; los recorridos autenticados se validaron en la fixture aislada.
