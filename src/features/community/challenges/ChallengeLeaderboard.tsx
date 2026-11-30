@@ -7,6 +7,7 @@ import { publicMember } from '../connection'
 import { MemberLink } from '../components/MemberLink'
 import { useCommunity } from '../context'
 import { useLeaderboards } from './useLeaderboards'
+import { WeeklyLeaderboardCard } from './WeeklyLeaderboardCard'
 import s from './leaderboard.module.css'
 
 const periods = [['week', 'Semanal'], ['month', 'Mensual'], ['global', 'Global']] as const
@@ -35,6 +36,10 @@ function Podium({ entries, owner }: { entries: LeaderboardEntry[]; owner: string
 }
 
 export function ChallengeLeaderboard({ connection, compact = false }: { connection: CommunityConnection; compact?: boolean }) {
+  return compact ? <WeeklyLeaderboardCard connection={connection}/> : <DetailedLeaderboard connection={connection}/>
+}
+
+function DetailedLeaderboard({ connection, compact = false }: { connection: CommunityConnection; compact?: boolean }) {
   const { dispatch } = useCommunity(), id = useId(), buttons = useRef<(HTMLButtonElement | null)[]>([])
   const [selected, setSelected] = useState<LeaderboardPeriod>('month')
   const period = compact ? 'week' : selected
