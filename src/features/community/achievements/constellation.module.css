@@ -63,3 +63,75 @@
 
 .futureStars { color:var(--sun); }.futureStars>svg { stroke:var(--sun-strong); }
 @media(max-width:600px) { .earnedBadge[open] { grid-column:1/-1; } }
+
+/* Segunda dirección artística: ilustración, luz y medallones protagonistas. */
+.hero { min-height:250px; background:linear-gradient(110deg,var(--paper),var(--lilac-soft)); }
+.heroArt { inset:-12px 0 -12px auto; width:70%; }
+.heroArt>img { display:block; width:100%; height:100%; object-fit:contain; object-position:right center; }
+.hero::after { background:linear-gradient(90deg,var(--paper),color-mix(in srgb,var(--paper) 96%,transparent) 30%,transparent 72%); }
+.heroCopy { padding:35px 40px; max-width:660px; }
+.hero p { max-width:440px; font-size:18px; line-height:1.6; }
+.hero .kicker { color:var(--link-ink); }
+.layout { grid-template-columns:minmax(0,2fr) minmax(350px,1fr); gap:24px; }
+.constellation { padding:32px; background:#775C83; }
+.landscape>img { display:block; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
+.constellation::after { background:linear-gradient(180deg,#4D2E6080,transparent 72%); }
+.constellation header p { max-width:550px; font-size:16px; }
+.map { margin-top:32px; }
+.map ol { grid-template-rows:repeat(2,220px); gap:0 12px; }
+.medallion { width:132px; height:132px; padding:14px; border:3px solid #D8BEE2; background:radial-gradient(circle at 33% 20%,#DBC8E0,#8F729F 80%); box-shadow:inset 0 2px 6px #FFF4E170,0 5px 16px #3D284450; }
+.medallion::before { content:''; position:absolute; inset:7px; border:1px solid #EEE0F650; border-radius:50%; pointer-events:none; }
+.medalRing { position:absolute; inset:-10px; width:calc(100% + 20px); height:calc(100% + 20px); transform:rotate(-90deg); overflow:visible; fill:none; stroke:#DCC9E045; stroke-width:2.6; pointer-events:none; }
+.medalRing .ringValue { stroke:#E5B3FF; stroke-linecap:round; filter:drop-shadow(0 0 4px #D7A1FF); }
+.map li[data-earned='false'] .medallion[data-phase='progress']>span { filter:grayscale(.4); opacity:.95; }
+.map li[data-earned='false'] .medallion[data-phase='dormant']>span { filter:grayscale(1); opacity:.5; }
+.medallion[data-phase='dormant'] { border-color:#CAB9D0; box-shadow:inset 0 1px 6px #F8DCEC40,0 3px 10px #3B264535; }
+.map li[data-earned='true'] .medallion,.medallion[data-phase='earned'] { background:radial-gradient(circle at 30% 20%,#FFF3C1,#F0C05D 65%,#DEA440); border-color:#FFF0B6; box-shadow:0 0 0 7px #F5C3633A,0 0 36px 8px #FFD37690,0 0 65px #FFDFA34D,inset 0 3px 8px #FFFCE8A0,0 5px 15px #66452A50; }
+.medallion[data-phase='earned'] .medalRing .ringValue { stroke:#FFE7A6; filter:drop-shadow(0 0 4px #FFDE88); }
+.map li[data-earned='true'] .medallion::after { right:-21px; top:-14px; font-size:36px; }
+.node>strong { min-height:34px; padding:6px 12px; font-size:15px; border-radius:13px; }
+.nodeState { font-size:12px; min-height:29px; padding:6px 10px; }
+.node { gap:10px; }.mapHint { font-size:13px; margin-top:15px; }
+.mapHint { display:table; margin-inline:auto; padding:6px 12px; border-radius:99px; background:#4D355DC9; text-shadow:none; }
+.map[data-count='5'] .medallion { width:106px; height:106px; padding:11px; }
+.map[data-count='5'] .node>strong { font-size:13px; padding:6px 8px; }.map[data-count='5'] .nodeState { font-size:11px; padding:6px 8px; }
+.connections { stroke:#E5C9C85E; stroke-width:2; stroke-dasharray:4 9; filter:none; }
+.connections path[data-lit='true'] { stroke:#FFE6A3; stroke-width:3.3; stroke-dasharray:none; filter:drop-shadow(0 0 5px #FFD071); }
+.edgesWide { display:block; }.edgesStacked,.edgesPhone { display:none; }
+.future { padding:25px; background:var(--paper); border-color:color-mix(in srgb,var(--line) 60%,transparent); }
+.future>h2 { font-size:28px; }.future>p { font-size:14px; margin-bottom:23px; }
+.future>ol { gap:18px; border-left-color:color-mix(in srgb,var(--lilac) 60%,transparent); }
+.future li { --world-ink:var(--violet-strong); --world-soft:var(--lilac-soft); --glyph-top:#9778AB; --glyph-bottom:#694878; min-height:140px; padding:17px 13px; gap:14px; border:1px solid color-mix(in srgb,var(--world-ink) 18%,transparent); background:linear-gradient(120deg,var(--paper),var(--world-soft)); }
+.future li[data-world='horizons'] { --world-ink:var(--link-ink); --world-soft:var(--brand-soft); --glyph-top:#BB8C9C; --glyph-bottom:#8B596E; }
+.future li[data-world='great-orbit'] { --world-ink:var(--orange-strong); --world-soft:var(--sun-soft); --glyph-top:#BF9865; --glyph-bottom:#885A56; }
+.futureGlyph { width:78px; height:88px; border-radius:20px; background:radial-gradient(circle at 30% 15%,var(--glyph-top),var(--glyph-bottom)); border:2px solid #F1D9C8; box-shadow:0 4px 12px #694E5625; }
+.futureGlyph>svg { width:68px; height:67px; }
+.future h3 { font-size:21px; margin-bottom:7px; }.future li p { font-size:13px; margin-bottom:11px; }.nextRank { font-size:12px; padding:6px 8px; background:color-mix(in srgb,var(--paper) 45%,var(--world-soft)); }.futureStars svg { width:13px; height:13px; }
+.collection { padding:23px; background:var(--paper); box-shadow:var(--shadow-1); }
+.collectionGrid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.collectionItem { min-width:0; padding:20px 10px 12px; border:1px solid color-mix(in srgb,var(--lilac) 35%,var(--line)); border-radius:22px; background:linear-gradient(155deg,var(--paper),var(--lilac-soft)); box-shadow:0 3px 10px #67474A0A; }
+.collectionItem[data-phase='earned'] { border-color:color-mix(in srgb,var(--sun-strong) 50%,var(--line)); background:linear-gradient(150deg,var(--paper),var(--sun-soft)); }
+.collectionItem[data-phase='future'],.collectionItem[data-phase='institutional'] { background:var(--paper); border-style:dashed; }
+.collectionItem[data-phase='revoked'] { border-color:var(--error-line); }
+.collectionItem summary { display:flex; flex-direction:column; align-items:center; gap:12px; min-height:208px; list-style:none; cursor:pointer; text-align:center; }
+.collectionItem summary::-webkit-details-marker { display:none; }
+.collectionMedallion { flex:none; width:78px; height:78px; padding:9px; margin:7px 0 3px; }
+.collectionMedallion[data-phase='dormant']>span,.collectionMedallion[data-phase='revoked']>span { filter:grayscale(1); opacity:.5; }
+.collectionMedallion[data-phase='progress']>span { filter:grayscale(.4); }
+.collectionItem summary>strong { display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1.3; min-height:37px; width:100%; }
+.collectionStatus { display:flex; align-items:center; justify-content:center; gap:4px; padding:5px 7px; min-height:27px; max-width:100%; font-size:10px; line-height:1.4; font-weight:750; border-radius:99px; background:var(--lilac-soft); color:var(--text); }
+.collectionItem[data-phase='earned'] .collectionStatus { background:var(--success-bg); color:var(--success-ink); }
+.collectionItem[data-phase='revoked'] .collectionStatus { background:var(--error-bg); color:var(--error-ink); }
+.collectionItem summary>small { display:flex; align-items:center; gap:4px; min-height:25px; font-size:11px; color:var(--link-ink); margin-top:auto; }
+.collectionItem>div { margin-top:13px; padding-top:13px; border-top:1px solid var(--line); }
+.collectionItem p { font-size:13px; line-height:1.6; margin:0 0 10px; }.collectionItem>div>small { font-size:11px; line-height:1.6; color:var(--muted); }.collectionItem button { width:100%; font-size:12px; padding-inline:8px; margin-top:12px; }
+.collectionItem progress { display:block; width:100%; accent-color:var(--violet-strong); height:8px; margin:12px 0 8px; }.collectionGroup { display:block; font-size:11px; color:var(--muted); margin-bottom:12px; }
+@media(min-width:921px) { .collectionItem[open] { grid-column:span 2; } }
+@media(prefers-reduced-motion:no-preference) { .map .medallion[data-phase='earned'] { animation:starLights .7s ease-out both; } }
+@keyframes starLights { from { filter:brightness(.8); box-shadow:0 0 0 #FFD071; } to { filter:brightness(1); } }
+@media(max-width:1150px) { .layout { grid-template-columns:minmax(0,1.7fr) minmax(315px,1fr); }.constellation { padding:25px; }.medallion { width:113px; height:113px; }.future { padding:21px; }.futureGlyph { width:65px; height:75px; }.futureGlyph>svg { width:58px; }.future h3 { font-size:19px; }.future li { min-height:135px; gap:11px; }.future li p { font-size:12px; }.nextRank { font-size:11px; }.map[data-count='5'] .edgesWide { display:none; }.map[data-count='5'] .edgesStacked { display:block; }.collectionGrid { grid-template-columns:repeat(3,minmax(0,1fr)); }.hero p { max-width:410px; font-size:17px; } }
+@media(max-width:920px) { .layout { grid-template-columns:1fr; }.future>ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }.future li { flex-direction:column; align-items:start; gap:12px; padding:17px; }.futureGlyph { width:74px; height:80px; }.future h3 { font-size:20px; }.future li p { font-size:13px; }.futureStars { margin-left:0; }.heroCopy { max-width:500px; padding:30px; }.hero h1 { font-size:55px; }.hero p { max-width:320px; font-size:16px; }.heroArt { width:73%; }.hero::after { background:linear-gradient(90deg,var(--paper),color-mix(in srgb,var(--paper) 93%,transparent) 37%,transparent 85%); }.medallion { width:132px; height:132px; }.collectionItem[open] { grid-column:1/-1; } }
+@media(max-width:600px) { .hero { min-height:330px; }.heroCopy { padding:25px 23px 165px; max-width:none; }.hero h1 { font-size:46px; }.hero p { max-width:265px; font-size:15px; }.heroArt { inset:auto -15px -10px auto; width:100%; height:220px; }.heroArt>img { object-fit:contain; object-position:right bottom; }.hero::after { background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 96%,transparent) 38%,transparent 76%); }.constellation { padding:24px 17px; }.constellation h2 { font-size:35px; }.constellation header p { font-size:14px; }.map { margin-top:28px; }.map ol { grid-template-rows:repeat(2,190px); gap:0 4px; }.medallion { width:88px; height:88px; padding:10px; border-width:2px; }.medalRing { inset:-7px; width:calc(100% + 14px); height:calc(100% + 14px); }.node { gap:9px; }.node>strong { font-size:11px; min-height:34px; padding:5px 6px; }.nodeState { font-size:10px; padding:5px; min-height:31px; border-radius:12px; }.map li[data-earned='true'] .medallion::after { font-size:27px; right:-14px; top:-14px; }.map[data-count='5'] .medallion { width:80px; height:80px; padding:9px; }.map[data-count='5'] .node>strong { font-size:11px; }.map[data-count='5'] .nodeState { font-size:9px; }.edgesWide,.map[data-count='5'] .edgesStacked { display:none; }.edgesPhone { display:block; }.mapHint { font-size:12px; margin-top:9px; }.future { padding:22px; }.future>h2 { font-size:27px; }.future>ol { grid-template-columns:1fr; }.future li { flex-direction:row; align-items:center; padding:16px 12px; gap:13px; min-height:138px; }.futureGlyph { width:73px; height:83px; }.futureGlyph>svg { width:65px; }.future h3 { font-size:20px; }.future li p { font-size:13px; }.nextRank { font-size:11px; padding:5px 7px; }.collection { padding:20px; }.collectionGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }.collectionItem { padding:18px 10px 11px; border-radius:19px; }.collectionItem summary { min-height:207px; gap:11px; }.collectionMedallion { width:76px; height:76px; padding:9px; }.collectionItem summary>strong { font-size:13px; }.collectionStatus { font-size:10px; padding-inline:5px; }.collectionItem[open] { grid-column:1/-1; } }
+
+.heroArt>img { position:absolute; right:0; top:0; width:auto; max-width:none; height:100%; mask-image:linear-gradient(90deg,transparent,#000 28%); }
+.connections { stroke:#F3D9B8A8; stroke-width:2.2; }

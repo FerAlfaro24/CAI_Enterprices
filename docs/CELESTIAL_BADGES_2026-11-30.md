@@ -1,5 +1,7 @@
 # Insignias: rango visible y constelaciones por descubrir
 
+**Refinamiento posterior vigente:** [Segunda pasada artística](CELESTIAL_BADGES_ART_V2_2026-11-30.md). Paisaje ilustrado, nodos mayores, anillos/conexiones por progreso y Tu colección con activas, pendientes y adelantos. Sustituye el arte básico y la colección exclusivamente activa de esta primera edición. Rangos y requisitos intactos.
+
 ## Decisión vigente
 
 El titular aprobó la propuesta visual revisada: **cinco estrellas para entender el rango** y **próximas constelaciones visibles** en el lateral, sustituyendo «Tu siguiente paso». Esta autorización reemplaza la restricción histórica de ocultar todas las constelaciones futuras. La constelación actual sigue siendo la única con insignias y requisitos interactivos; las siguientes son vistas previas, sin selección ni concesiones nuevas.

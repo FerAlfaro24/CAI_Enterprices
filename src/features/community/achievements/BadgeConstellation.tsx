@@ -5,6 +5,7 @@ import type {BadgeSnapshot} from '../../../../server/contracts'
 import type {CommunityConnection} from '../connection'
 import {useCommunity} from '../context'
 import {BadgeArtwork} from './BadgeArtwork'
+import {BadgeMedallion} from './BadgeMedallion'
 import {constellations,constellationProgress} from './constellations'
 import {CelestialLandscape,ConstellationGlyph} from './CelestialArt'
 import s from './constellation.module.css'
@@ -12,7 +13,7 @@ import s from './constellation.module.css'
 export function BadgeHero() {
   return <header className={s.hero}>
     <div className={s.heroArt}><CelestialLandscape telescope/></div>
-    <div className={s.heroCopy}><span className={s.kicker}><Sparkles size={17} aria-hidden="true"/> CADA PASO TE HACE BRILLAR</span><h1 id="community-title" tabIndex={-1}>Insignias</h1><p>Pequeñas acciones que te llevan más lejos.</p></div>
+    <div className={s.heroCopy}><span className={s.kicker}><Sparkles size={17} aria-hidden="true"/> CADA PASO TE HACE BRILLAR</span><h1 id="community-title" tabIndex={-1}>Insignias</h1><p>Colecciona insignias, ilumina constelaciones y alcanza nuevos rangos mientras aprendes inglés.</p></div>
   </header>
 }
 
@@ -29,7 +30,7 @@ function BadgeNode({badge,earned,revoked}:{badge:BadgeSnapshot['catalog'][number
   }
   return <li data-earned={earned}>
     <m.button type="button" className={s.node} popoverTarget={id} aria-haspopup="dialog" aria-label={`${badge.title}: ${label}. Ver requisito`} whileHover={reduced?undefined:{y:-3}}>
-      <span className={s.medallion}><BadgeArtwork badgeId={badge.id} symbol={badge.symbol}/></span>
+      <BadgeMedallion badgeId={badge.id} symbol={badge.symbol} progress={badge.progress} target={badge.target} earned={earned} revoked={revoked}/>
       <strong>{badge.title}</strong><span className={s.nodeState}>{earned?<Check size={13} aria-hidden="true"/>:revoked?<LockKeyhole size={12} aria-hidden="true"/>:null}{label}</span>
     </m.button>
     <div id={id} popover="auto" role="dialog" aria-labelledby={id+'-title'} className={s.badgeDetail}>
@@ -43,6 +44,19 @@ function BadgeNode({badge,earned,revoked}:{badge:BadgeSnapshot['catalog'][number
 }
 
 const descriptions=['Empieza a participar y crea tu hábito.','Lectura, cine, música y nuevos hábitos.','Lleva tu práctica un poco más lejos.','Un recorrido de auténtica constancia.']
+
+function ConstellationConnections({earned}:{earned:boolean[]}) {
+  const three=earned.length===3
+  const layouts=three?[
+    {name:s.edgesWide,points:[[150,286],[450,66],[750,286]],edges:[[0,1],[1,2],[2,0]]},
+    {name:s.edgesPhone,points:[[150,271],[450,51],[750,271]],edges:[[0,1],[1,2],[2,0]]},
+  ]:[
+    {name:s.edgesWide,points:[[90,273],[270,53],[450,273],[630,53],[810,273]],edges:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+    {name:s.edgesStacked,points:[[150,53],[450,53],[750,53],[150,273],[750,273]],edges:[[0,1],[1,2],[2,4],[4,3],[3,0]]},
+    {name:s.edgesPhone,points:[[150,46],[450,46],[750,46],[150,266],[750,266]],edges:[[0,1],[1,2],[2,4],[4,3],[3,0]]},
+  ]
+  return <svg viewBox="0 0 900 440" preserveAspectRatio="none" aria-hidden="true" className={s.connections}>{layouts.map(layout=><g key={layout.name} className={layout.name}>{layout.edges.map(([from,to])=>{const a=layout.points[from!]!,b=layout.points[to!]!;return <path key={`${from}-${to}`} data-lit={earned[from!]&&earned[to!]} d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`}/>})}</g>)}</svg>
+}
 
 export function BadgeConstellation({connection}:{connection:CommunityConnection}) {
   const {earned,current,rank,earnedCount,complete,completed}=constellationProgress(connection.badges.grants)
@@ -60,13 +74,13 @@ export function BadgeConstellation({connection}:{connection:CommunityConnection}
         <div className={s.landscape}><CelestialLandscape/></div>
         <header><span className={s.kicker}>TU CONSTELACIÓN ACTUAL</span><h2 id="current-constellation-title">{current.title}<Sparkles size={26} aria-hidden="true"/></h2><p>{complete?'Completaste todas las constelaciones. Tu historia sigue creciendo.':`Completa sus ${current.badges.length} insignias para subir a ${current.rank}.`}</p></header>
         <div className={s.map} data-count={stars.length}>
-          <svg viewBox="0 0 900 330" preserveAspectRatio="none" aria-hidden="true" className={s.connections}><path className={s.triangle} d="M150 240 450 70 750 240Z"/><path className={s.fiveWide} d="M90 240 270 70 450 240 630 70 810 240 90 240"/><path className={s.fiveSmall} d="M150 70H750V240H150Z"/></svg>
+          <ConstellationConnections earned={stars.map(badge=>earned.has(badge.id))}/>
           <ol aria-label={`Insignias de ${current.title}`}>{stars.map(badge=><BadgeNode key={badge.id} badge={badge} earned={earned.has(badge.id)} revoked={connection.badges.grants.some(grant=>grant.badge.id===badge.id&&grant.status==='revoked')}/>)}</ol>
         </div>
         <p className={s.mapHint}>Toca una insignia para ver su requisito y tu progreso.</p>
       </section>
       <aside className={s.future} aria-labelledby="next-constellations-title"><h2 id="next-constellations-title">{recap?'Tu recorrido':'Próximas constelaciones'} <Sparkles size={21} aria-hidden="true"/></h2><p>{complete?'Todo un cielo de pasos conseguidos.':recap?'Estás en la última constelación. Mira todo lo que has avanzado.':'Más caminos por descubrir. Se activan al completar la anterior.'}</p>
-        <ol>{(recap?constellations:upcoming).map(group=>{const index=constellations.findIndex(item=>item.id===group.id),done=complete||index<currentIndex;return <li key={group.id} data-complete={done} aria-current={recap&&!complete&&index===currentIndex?'step':undefined}>
+        <ol>{(recap?constellations:upcoming).map(group=>{const index=constellations.findIndex(item=>item.id===group.id),done=complete||index<currentIndex;return <li key={group.id} data-world={group.id} data-complete={done} aria-current={recap&&!complete&&index===currentIndex?'step':undefined}>
           <span className={s.futureGlyph}><ConstellationGlyph index={index}/><span>{done?<Check size={15}/>:<LockKeyhole size={14}/>}</span></span>
           <div><h3>{group.title}</h3><p>{descriptions[index]}</p><span className={s.nextRank}>{done?'Rango alcanzado:':'Desbloquea:'} <b>{group.rank}</b><span className={s.futureStars} aria-label={`Rango ${index+2} de 5`}>{Array.from({length:index+2},(_,i)=><Star key={i} size={12} fill="currentColor" aria-hidden="true"/>)}</span></span></div>
         </li>})}</ol>
