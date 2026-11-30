@@ -30,3 +30,9 @@ Propuesta visual pública revisada: biblioteca sobre repisa, portadas musicales 
 ## Pendientes
 
 Valoración visual del titular y decisiones institucionales anteriores. No se agregan biografía/intereses, nuevos rangos o una quinta constelación por este rediseño. La definición pendiente de cinco constelaciones es independiente.
+
+## Publicación comprobada
+
+Código `e94447a`, [PR70](https://github.com/FerAlfaro24/CAI_Enterprices/pull/70), integrado por avance directo en `ops/cai-railway-pilot-2026-11-25`. Railway `capable-growth - cai-piloto: success`, despliegue `d602077e-4725-4e3b-89f3-8b12b3a76b91`. Recursos públicos comprobados: `CommunityPage-DpL3Z8nf.js` contiene biblioteca, filmoteca, resumen y navegación nuevos; `/api/local/ready`200/esquema27. Sin iniciar sesiones reales ni repetir Google/correos. El cierre documental posterior no cambia código.
+
+Navegadores QA cerrados y servidor ficticio detenido. El punto anterior `c5e92f3` sigue recuperable en `style/cai-cabecera-insignias-color-2026-11-30`; no se tocaron bases habituales, contenido del piloto, main o release.
