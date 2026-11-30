@@ -37,4 +37,6 @@ Rama `design/cai-insignias-celestes-2026-11-30`, desde `7828e5b` del piloto. El 
 
 ## Cierre de publicación
 
-Pendiente de registrar la PR y la verificación del recurso público hospedado. La validación con sesión se hace en la copia aislada; no se inicia otra sesión real ni se repiten envíos para esta renovación visual.
+Código `e22d687`, [PR#67 y evidencia final de publicación](https://github.com/FerAlfaro24/CAI_Enterprices/pull/67), destino del piloto habitual. Consultar esa PR para el estado final de integración, despliegue Railway y verificación del recurso público hospedado.
+
+La validación con sesión se hace en la copia aislada; no se inicia otra sesión real ni se repiten envíos para esta renovación visual. No requiere adoptar otra base ni repetir migraciones o las pruebas históricas completas.
