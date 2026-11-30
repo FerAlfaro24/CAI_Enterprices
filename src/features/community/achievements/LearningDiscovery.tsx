@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, BookOpen, Clapperboard, Music2 } from 'lucide-react'
 import type { LearningCategory, LearningRecommendation, SavedLearning, LearningPrefill } from '../../../../server/contracts'
 import type { CommunityConnection } from '../connection'
 import { learningApi } from '../../local-access/api'
@@ -49,7 +50,12 @@ export function LearningLanding({ connection }: { connection: CommunityConnectio
   const page = usePaged(learningApi.discover, connection.user.id)
   const visible = page.items.filter(({post})=>state.posts.some(current=>current.id===post.id&&current.status==='approved'))
   return <div className={s.studio}>
-    <div className={s.routes}>{Object.entries(learningActivities).map(([key, activity]) => <button type="button" key={key} className={s.route} data-category={key} onClick={() => setCategory(key as LearningCategory)}><span aria-hidden="true">{activity.symbol}</span><strong>{activity.title}</strong><p>{activity.hint}</p><b>{activity.action} ↗</b></button>)}</div>
+    <section aria-labelledby="learning-start-title"><header className={s.startHeading}><span className={s.kicker}>TÚ ELIGES CÓMO APRENDER</span><h2 id="learning-start-title">¿Con qué practicaste inglés hoy?</h2><p>Una página, una escena o una canción cuentan. Registra lo que aprendiste; se guarda para ti y compartirlo es opcional.</p></header>
+      <div className={s.routes}>{Object.entries(learningActivities).map(([key, activity]) => {
+        const Icon = key === 'reading' ? BookOpen : key === 'screen' ? Clapperboard : Music2
+        return <button type="button" key={key} className={s.route} data-category={key} aria-label={activity.action} aria-describedby={`learning-route-${key}-hint`} onClick={() => setCategory(key as LearningCategory)}><span className={s.routeIcon} aria-hidden="true"><Icon size={42} strokeWidth={1.6}/></span><span className={s.routeEyebrow}>{activity.title}</span><strong>{activity.label}</strong><span className={s.routeHint} id={`learning-route-${key}-hint`}>{activity.hint}</span><span className={s.routeAction}>{activity.action}<ArrowUpRight size={18} aria-hidden="true"/></span></button>
+      })}</div>
+    </section>
     <header className={s.sectionHeading}><div><span className={s.kicker}>HISTORIAS QUE ABREN OTRAS HISTORIAS</span><h2>Inspírate con la comunidad.</h2><p>Lo que otros descubrieron puede ser tu próxima aventura.</p></div><button type="button" onClick={() => dispatch({ type: 'section', section: 'space' })}>Mi colección en Mi espacio ↗</button></header>
     {page.loading && <p role="status">Buscando descubrimientos…</p>}
     {!page.loading && !page.error && !visible.length && <div className={s.empty}><strong>Tu próximo descubrimiento empieza aquí.</strong><p>Cuando haya logros compartidos y aprobados por CAI, aparecerán en este espacio. Puedes empezar con una canción, una escena o una página.</p></div>}

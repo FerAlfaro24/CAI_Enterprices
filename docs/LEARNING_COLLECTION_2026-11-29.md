@@ -50,3 +50,15 @@ Railway marcó `b2c4da7` correcto (despliegue `cbab5738-67b1-40b6-b209-f61fa1730
 El cierre retira la llamada/importación temporal del arranque y conserva el comprobador estricto27. También elimina texto duplicado de expresiones/ejemplos en colección y revisión: ambos ya están en la tarjeta completa. No vuelve a migrar, sembrar datos o cambiar accesos.
 
 Límites: recorridos e imágenes comprobados en bases ficticias aisladas, no iniciando sesiones de alumnos reales. La comprobación hospedada se limita al despliegue, disponibilidad y recursos públicos; no es una nueva prueba de Google/correos. Premios/descuentos e Inspirados quedan fuera según decisión del titular.
+
+## Accesos más claros y con color — refinamiento autorizado
+
+Rama `design/cai-logros-accesos-claros-2026-11-29`, desde `510538d` (también preservado en la rama remota de cierre anterior). El titular pidió corregir los nombres ambiguos y dar color a los accesos.
+
+- Lectura, Cine y series y Música pasan a ser los nombres principales, también en el editor. Entre páginas, Historias en pantalla y A todo volumen quedan como frases complementarias.
+- Tarjetas con fondo oliva/naranja/ciruela suave, acciones rellenas con sus tonos fuertes e iconos de libro, claqueta y nota musical de la biblioteca existente. Se conservan los tokens de Canela y los dos temas.
+- «¿Con qué practicaste inglés hoy?» explica que una página/escena/canción cuentan, que el guardado es privado y que compartir es voluntario. Acciones explícitas: Registrar lectura, Registrar película o serie, Registrar música.
+- Archivos: `LearningDiscovery.tsx`, `learningActivities.ts`, `LearningEditor.tsx` y `collectibles.module.css`. Sin cambios de API, esquema27, datos, permisos o reglas de insignias.
+- Brave aislado y base ficticia: los tres accesos abren su editor correcto;375/768/1440px, claro/oscuro. La inspección visual detectó posiciones absolutas heredadas en móvil; se restableció el flujo para subtítulo, descripción y acción. Se comprobaron las seis combinaciones tema/ancho: textos ordenados sin solapamientos y acciones dentro de la tarjeta. Sin excepciones JavaScript. Capturas privadas en Entregables. Lint/tipos/build correctos; no se repite la batería de444 pruebas de la entrega anterior por un cambio de textos y CSS. Muestra y pestaña de QA cerradas.
+
+Destino del refinamiento: `ops/cai-railway-pilot-2026-11-25`. El registro de integración y despliegue se guarda en la PR de esta rama con sus verificaciones hospedadas; un build local por sí solo no demuestra la publicación. El punto anterior510538d permanece en la rama remota de cierre.
