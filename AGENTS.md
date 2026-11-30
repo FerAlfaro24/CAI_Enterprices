@@ -1,3 +1,5 @@
+**Acciones de Inicio30-11:** Ver más/Me interesa en fila flexible con separación y salto de línea. Ver docs/FEED_CONVERSATIONS_2026-11-29.md. No reintroducir acciones inline contiguas. Solo interfaz, esquema27 y privacidad intactos.
+
 **Álbum oficial añadido30-11:** «La vida en CAI», PUB-0032,12 fotos (3 nuevas+9 previas), solo Galería para todos los aprobados; carga ordinaria sin migración/despliegue.12 imágenes/visor/ampliación comprobados con Sofía. No duplicar carga ni publicar fotos privadas en Git. Inventario30 fuentes en docs/OFFICIAL_MEDIA.md.
 
 **Perfil ficticio para pulir Mi espacio30-11:** Sofía Hernández Ruiz / CAI-0008 activada por petición expresa, mediante flujo normal, sin nueva siembra ni cambio de claves previas.11 logros,9 insignias y3 guardados comprobados en piloto. Acceso entregado privadamente; no imprimir ni subir su contraseña. Ver excepción en docs/EXAMPLE_COMMUNITY.md. Inventario27 originales/10 preparados de CAI comprobado en docs/OFFICIAL_MEDIA.md. Solo documentación en esta rama; no desplegarla por este registro.

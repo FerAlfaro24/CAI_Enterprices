@@ -1,3 +1,5 @@
+**Acciones de publicaciones corregidas30-11:** Ver más y Me interesa comparten una fila flexible con separación16px y salto de línea; dejan de tocarse. Rama `fix/cai-separar-interes-ver-mas-2026-11-30`, destino piloto ops, esquema27 sin migración. Brave1440/768/375/320 en ambos temas:sin intersección de botones ni desbordamiento; detalle abierto/cerrado. Lint/tipos/build y diff check correctos. Solo ConnectedPostCard/social-feed.module.css; lógica y datos conservados.
+
 # Publicaciones: menos marcos, más conversación
 
 Refinamiento autorizado29-11-2026, después de Inicio social. Rama `design/cai-feed-conversaciones-2026-11-29`, desde `a3d7217`; respaldo `backup/cai-antes-feed-conversaciones-2026-11-29`. Destino únicamente `ops/cai-railway-pilot-2026-11-25`. **Esquema26, sin migración ni dependencias nuevas.** La cabecera de avisos/fotos diarias y sus reglas se conservan.
