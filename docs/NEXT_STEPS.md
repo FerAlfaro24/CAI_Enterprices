@@ -1,5 +1,9 @@
 # CAI — próximos pasos vigentes
 
+**Presentación pública cerrada — 25-11-2026:** [enlace habitual](https://cai-enterprices.vercel.app/) verificado sin cuenta de Vercel; portada/community/admin/login correctos y39 checks públicos nuevos Brave sin errores ni solicitudes a API local. La muestra ficticia independiente por navegador está disponible con la computadora apagada;78 checks locales Brave/Opera y build/lint anteriores conservados. No volver a pedir activación, elección de simulación o alojamiento para mostrar esta presentación. [Uso y límites](STATIC_PRESENTATION.md). Continuar trabajo real desde la integrada, conservando aparte la rama de muestra; no tratarla como producción con cuentas/datos compartidos.
+
+**Diagnóstico anterior de Vercel — 25-11-2026:** [VERCEL_PREVIEW](VERCEL_PREVIEW.md) conserva los404 y ausencia de API de la integrada antes de preparar la presentación. La elección de simulación y la corrección de rutas ya quedaron resueltas y comprobadas en la muestra pública; no repetirlas como pendientes. No confundir esta muestra con alojar el sistema real ni contratar servicios implícitamente.
+
 ## Continuar desde la versión integrada del 25-11-2026
 
 Usar `integration/cai-v1-completa-2026-11-25` para las nuevas ramas de trabajo. [Cobertura y punto de partida](INTEGRATED_VERSION.md). Google y Gmail reales locales ya están comprobados y el código de F1–F6 está reunido; no rehacerlo ni fusionar de nuevo las ramas incluidas. Siguiente: rotar privadamente la credencial compartida y preparar/adoptar dominio/servidor/configuración institucional definitivos con respaldo, pruebas externas y aceptación de CAI. No renovar el túnel ni migrar bases habituales implícitamente. Top requiere decisión del cliente; vídeos opcionales sin implementar.
