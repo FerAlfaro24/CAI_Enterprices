@@ -23,4 +23,4 @@ Rama `design/cai-bienvenida-podio-2026-11-29`, desde `0770c04`; respaldo `backup
 
 ## Continuidad y publicación
 
-La revisión y el estado del despliegue se registran en la PR de esta rama dirigida a ops. Comprobar la PR y el último commit de ops antes de atribuir una prueba aislada al piloto hospedado. No repetir Google/Gmail, migraciones, siembras ni la carga de fotografías por esta entrega. El respaldo de código permite revertir estas dos tarjetas manteniendo compatibilidad26.
+Entrega revisable en [PR61](https://github.com/FerAlfaro24/CAI_Enterprices/pull/61), desde `0717476`; su descripción registra el commit y el estado público del despliegue final. El punto de continuidad sigue siendo `ops/cai-railway-pilot-2026-11-25`, no una rama histórica de diseño. Comprobar la PR y el último commit de ops antes de atribuir una prueba aislada al piloto hospedado. No repetir Google/Gmail, migraciones, siembras ni la carga de fotografías por esta entrega. El respaldo de código permite revertir estas dos tarjetas manteniendo compatibilidad26.
