@@ -119,6 +119,7 @@ export type ReactionKind = typeof reactionKinds[number]
 export type ReactionSummary = { counts: Record<ReactionKind, number>; myReaction: ReactionKind | null; revision: number }
 export type PublishedPost = PublicationDraft & {
   learningId?: number
+  commentPreviews?: PublicComment[]
   institutional?:boolean; kind?:'story'|'notice'|'album'; audience?:'group'|'community'; highlighted?:boolean; expiresAt?:string|null; photos?:GalleryItem[]; showInGallery?:boolean; feedVisible?:boolean;
   recognition?:{badgeId:string;title:string;awardedAt:string}
   id: string; author: GroupMember; createdAt: string; publishedAt: string | null; engagement?: ReactionSummary; commentCount?:number; commentsOpen?:boolean

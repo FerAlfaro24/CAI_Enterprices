@@ -1,3 +1,5 @@
+**Publicaciones vigentes29-11:** listado sin doble marco, tarjetas suaves/fotos mayores, dos comentarios públicos recientes y reacciones confirmadas con selección/check y animación accesible. [Cambios, permisos, pruebas y publicación](FEED_CONVERSATIONS_2026-11-29.md). Rama design/cai-feed-conversaciones-2026-11-29 desdea3d7217; respaldo backup/cai-antes-feed-conversaciones-2026-11-29. Destino ops, esquema26 sin migración. Cabecera y funciones de Inicio conservadas. No repetir Google/correos/siembras.
+
 # Inicio: avisos de CAI y convivencia
 
 Decisión del titular29-11-2026, posterior a Galería editorial. Rama `design/cai-inicio-avisos-social-2026-11-29`, desde `444e5e5`; respaldo de código `backup/cai-antes-inicio-social-2026-11-29`. Destino: solo piloto `ops/cai-railway-pilot-2026-11-25`. No cambiar main/release ni Google/Gmail. **Esquema26, sin migración ni dependencias nuevas.**

@@ -57,6 +57,7 @@ export interface Post {
   myReaction: Reaction | null
   reactionRevision?: number
   commentCount?:number
+  commentPreviews?:import('../../../server/contracts').PublicComment[]
   commentsOpen?:boolean
   comments: Comment[]
 }

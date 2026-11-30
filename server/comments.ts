@@ -47,6 +47,11 @@ export function commentsRepository(db:Database) {
  const review=(row:Row):CommentReview=>({...own(row),authorActive:active(row),publication:{id:'PUB-'+String(row.publication_id).padStart(4,'0'),title:row.title,status:row.publication_status,program:row.program,group:row.group_name,revision:row.post_revision,commentsOpen:row.comments_open===1}})
  return {
   count(postId:string) {return Number(db.prepare(`SELECT COUNT(*) AS n FROM post_comments c JOIN requests r ON r.id=c.author_id JOIN students s ON s.request_id=c.author_id JOIN publications p ON p.id=c.publication_id WHERE c.publication_id=? AND c.status='publicado' AND ${eligible}`).get(numberId(postId,'PUB'))!.n)},
+  preview(user:StudentUser,postId:string):PublicComment[] {
+   const post=posts.visible(user,postId)
+   const rows=db.prepare(`${select} WHERE c.publication_id=? AND c.status='publicado' AND ${eligible} ORDER BY c.id DESC LIMIT 2`).all(post.id) as Row[]
+   return rows.reverse().map(publicComment)
+  },
   list(user:StudentUser,postId:string,before=0) {
    const post=posts.visible(user,postId)
    const rows=db.prepare(`${select} WHERE c.publication_id=? AND c.status='publicado' AND ${eligible} AND (?=0 OR c.id<?) ORDER BY c.id DESC LIMIT 21`).all(post.id,before,before) as Row[]
