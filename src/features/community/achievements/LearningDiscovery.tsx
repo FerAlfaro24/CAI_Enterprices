@@ -1,6 +1,6 @@
 import { useCommunityDialog } from '../useCommunityDialog'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { ArrowUpRight, BookOpen, Clapperboard, MoreHorizontal, Music2, X } from 'lucide-react'
+import { ArrowUpRight, MoreHorizontal, X } from 'lucide-react'
 import type { LearningCategory, LearningRecommendation, SavedLearning, LearningPrefill } from '../../../../server/contracts'
 import type { CommunityConnection } from '../connection'
 import { learningApi } from '../../local-access/api'
@@ -13,6 +13,8 @@ import { learningActivities } from './learningActivities'
 import { LearningEditor } from './LearningEditor'
 import s from './collectibles.module.css'
 import space from '../components/personalSpace.module.css'
+import {LearningArtwork} from './LearningArtwork'
+import landing from './learning-landing.module.css'
 
 export function InterestButton({ publicationId }: { publicationId: string }) {
   const [value, setValue] = useState<LearningRecommendation | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), lock = useRef(false)
@@ -51,17 +53,16 @@ export function LearningLanding({ connection }: { connection: CommunityConnectio
   const { dispatch, state } = useCommunity(), { setDetail } = useCommunityDialogs(), [category, setCategory] = useState<LearningCategory | null>(null)
   const page = usePaged(learningApi.discover, connection.user.id)
   const visible = page.items.filter(({post})=>state.posts.some(current=>current.id===post.id&&current.status==='approved'))
-  return <div className={s.studio}>
-    <section aria-labelledby="learning-start-title"><header className={s.startHeading}><span className={s.kicker}>TÚ ELIGES CÓMO APRENDER</span><h2 id="learning-start-title">¿Con qué practicaste inglés hoy?</h2><p>Una página, una escena o una canción cuentan. Registra lo que aprendiste; se guarda para ti y compartirlo es opcional.</p></header>
-      <div className={s.routes}>{Object.entries(learningActivities).map(([key, activity]) => {
-        const Icon = key === 'reading' ? BookOpen : key === 'screen' ? Clapperboard : Music2
-        return <button type="button" key={key} className={s.route} data-category={key} aria-label={activity.action} aria-describedby={`learning-route-${key}-hint`} onClick={() => setCategory(key as LearningCategory)}><span className={s.routeIcon} aria-hidden="true"><Icon size={42} strokeWidth={1.6}/></span><span className={s.routeEyebrow}>{activity.title}</span><strong>{activity.label}</strong><span className={s.routeHint} id={`learning-route-${key}-hint`}>{activity.hint}</span><span className={s.routeAction}>{activity.action}<ArrowUpRight size={18} aria-hidden="true"/></span></button>
+  return <div className={`${s.studio} ${landing.landing}`}>
+    <section aria-labelledby="learning-start-title"><header className={landing.startHeading}><span className={s.kicker}>TÚ ELIGES CÓMO APRENDER</span><h2 id="learning-start-title">¿Con qué practicaste inglés hoy?</h2><p>Una página, una escena o una canción cuentan. Registra lo que aprendiste; se guarda para ti y compartirlo es opcional.</p></header>
+      <div className={landing.routes}>{Object.entries(learningActivities).map(([key, activity]) => {
+        return <button type="button" key={key} className={landing.route} data-category={key} aria-label={activity.action} aria-describedby={`learning-route-${key}-hint`} onClick={() => setCategory(key as LearningCategory)}><span className={landing.routeArtwork}><LearningArtwork category={key as LearningCategory}/></span><span className={landing.routeEyebrow}>{activity.title}</span><strong>{activity.label}</strong><span className={landing.routeHint} id={`learning-route-${key}-hint`}>{activity.hint}</span><span className={landing.routeAction}>{activity.action}<ArrowUpRight size={18} aria-hidden="true"/></span></button>
       })}</div>
     </section>
-    <header className={s.sectionHeading}><div><span className={s.kicker}>HISTORIAS QUE ABREN OTRAS HISTORIAS</span><h2>Inspírate con la comunidad.</h2><p>Lo que otros descubrieron puede ser tu próxima aventura.</p></div><button type="button" onClick={() => dispatch({ type: 'section', section: 'space' })}>Mi colección en Mi espacio ↗</button></header>
+    <header className={`${s.sectionHeading} ${landing.sectionHeading}`}><div><span className={s.kicker}>HISTORIAS QUE ABREN OTRAS HISTORIAS</span><h2>Inspírate con la comunidad.</h2><p>Lo que otros descubrieron puede ser tu próxima aventura.</p></div><button type="button" onClick={() => dispatch({ type: 'section', section: 'space' })}>Mi colección en Mi espacio ↗</button></header>
     {page.loading && <p role="status">Buscando descubrimientos…</p>}
     {!page.loading && !page.error && !visible.length && <div className={s.empty}><strong>Tu próximo descubrimiento empieza aquí.</strong><p>Cuando haya logros compartidos y aprobados por CAI, aparecerán en este espacio. Puedes empezar con una canción, una escena o una página.</p></div>}
-    <div className={s.grid}>{visible.map(({ post }) => <article key={post.id} className={s.discoveryItem}><p className={s.author}>Un descubrimiento de <MemberLink member={connection.resolveMember(post.author.id)}/></p><LearningCard card={post.learningCard!} cover={post.photos?.[0]?.imagePath} onOpen={() => setDetail({ postId: post.id, comments: false })} /><div className={s.discoveryReactions}><ReactionsBar post={state.posts.find(current=>current.id===post.id)!}/></div><div className={s.discoveryFooter}><InterestButton publicationId={post.id} /><button type="button" onClick={() => setDetail({ postId: post.id, comments: true })}>Ver historia ↗</button></div></article>)}</div>
+    <div className={landing.discoveryGrid}>{visible.map(({ post }) => <article key={post.id} className={`${s.discoveryItem} ${landing.discoveryItem}`}><p className={s.author}>Un descubrimiento de <MemberLink member={connection.resolveMember(post.author.id)}/></p><LearningCard card={post.learningCard!} cover={post.photos?.[0]?.imagePath} discoveryPreview onOpen={() => setDetail({ postId: post.id, comments: false })} /><div className={s.discoveryReactions}><ReactionsBar post={state.posts.find(current=>current.id===post.id)!}/></div><div className={`${s.discoveryFooter} ${landing.discoveryFooter}`}><InterestButton publicationId={post.id} /><button type="button" onClick={() => setDetail({ postId: post.id, comments: true })}>Ver historia ↗</button></div></article>)}</div>
     {page.error && <p className={s.error} role="alert">{page.error} <button type="button" onClick={() => { void page.load() }}>Reintentar</button></p>}{page.cursor && <button type="button" className={s.loadMore} disabled={page.loading} onClick={() => { void page.load(page.cursor!) }}>Descubrir más</button>}
     {category && <LearningEditor category={category} connection={connection} onClose={() => setCategory(null)} />}
   </div>

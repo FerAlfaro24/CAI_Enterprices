@@ -27,3 +27,12 @@
 @media(max-width:650px){.horizontal{display:block}.horizontal .artwork{height:245px}}
 @media(max-width:760px){.mobileCard{display:block;margin:0 0 20px}.preview.mobilePreview{display:none}}
 @media(prefers-reduced-motion:reduce){.route,.coverObject{transition:none}.route:hover{transform:none}}
+
+/* Solo la tarjeta de descubrimiento: el detalle y los editores conservan el texto completo. */
+.discoveryPreview { display:flex; flex-direction:column; flex:1; }
+.discoveryPreview .artwork { height:255px; }
+.discoveryPreview .cardCopy { flex:1; padding:20px 22px; }
+.discoveryPreview .cardCopy h3 { font-size:26px; line-height:1.16; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.discoveryPreview .reflection { -webkit-line-clamp:3; font-size:14px; line-height:1.65; }
+.discoveryPreview .creator { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+@media(max-width:540px) { .discoveryPreview .artwork { height:240px; }.discoveryPreview .cardCopy { padding:20px; } }

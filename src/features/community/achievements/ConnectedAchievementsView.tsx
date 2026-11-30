@@ -7,7 +7,8 @@ import { BadgeRequestHistory } from './BadgeRequestHistory';
 import { PrivateBadgeHistory } from './ConnectedBadgeRequests';
 import { BadgeConstellation, BadgeHero } from './BadgeConstellation';
 import { LearningLanding } from './LearningDiscovery';
-import art from './collectibles.module.css';
+import {LearningArtwork} from './LearningArtwork';
+import landing from './learning-landing.module.css';
 import type { BadgeGrant } from './types';
 import s from './achievements.module.css';
 const tabs = [['mine', 'Descubrir y registrar'], ['badges', 'Insignias']] as const;
@@ -17,7 +18,7 @@ export function ConnectedAchievementsView({ connection }: {
     const { dispatch, state } = useCommunity(), [share, setShare] = useState<BadgeGrant | null>(null), buttons = useRef<(HTMLButtonElement | null)[]>([]);
     const tab = state.achievementTab === 'badges' ? 'badges' : 'mine', setTab = (tab: 'mine' | 'badges' | 'community') => dispatch({ type: 'achievementTab', tab });
     const grants = connection.badges.grants.filter(grant => grant.status === 'active'), toShare = share ? grants.find(grant => grant.id === share.id) : undefined;
-    return <div className={`${s.achievements} ${s.connected}`}>{tab==='badges'?<BadgeHero/>:<header className={art.hero}><div><span className={art.kicker}>EL INGLÉS TAMBIÉN VIVE FUERA DEL AULA</span><h1 id="community-title" tabIndex={-1}>El inglés está<br/><em>en todas partes.</em></h1><p>Entre páginas, canciones e historias. Descubre nuevas formas de practicar y guarda lo que te llevas de cada una.</p></div><div className={art.heroArt} aria-hidden="true"><span className={art.heroBook}>A↗</span><span className={art.heroRecord}>♫</span><span className={art.heroFilm}>▶</span><span>✦</span></div></header>}
+    return <div className={`${s.achievements} ${s.connected}`}>{tab==='badges'?<BadgeHero/>:<header className={landing.hero}><div><span className={landing.heroKicker}><span aria-hidden="true">✦</span> EL INGLÉS TAMBIÉN VIVE FUERA DEL AULA</span><h1 id="community-title" tabIndex={-1}>El inglés está<br/><em>en todas partes.</em></h1><p>Entre páginas, canciones e historias. Descubre nuevas formas de practicar y guarda lo que te llevas de cada una.</p></div><div className={landing.heroArtwork}><LearningArtwork/></div></header>}
  <div className={s.tabs} role="tablist" aria-label="Vistas de Logros" onKeyDown={event => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
         event.preventDefault();
         const current = tabs.findIndex(([value]) => value === tab), index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
