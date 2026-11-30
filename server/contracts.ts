@@ -119,6 +119,7 @@ export type ReactionKind = typeof reactionKinds[number]
 export type ReactionSummary = { counts: Record<ReactionKind, number>; myReaction: ReactionKind | null; revision: number }
 export type PublishedPost = PublicationDraft & {
   learningId?: number
+  learningCard?: LearningCardData
   commentPreviews?: PublicComment[]
   institutional?:boolean; kind?:'story'|'notice'|'album'; audience?:'group'|'community'; highlighted?:boolean; expiresAt?:string|null; photos?:GalleryItem[]; showInGallery?:boolean; feedVisible?:boolean;
   recognition?:{badgeId:string;title:string;awardedAt:string}
@@ -165,9 +166,24 @@ export type InstitutionalDraft = {title:string;body:string;kind:'story'|'notice'
 
 
 export type LearningCategory = 'reading' | 'screen' | 'music'
+export type LearningDetails = {
+  creator?: string; recommendation?: string; practiceModes?: string[];
+  readingAmount?: string; favoriteQuote?: string;
+  screenType?: 'movie' | 'series'; season?: string; episode?: string;
+  watchScope?: string; audioLanguage?: string; subtitlesLanguage?: string;
+}
+export type LearningCardData = {
+  category: LearningCategory; title: string; practice: string; expression: string;
+  example?: string;
+  details: LearningDetails;
+}
+export type LearningRecommendation = { post: PublishedPost; interested: number; saved: boolean }
+export type SavedLearning = { publicationId: string; savedAt: string; recommendation: LearningRecommendation | null }
+export type LearningPrefill = { publicationId: string; category: LearningCategory; title: string; details: LearningDetails; images: LearningImage[] }
 export type LearningDraft = {
   category: LearningCategory; title: string; practice: string; expression: string; example: string;
-  state: 'draft' | 'completed'; images: ({ id: string } | { data: string })[];
+  details?: LearningDetails; originPublicationId?: string;
+  state: 'draft' | 'completed'; images: ({ id: string } | { data: string } | { sourceImageId: string })[];
 }
 export type LearningImage = { id: string; imagePath: string; width: number; height: number }
 export type LearningAchievement = Omit<LearningDraft, 'images'> & {

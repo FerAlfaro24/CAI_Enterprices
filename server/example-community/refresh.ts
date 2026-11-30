@@ -132,13 +132,13 @@ export function refreshExampleContent(db:Database,assets:SuppliedAssets,confirme
 export async function refreshExamplesAtStart(config:RuntimeConfig,authorization?:{revision:string;origin:string}){
  if(!authorization)return
  if(authorization.revision!==suppliedRevision||authorization.origin!==exampleOrigin||config.policy.mode!=='production'||config.policy.publicOrigin!==exampleOrigin)throw Error('Edición no autorizada en otro sitio.')
- checkProductionDatabase(config,26)
+ checkProductionDatabase(config,27)
  const db=new DatabaseSync(config.databasePath)
  try{
   db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;')
   if(db.prepare('SELECT 1 FROM audit_log WHERE action=?').get(marker))return {applied:false as const}
   const backup=await createProductionBackup(config)
-  if((await verifyLocalBackup(backup)).schema!==26)throw Error('El respaldo previo no es válido.')
+  if((await verifyLocalBackup(backup)).schema!==27)throw Error('El respaldo previo no es válido.')
   return {...refreshExampleContent(db,await prepareSuppliedAssets(),true),backupFile:basename(backup)}
  }finally{db.close()}
 }

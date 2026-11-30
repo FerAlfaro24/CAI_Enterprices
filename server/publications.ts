@@ -1,4 +1,5 @@
 import { learningPublicationLimits } from '../shared/learning.ts'
+import { publicLearningCard } from './learning-details.ts'
 import { publicationPhotos } from './community-media.ts'
 import { transaction, type Database } from './database.ts'
 import { ageAt, HttpError, record } from './validation.ts'
@@ -40,7 +41,7 @@ function publicPost(db: Database, row: Row): PublishedPost {
   const grant=row.badge_grant_id?db.prepare("SELECT badge_json,awarded_at FROM badge_grants WHERE id=? AND student_id=? AND status='active'").get(row.badge_grant_id,row.author_id):undefined
   const badge=grant?JSON.parse(String(grant.badge_json)) as {id:string;title:string}:null
   const learning=db.prepare('SELECT id FROM learning_achievements WHERE publication_id=?').get(row.id),photos=publicationPhotos(db,row.id)
-  return { id: folio(row.id), title: row.title, body: row.body, category: row.category,
+  return { id: folio(row.id), title: row.title, body: row.body, category: row.category, ...(learning ? { learningCard: publicLearningCard(db, row.id) } : {}),
     author: institutional ? {id:'cai-team',displayName:'Equipo CAI',avatarColor:'#1f56d6'} : { id: publicProfileId(db, row.author_id), displayName: profile!.displayName, avatarColor: profile!.avatarColor, ...profileAppearance(db, row.author_id) }, ...(institutional?{institutional:true,kind:row.kind,audience:row.audience,highlighted:row.highlighted===1,expiresAt:row.expires_at,showInGallery:row.show_in_gallery===1,feedVisible:row.feed_visible===1,photos:publicationPhotos(db,row.id)}:{}), ...(photos.length?{photos}:{}), ...(learning?{learningId:Number(learning.id)}:{}), createdAt: row.created_at, publishedAt: row.published_at, commentsOpen:row.comments_open===1,...(grant&&badge?{recognition:{badgeId:badge.id,title:badge.title,awardedAt:String(grant.awarded_at)}}:{}) }
 }
 
@@ -65,6 +66,8 @@ export function publications(db: Database) {
   }
   return {
     visible,
+    assertActive: activeProfile,
+    get(user: StudentUser, id: string) { return publicPost(db, visible(user, id)) },
     institutional():ReviewPost[]{return (db.prepare(`${select} WHERE p.admin_author_id IS NOT NULL ORDER BY p.id DESC`).all() as Row[]).map(row=>({...ownPost(row),studentId:'',studentName:'Equipo CAI',program:row.program,group:row.group_name,authorActive:true,authorIsMinor:false}))},
     create(user: StudentUser, draft: PublicationDraft, key: string): OwnPost {
       return transaction(db, () => {

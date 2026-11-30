@@ -2,6 +2,7 @@ import { requestReceipts } from './request-receipt.ts'
 import { accountEmail, type AccountMailDelivery } from './account-email.ts'
 import { communityModeration } from './community-moderation.ts'
 import { learningRepository } from './learning.ts'
+import { learningRecommendations } from './learning-recommendations.ts'
 import { socialProfiles } from './social-profiles.ts'
 import { institutionalPosts } from './institutional-posts.ts'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
@@ -300,6 +301,12 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
         if (studentAuth.session(request)?.id !== user.id) throw new HttpError(401, 'Tu sesión terminó. Vuelve a entrar antes de guardar cambios.')
         return data
       }
+      if(path==='/api/local/student/learning-discover'&&method==='GET')return json(response,200,learningRecommendations(db).discover(user,commentCursor(url.searchParams.get('before'))))
+      if(path==='/api/local/student/learning-saved'&&method==='GET')return json(response,200,learningRecommendations(db).list(user,commentCursor(url.searchParams.get('before'))))
+      const recommendation=path.match(/^\/api\/local\/student\/learning-saved\/(PUB-\d{4,})(\/prefill)?$/)
+      if(recommendation&&method==='GET'&&recommendation[2])return json(response,200,learningRecommendations(db).prefill(user,recommendation[1]!))
+      if(recommendation&&method==='GET'&&!recommendation[2])return json(response,200,learningRecommendations(db).available(user,recommendation[1]!))
+      if(recommendation&&method==='PATCH'&&!recommendation[2]){limit(`learning-save:${user.id}`,100,15*60_000);return json(response,200,learningRecommendations(db).set(user,recommendation[1]!,await protectedBody()))}
       if(path==='/api/local/student/achievements'&&method==='GET')return json(response,200,learning.mine(user,commentCursor(url.searchParams.get('before'))))
       const achievement=path.match(/^\/api\/local\/student\/achievements(?:\/([1-9]\d*)(?:\/(submit|cancel))?)?$/)
       if(achievement&&(method==='POST'||method==='PATCH')) {

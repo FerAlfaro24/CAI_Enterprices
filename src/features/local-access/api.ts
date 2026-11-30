@@ -175,6 +175,11 @@ export const institutionalApi={
 
 
 export const learningApi={
+  recommendation:(id:string)=>call<import('../../../server/contracts').LearningRecommendation>(`/student/learning-saved/${id}`),
+  discover:(before=0)=>call<{items:import('../../../server/contracts').LearningRecommendation[];nextCursor:number|null}>(`/student/learning-discover?before=${before}`),
+  saved:(before=0)=>call<{items:import('../../../server/contracts').SavedLearning[];nextCursor:number|null}>(`/student/learning-saved?before=${before}`),
+  interest:(id:string,saved:boolean)=>call<{saved:boolean}>(`/student/learning-saved/${id}`,'PATCH',{saved}),
+  prefill:(id:string)=>call<import('../../../server/contracts').LearningPrefill>(`/student/learning-saved/${id}/prefill`),
   mine:(before=0)=>call<import('../../../server/contracts').LearningPage>(`/student/achievements?before=${before}`),
   save:(id:number|null,draft:import('../../../server/contracts').LearningDraft,key:string,revision?:number)=>call<{item:import('../../../server/contracts').LearningAchievement}>('/student/achievements'+(id?'/'+id:''),id?'PATCH':'POST',{...draft,...(id?{revision}:{})},{'Idempotency-Key':key}),
   submit:(item:{id:number;revision:number},share:boolean)=>call(`/student/achievements/${item.id}/submit`,'POST',{revision:item.revision,share,confirmed:true}),

@@ -8,6 +8,7 @@ import { startRuntime } from './runtime-server.ts'
 import { createRailwayProxy } from './railway-proxy.ts'
 import { upgradeReceiptsAtStart } from './upgrade-request-receipts.ts'
 import { upgradeProfileMediaAtStart } from './upgrade-profile-media.ts'
+import { upgradeLearningCollectionAtStart } from './upgrade-learning-collection.ts'
 
 async function main() {
   // No usar disco efímero como alternativa si falta el volumen. Una sola réplica.
@@ -45,11 +46,14 @@ async function main() {
   if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
   const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA, process.env.CAI_UPGRADE_PROFILE_MEDIA_ORIGIN)
   if (profileUpgrade) console.info(JSON.stringify({ event: 'profile_media_upgraded', schema: profileUpgrade.schema, backupFile: profileUpgrade.backupFile }))
+  // Autorización temporal del titular: exclusivamente este piloto, con respaldo26 verificado.
+  const learningUpgrade = await upgradeLearningCollectionAtStart(config, {confirmed:true,origin:'https://cai-piloto-production.up.railway.app'})
+  if(learningUpgrade)console.info(JSON.stringify({event:'learning_collection_upgraded',schema:learningUpgrade.schema,backupFile:learningUpgrade.backupFile}))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })
   try { await new Promise<void>((done, fail) => { proxy.once('error', fail); proxy.listen(port, '0.0.0.0', () => { proxy.off('error', fail); done() }) }) }
   catch (error) { await app.stop(); throw error }
-  console.info(JSON.stringify({ event: 'railway_ready', schema: 26 }))
+  console.info(JSON.stringify({ event: 'railway_ready', schema: 27 }))
   let stopping = false
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => {
     if (stopping) return

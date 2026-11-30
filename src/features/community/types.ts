@@ -36,6 +36,7 @@ export interface Comment {
 }
 
 export interface Post {
+  learningCard?:import('../../../server/contracts').LearningCardData
   audience?:'group'|'community'
   highlighted?:boolean
   expiresAt?:string|null

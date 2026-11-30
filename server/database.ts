@@ -1,3 +1,4 @@
+import { migrateLearningCollection } from './learning-collection-migration.ts'
 import { migrateRequestReceipts } from './request-receipt-migration.ts'
 import { migrateProfileMedia } from './profile-media-migration.ts'
 import { migrateEditorialGallery } from './gallery-editorial-migration.ts'
@@ -326,6 +327,7 @@ export function migrateDatabase(db: DatabaseSync) {
   migrateRequestReceipts(db)
   migrateProfileMedia(db)
   migrateEditorialGallery(db)
+  migrateLearningCollection(db)
   return db
 }
 

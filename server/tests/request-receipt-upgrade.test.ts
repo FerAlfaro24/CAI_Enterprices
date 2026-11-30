@@ -22,14 +22,14 @@ async function fixture() {
   const db = openDatabase(config.databasePath)
   const receipt = accessRepository(db).submit(validateSubmission({ className: 'Inglés', firstName: 'Alumno', lastName: 'Anterior', birthDate: '2000-01-01', email: 'old@example.test', displayName: 'Alumno A.', avatarColor: '#1f56d6', visibility: 'privado', message: '', acceptRules: true, acceptPrivacy: true }), randomUUID())
   const passwordHash = db.prepare('SELECT password_hash FROM admin_users').get()!.password_hash
-  db.exec('ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26; DROP TABLE IF EXISTS profile_images; DELETE FROM migrations WHERE version=25; DROP TABLE request_receipts; DELETE FROM migrations WHERE version=24')
+  db.exec('DROP TABLE learning_saved; DROP TABLE learning_details; DELETE FROM migrations WHERE version=27; ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26; DROP TABLE IF EXISTS profile_images; DELETE FROM migrations WHERE version=25; DROP TABLE request_receipts; DELETE FROM migrations WHERE version=24')
   db.close()
   return { config, receipt, passwordHash }
 }
 
 test('Actualización explícita 23→24 respalda, conserva datos/accesos y no envía acuses históricos', async () => {
   const f = await fixture()
-  assert.throws(() => checkProductionDatabase(f.config), /esquema 26/)
+  assert.throws(() => checkProductionDatabase(f.config), /esquema 27/)
   checkProductionDatabase(f.config, 23)
   const result = await upgradeRequestReceipts(f.config, { confirmed: true, serviceStopped: true })
   assert.equal(result.schema, 24)

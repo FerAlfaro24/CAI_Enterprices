@@ -63,7 +63,7 @@ export function ConnectedCommunity({ children }: { children: ReactNode }) {
   const publicMembers = [own, ...members, ...snapshot.posts.map(post => publicMember(post.author))]
   const connection: CommunityConnection = {
     achievements:snapshot.achievements,
-    saveAchievement:(id,draft,key,revision)=>write(()=>learningApi.save(id,draft,key,revision),'Tu logro quedó guardado en privado.'),
+    saveAchievement:async(id,draft,key,revision)=>{let saved:import('../../../server/contracts').LearningAchievement|null=null;const ok=await write(async()=>{saved=(await learningApi.save(id,draft,key,revision)).item},'Tu logro quedó guardado en privado.');return ok?saved:null},
     submitAchievement:(item,share)=>write(()=>learningApi.submit(item,share),share?'Enviado a revisión para publicar.':'Enviado a validación privada; no se publicará.'),
     cancelAchievement:item=>write(()=>learningApi.cancel(item),'Solicitud retirada; conservas tu logro.'),
     withdrawAchievement:item=>write(()=>studentApi.withdrawPost(item),'Publicación retirada; conservas tu logro y su validación.'),

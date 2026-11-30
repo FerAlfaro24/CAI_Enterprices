@@ -26,7 +26,7 @@ test('Actualización 24→25: permiso exacto, respaldo y conservación de acceso
   db.prepare('INSERT INTO student_sessions VALUES (?,?,?)').run('a'.repeat(64), owner, Date.now() + 60_000)
   const tables = ['requests', 'students', 'student_accounts', 'student_sessions', 'public_profiles']
   const before = tables.map(table => db.prepare(`SELECT * FROM ${table}`).all())
-  db.exec('ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26; DROP TABLE profile_images; DELETE FROM migrations WHERE version=25'); db.close()
+  db.exec('DROP TABLE learning_saved; DROP TABLE learning_details; DELETE FROM migrations WHERE version=27; ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26; DROP TABLE profile_images; DELETE FROM migrations WHERE version=25'); db.close()
   await upgradeProfileMediaAtStart(config)
   checkProductionDatabase(config, 24)
   await assert.rejects(upgradeProfileMediaAtStart(config, 'true'), /Autorización/)

@@ -91,7 +91,7 @@ test('Actualización25→26: copia previa, sin cambios de acceso y sin repetir l
  const origin='https://cai-piloto-production.up.railway.app',config=readRuntimeConfig({NODE_ENV:'production',CAI_PUBLIC_ORIGIN:origin,CAI_TRUST_PROXY:'loopback',CAI_DATA_DIR:data},code)
  await prepareProductionDatabase(config,'admin@example.test','Contraseña ficticia de migración 2026')
  const db=new DatabaseSync(config.databasePath),admin=db.prepare('SELECT * FROM admin_users').all()
- db.exec('ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26');db.close()
+ db.exec('DROP TABLE learning_saved; DROP TABLE learning_details; DELETE FROM migrations WHERE version=27; ALTER TABLE publications DROP COLUMN feed_visible; DELETE FROM migrations WHERE version=26');db.close()
  checkProductionDatabase(config,25)
  assert.equal(await upgradeEditorialGalleryAtStart(config),undefined)
  await assert.rejects(upgradeEditorialGalleryAtStart(config,{confirmed:true,origin:'https://otro.example.test'}))

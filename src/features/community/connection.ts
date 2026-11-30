@@ -4,7 +4,7 @@ import type { StudentProfile, StudentProfileDraft } from '../local-access/api'
 
 export interface CommunityConnection {
   achievements:import('../../../server/contracts').LearningPage
-  saveAchievement:(id:number|null,draft:import('../../../server/contracts').LearningDraft,key:string,revision?:number)=>Promise<boolean>
+  saveAchievement:(id:number|null,draft:import('../../../server/contracts').LearningDraft,key:string,revision?:number)=>Promise<import('../../../server/contracts').LearningAchievement|null>
   submitAchievement:(item:{id:number;revision:number},share:boolean)=>Promise<boolean>
   cancelAchievement:(item:{id:number;revision:number})=>Promise<boolean>
   withdrawAchievement:(item:{id:string;revision:number})=>Promise<boolean>
@@ -46,7 +46,7 @@ export function publicMember(profile: GroupMember): Member {
 }
 
 export function feedPost(post: import('../local-access/api').PublishedPost): Post {
-  return { id: post.id, authorId: post.author.id, title: post.title, body: post.body,
+  return { id: post.id, learningCard:post.learningCard, authorId: post.author.id, title: post.title, body: post.body,
     category: post.kind==='notice'?'announcement':post.kind==='album'?'gallery':post.category, createdAt: post.publishedAt ?? post.createdAt, status: 'approved',
     recognition:post.recognition,audience:post.audience??'group',pinOrder: post.kind==='notice'?0:null, highlighted:post.highlighted,expiresAt:post.expiresAt, layout: post.photos?.length?'gallery':'text', photos: (post.photos??[]).map(image=>({id:image.id,src:image.imagePath,alt:image.alt,caption:image.description})), comments: [], myReaction: post.engagement?.myReaction ?? null,
     reactionRevision: post.engagement?.revision ?? 0, commentCount:post.commentCount??0,commentPreviews:post.commentPreviews??[],commentsOpen:post.commentsOpen!==false,

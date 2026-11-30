@@ -12,13 +12,17 @@ export async function verifyLocalBackup(path: string) {
     if (checks.length !== 1 || checks[0]?.quick_check !== 'ok') throw new Error('La copia no superó la comprobación de integridad de SQLite.')
     if (db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('La copia contiene referencias incompletas.')
     const version = Number(db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n)
-    if (![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26].includes(version)) throw new Error('La versión de esta copia no corresponde a un esquema local compatible. No se modificó ni migró.')
+    if (![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27].includes(version)) throw new Error('La versión de esta copia no corresponde a un esquema local compatible. No se modificó ni migró.')
     const counts = {
       requests: Number(db.prepare('SELECT COUNT(*) AS n FROM requests').get()!.n),
       students: Number(db.prepare('SELECT COUNT(*) AS n FROM students').get()!.n),
       accounts: Number(db.prepare('SELECT COUNT(*) AS n FROM student_accounts').get()!.n),
       posts: Number(db.prepare('SELECT COUNT(*) AS n FROM publications').get()!.n),
       images: 0,
+    }
+    if(version>=27){
+      if(db.prepare('SELECT 1 FROM learning_details WHERE NOT json_valid(details) LIMIT 1').get())throw Error('La copia contiene detalles de Logros inválidos.')
+      db.prepare('SELECT student_id,publication_id FROM learning_saved LIMIT 1').get()
     }
     for (const row of db.prepare('SELECT bytes,width,height,byte_size FROM gallery_images').iterate()) {
       const bytes = row.bytes as Uint8Array

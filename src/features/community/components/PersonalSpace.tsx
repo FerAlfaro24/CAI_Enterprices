@@ -1,3 +1,5 @@
+import {LearningCollection} from '../achievements/LearningStudio'
+import {NextAdventure} from '../achievements/LearningDiscovery'
 import { useCommunity } from '../context'
 import { useState } from 'react'
 import type { SocialProfile } from '../../../../server/contracts'
@@ -29,7 +31,7 @@ export function PersonalSpace() {
       {own && <button type="button" onClick={() => setProfileId(memberId)}>Mi perfil y cuenta ↗</button>}
     </header>
     <div className={s.collection}><SocialProfileContent key={memberId} memberId={memberId} connection={connection} onClose={() => {}} onProfileLoaded={setLoaded} /></div>
-    {own && <><HomeActivityStrip /><details className={s.submissions}><summary>Mis publicaciones y envíos</summary><MySubmissions /></details><details className={s.submissions}><summary>Mis respuestas anteriores</summary><PracticeHistory connection={connection} /></details></>}
+    {own && <><LearningCollection connection={connection}/><NextAdventure connection={connection}/><HomeActivityStrip /><details className={s.submissions}><summary>Mis publicaciones y envíos</summary><MySubmissions /></details><details className={s.submissions}><summary>Mis respuestas anteriores</summary><PracticeHistory connection={connection} /></details></>}
 
   </div>
 }
