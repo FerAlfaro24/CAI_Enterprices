@@ -340,3 +340,9 @@
 
 .challenges .missionPath button[data-result='pending'] > span { background: var(--paper); color: var(--text); border-color: var(--line); }
 .challenges .missionPath button[aria-current='step'][data-result='pending'] > span { background: var(--brand-strong); color: var(--on-strong); border-color: var(--brand-strong); }
+
+/* Arte opcional del recorrido conectado; la pregunta conserva todo el ancho en móvil. */
+.illustratedChoices { display:grid; grid-template-columns:minmax(0,1fr) 120px; align-items:center; gap:12px; }
+.questionIllustration { pointer-events:none; }
+.questionIllustration svg { width:100%; height:auto; display:block; }
+@media(max-width:1200px) { .illustratedChoices { grid-template-columns:minmax(0,1fr); }.questionIllustration { display:none; } }

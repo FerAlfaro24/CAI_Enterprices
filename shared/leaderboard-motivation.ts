@@ -3,8 +3,9 @@ import type {LeaderboardWindow} from '../server/contracts.ts'
 /** Describe the published scores; never predict a position or invent a target. */
 export function leaderboardMotivation(window:LeaderboardWindow,ownerId:string){
  const {me,entries}=window
- if(me.rank===null)return {headline:'Tu primer punto empieza aquí',detail:'Responde tus retos y empieza a sumar esta semana.'}
- if(me.rank===1)return {headline:'¡Lideras la semana!',detail:'Cada día cuenta. Sigue disfrutando el camino.'}
+ const period=window.period==='week'?'esta semana':window.period==='month'?'este mes':'en tu recorrido'
+ if(me.rank===null)return {headline:'Tu primer punto empieza aquí',detail:`Responde tus retos y empieza a sumar ${period}.`}
+ if(me.rank===1)return {headline:window.period==='week'?'¡Lideras la semana!':window.period==='month'?'¡Lideras el mes!':'¡Lideras el Top global!',detail:'Cada día cuenta. Sigue disfrutando el camino.'}
  // Membership matters: an omitted participant can share the tenth person's rank.
  const outsideTop=!entries.some(entry=>entry.member.id===ownerId)
  const target=outsideTop?entries.at(-1):entries.filter(entry=>entry.rank<me.rank!).at(-1)

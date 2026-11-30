@@ -1,5 +1,7 @@
 # Top de Retos: semanal, mensual y global
 
+**Presentación vigente30-11:** [Pequeñas victorias diarias](DAILY_VICTORIES_2026-11-30.md). El Top completo usa podio/lista lateral, posición y meta reales, sin barras comparativas. Identidad Canela; mensual predeterminado y reglas siguientes conservadas. La presentación histórica y sus pruebas se mantienen como evidencia. Inicio conserva su tarjeta semanal independiente.
+
 ## Estado y continuidad
 
 Implementación del 28-11-2026 en `feat/cai-top-retos-2026-11-28`, desde `fb76111` del piloto. **Integrada y publicada en `ops/cai-railway-pilot-2026-11-25`**, código `f8a0ace`, [PR#48](https://github.com/FerAlfaro24/CAI_Enterprices/pull/48). Las reglas fueron autorizadas expresamente por el titular; sustituyen los planes históricos de «Top pendiente de consultar» y «puntos solo privados». **Sin migración: esquema 25 conservado.** No se modifica la puntuación, el banco de preguntas ni el límite de tres respuestas diarias.
