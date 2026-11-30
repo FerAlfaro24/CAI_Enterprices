@@ -1,5 +1,19 @@
 # Galería de CAI: fotos, álbumes e Inicio — 29-11-2026
 
+## Rediseño visual vigente: álbum de recuerdos
+
+Autorizado por el titular a partir de dos referencias visuales, con **Compartir excluido** del visor de alumnos. Rama `design/cai-galeria-recuerdos-2026-11-29`, desde `95112f3`; destino `ops/cai-railway-pilot-2026-11-25`. El punto anterior sigue preservado en la rama remota de accesos de Logros. Esquema vigente27, sin migración ni cambios de datos para este rediseño. La actualización25→26 y las pruebas420 que se describen después son antecedentes históricos, no trabajo que deba repetirse.
+
+- Cabecera canela con polaroids de recuerdos autorizados existentes. No incorpora imágenes generadas, stock ni archivos privados a Git; las fotografías siguen llegando por sus rutas autenticadas.
+- Filtros sencillos Todo/Álbumes/Fotos sueltas. Álbumes con aspecto de libro, portada, miniaturas y recuento real; fotos sueltas en una composición adaptable. Cada imagen del álbum permanece dentro de su álbum, no se vuelve a listar como foto suelta. Se conserva ordenar por fecha reciente/antigua.
+- Visor nuevo con foto completa, miniaturas, flechas, teclado, contador, descripción y ampliación sobre el visor existente. En móvil, fotos arriba y ficha debajo. Se conserva la tipografía de CAI y ambos temas.
+- Ver publicación y Ver comentarios solo aparecen si el álbum/foto tiene un vínculo autorizado a Inicio. Los álbumes guardados solo en Galería no ofrecen conversaciones ni enlaces inexistentes. No hay botón Compartir. La administración conserva Publicar también en Inicio: esa acción institucional sigue funcionando y no es un enlace público externo.
+- Fechas rotuladas como incorporación a la galería, sin atribuir fechas no confirmadas a celebraciones. La cabecera usa overflow:clip para que enfocar el título al navegar no desplace y recorte el contenido interno.
+
+Archivos: `OfficialGallery.tsx`, `OfficialAlbumViewer.tsx` y `official-gallery.module.css`. La proyección `privateAlbums`, API, permisos, fotografías y administración se reutilizan sin modificarse.
+
+Validación del rediseño: lint/tipos/build correctos; Brave en base ficticia con las seis fotos oficiales:2 álbumes y1 foto suelta, filtros, flechas, miniaturas, teclado, ampliación y cierre anidado; enlaces a publicación/comentarios y ausencia de esos enlaces en el álbum sin Inicio; foto única sin flechas sobrantes ni Compartir. Claro/oscuro a375/768/1440:sin desbordamiento, visor centrado y título dentro de la cabecera. Opera GX a390px:visor sin desbordar, navegación2/2, Escape, filtro Fotos sueltas y ausencia de enlaces del álbum sin Inicio correctos. Capturas privadas en Entregables; muestras cerradas y puertos3308/4708 sin escucha. No se repite la batería completa del servidor para este cambio de presentación. El registro de integración y verificación hospedada se guarda en la PR de esta rama.
+
 El titular redefinió la galería:solo fotografías subidas por coordinación. Las imágenes de alumnos/referencias permanecen en sus publicaciones. Cada álbum puede guardarse solo en Galería y **opcionalmente publicarse también en Inicio**. Es una decisión nueva que sustituye la galería derivada de cualquier publicación y los álbumes de referencias de la entrega anterior.
 
 Rama `feat/cai-galeria-editorial-2026-11-29`, desde `4262dfa`; destino piloto `ops/cai-railway-pilot-2026-11-25`. Respaldo de código `backup/cai-antes-galeria-editorial-2026-11-29`. No promover main/release/Vercel producción por esta tarea.
@@ -14,7 +28,7 @@ Rama `feat/cai-galeria-editorial-2026-11-29`, desde `4262dfa`; destino piloto `o
 - Las fotos nuevas de un álbum pueden cargarse juntas; también se pueden seleccionar fotografías sueltas de coordinación aún no vinculadas a otra publicación. Cada imagen mantiene un solo vínculo, evitando duplicados.
 - Un álbum solo en Galería no aparece en el feed, perfiles de publicaciones ni conversaciones. Sus imágenes sí están disponibles para sus destinatarios autorizados. Retirar una publicación/álbum o caducar su fecha conserva la protección anterior de sus fotos asociadas.
 
-## Diseño
+## Diseño anterior (sustituido por el rediseño visual vigente)
 
 «Recuerdos de CAI»:encabezado compacto, fotos protagonistas, rejilla adaptable sin polaroids ni una tarjeta gigante para cerrar la fila. Una sola vista de fotos y álbumes, por fecha reciente; opción de orden antiguo. Visor de foto completa con flechas/Escape, título del recuerdo y enlace a su publicación solo si está compartida en Inicio. Paleta Canela, temas, contraste y movimiento reducido conservados.
 
