@@ -26,7 +26,7 @@ export function WeeklyLeaderboardCard({connection}:{connection:CommunityConnecti
  const {dispatch}=useCommunity(),id=useId(),{data,loading,error,refresh}=useLeaderboards(connection)
  const window=data?.week,owner=connection.user.publicId
  const own=publicMember({id:owner,displayName:connection.user.displayName,avatarColor:connection.user.avatarColor,avatarPath:connection.user.avatarPath})
- const motivation=window?leaderboardMotivation(window):null
+ const motivation=window?leaderboardMotivation(window,owner):null
  return <section className={s.card} aria-labelledby={id}><div className={s.rays} aria-hidden="true"/><header className={s.heading}><Trophy size={29} className={s.trophy} aria-hidden="true"/><div><h2 id={id}>Top de la semana <span aria-hidden="true">✦</span></h2><p>Tres preguntas al día. ¡Muchas formas de llegar lejos!</p></div></header>
   {loading&&!data&&<p className={s.loading} role="status">Preparando el podio…</p>}
   {error&&<div className={s.error} role="alert"><p>{error}</p><button type="button" disabled={loading} onClick={()=>{void refresh()}}>Volver a intentar</button></div>}
