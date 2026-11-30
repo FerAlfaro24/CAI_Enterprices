@@ -1,5 +1,7 @@
 # CAI — Brief de diseño visual (v2)
 
+**Insignias vigentes30-11:** [Rango con estrellas y próximas constelaciones](CELESTIAL_BADGES_2026-11-30.md). El titular autorizó las vistas previas futuras y las cinco estrellas de nivel; sustituye la regla histórica «solo se ve la actual» para esas vistas previas. La constelación actual conserva sus insignias interactivas; requisitos y concesiones intactos.
+
 **Identidad visual vigente29-11: [CAI Canela](CINNAMON_DESIGN.md).** Rojo canela, fondos arena/crema tostada, mostaza/naranja y acentos oliva/ciruela; oscuro café/grafito más claro y patrón original sutil. Sustituye las paletas anteriores y el color dominante por apartado. Rama `design/cai-canela-otono-2026-11-29`, desde `9d90bae`; respaldo `backup/cai-antes-canela-2026-11-29`. Funciones, datos, privacidad, esquema25 y contenido oficial conservados. Pruebas y publicación en la guía; no repetir funcionalidades o migraciones.
 
 **Paleta vigente:** [Equilibrio de colores](BALANCED_PALETTE.md). Crema/coral como base y acciones, amarillo/naranja/lila/turquesa/verde por apartado; noche grafito cálido. Sustituye el protagonismo verde agua. Formularios centrados, constelaciones y rangos se conservan.

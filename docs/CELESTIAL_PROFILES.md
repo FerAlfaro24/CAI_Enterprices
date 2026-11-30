@@ -1,5 +1,7 @@
 # Perfiles personales y rangos celestes
 
+**Insignias vigentes30-11:** [Diseño celeste aprobado](CELESTIAL_BADGES_2026-11-30.md), con nivel de cinco estrellas y vistas previas de próximas constelaciones autorizadas por el titular. Sustituye solo la restricción histórica de ocultarlas y la presentación de Insignias; rangos, perfiles, requisitos y privacidad de esta guía continúan. Esquema27 sin migración.
+
 ## Estado de esta entrega
 
 Rama de trabajo `feat/cai-perfiles-rangos-celestes-2026-11-28`, desde `3464955`, integrada por avance directo en `ops/cai-railway-pilot-2026-11-25` con autorización expresa del titular. **Publicado en el piloto con esquema 25**, comprobado mediante `/api/local/ready`. Ver evidencia y límites al final. No repetir la actualización ni volver al código 24 sin un plan de compatibilidad de base.
