@@ -1,5 +1,9 @@
 # Insignias: segunda pasada artística
 
+**Ajuste posterior de cabecera30-11:** el titular rechazó el fondo casi blanco bajo el título. Se aplica lila/rosa continuo, título ciruela en claro y malva cálido con tinta crema en oscuro, conservando la ilustración y la composición. Rama `style/cai-cabecera-insignias-color-2026-11-30` desde `99728aa`, destino piloto, esquema27 sin migración. Solo CSS de cabecera y esta nota. La ampliación a cinco constelaciones es un trabajo separado; este ajuste no cambia rangos o progresión.
+
+Comprobación específica: lint/tipos/build correctos; Brave1440/375, ambos temas, sin desbordamiento. Capturas de cabecera revisadas en `Entregables/Insignias-cabecera-color-2026-11-30`, fuera de Git. Contraste entre tintas y tonos base: título claro6,70:1, cuerpo claro7,14:1 y tinta oscura sobre el tono más claro del degradado oscuro4,58:1. No se repite la batería funcional para un cambio de color. Servidor QA y navegador cerrados.
+
 ## Decisión y continuidad
 
 El titular pidió corregir la ejecución artística tras revisar la primera entrega. Esta versión conserva su estructura/rangos y aumenta el protagonismo de la constelación: nodos mayores, halos y anillos de progreso reales, conexiones que se iluminan y paisaje ilustrado con profundidad. **Tu colección** sustituye a Mis insignias y mezcla conseguidas, pendientes y adelantos reales del catálogo; reemplaza la decisión anterior de mostrar únicamente las activas y el relleno decorativo vacío.
