@@ -43,4 +43,6 @@ Las reglas de tres intentos, +5 por participar/+10 por acertar, máximo45, empat
 
 ## Publicación
 
-Pendiente del cierre de esta rama. Verificar estado Railway y recursos públicos nuevos antes de afirmar que el piloto está actualizado. La comprobación pública no sustituye una nueva prueba con cuentas reales; no se vuelve a entrar como administrador ni se envían correos para un ajuste visual.
+Código `0736bed`, [PR#66 y evidencia de cierre](https://github.com/FerAlfaro24/CAI_Enterprices/pull/66), destino del piloto habitual. Consultar en esa PR el estado final de integración y la comprobación de Railway/recursos públicos del despliegue. El código anterior97ff65b continúa en el historial y la rama de Galería.
+
+La comprobación pública no sustituye una nueva prueba con cuentas reales; no se vuelve a entrar como administrador ni se envían correos para un ajuste visual. No requiere repetir pruebas históricas ni adopciones de base.
