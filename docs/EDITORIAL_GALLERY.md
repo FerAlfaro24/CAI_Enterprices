@@ -1,3 +1,5 @@
+**Contenido nuevo30-11:** álbum «La vida en CAI» (PUB-0032),12 fotos oficiales para todos los aprobados; solo Galería. Tres archivos nuevos y nueve escenas anteriores, sin retirar álbumes ni publicar en Inicio. Carga/visor/ampliación comprobados desde una cuenta ficticia. [Inventario y fuentes](OFFICIAL_MEDIA.md). Sin cambios de código o despliegue.
+
 # Galería de CAI: fotos, álbumes e Inicio — 29-11-2026
 
 ## Rediseño visual vigente: álbum de recuerdos
