@@ -1,6 +1,6 @@
 # Logros coleccionables — trabajo autorizado 29-11-2026
 
-Estado: implementado y comprobado en `feat/cai-logros-coleccionables-2026-11-29`, desde `4228bbc`. Respaldo de código `backup/cai-antes-logros-coleccionables-2026-11-29`. Publicación y retirada de autorización temporal pendientes del cierre registrado abajo.
+Estado: implementado y publicado en `b2c4da7`/PR63, `ops/cai-railway-pilot-2026-11-25`. Rama de implementación `feat/cai-logros-coleccionables-2026-11-29`, desde `4228bbc`; respaldo de código `backup/cai-antes-logros-coleccionables-2026-11-29`. Cierre y retirada de autorización temporal en `fix/cai-cierre-logros-2026-11-29`.
 
 ## Decisión vigente
 
@@ -41,4 +41,12 @@ No tocar bases habituales, main/release, Google/Gmail ni volver a sembrar ejempl
 
 ## Publicación
 
-Preparada actualización27 con autorización temporal limitada al origen exacto del piloto. Solo parte de26 y crea/verifica una copia antes de migrar; rechaza otros orígenes y no repite una migración ya adoptada. Tras confirmar Railway y ready27 se debe quitar la invocación temporal del arranque y publicar el cierre. La función de actualización queda disponible para recuperación explícita; no restaurar código26 directamente sobre una base27.
+La actualización27 se preparó con autorización temporal limitada al origen exacto del piloto. Solo parte de26 y crea/verifica una copia antes de migrar; rechaza otros orígenes y no repite una migración ya adoptada. Tras confirmar Railway y ready27 se retiró la invocación temporal del arranque en la rama de cierre. La función de actualización queda disponible para recuperación explícita; no restaurar código26 directamente sobre una base27.
+
+### Adopción comprobada
+
+Railway marcó `b2c4da7` correcto (despliegue `cbab5738-67b1-40b6-b209-f61fa17308f4`); el estado público pasó de200/esquema26 a200/esquema27. Esa actualización exige verificar el respaldo26 antes de ejecutarse; no se abrió el panel privado ni se descargó esa copia. Queda pendiente una copia externa del respaldo como parte del cierre operativo previo a entrega, no de este rediseño.
+
+El cierre retira la llamada/importación temporal del arranque y conserva el comprobador estricto27. También elimina texto duplicado de expresiones/ejemplos en colección y revisión: ambos ya están en la tarjeta completa. No vuelve a migrar, sembrar datos o cambiar accesos.
+
+Límites: recorridos e imágenes comprobados en bases ficticias aisladas, no iniciando sesiones de alumnos reales. La comprobación hospedada se limita al despliegue, disponibilidad y recursos públicos; no es una nueva prueba de Google/correos. Premios/descuentos e Inspirados quedan fuera según decisión del titular.
