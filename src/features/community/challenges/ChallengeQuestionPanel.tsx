@@ -9,7 +9,7 @@ import s from './challenges.module.css'
 import { useCommunity } from '../context'
 import { CelebrationBurst } from '../components/CelebrationBurst'
 
-export function ChallengeQuestionPanel({ challenge, attempt, expired = false, activityLabel, submitLabel, illustration }: { challenge: Challenge; attempt: Attempt | undefined; expired?: boolean;activityLabel?:string;submitLabel?:string;illustration?:ReactNode }) {
+export function ChallengeQuestionPanel({ challenge, attempt, expired = false, activityLabel, submitLabel, illustration, compactResult = false }: { challenge: Challenge; attempt: Attempt | undefined; expired?: boolean;activityLabel?:string;submitLabel?:string;illustration?:ReactNode;compactResult?:boolean }) {
   const { connection }=useCommunity()
   const { selected, error, choose, submit,pending,unavailable } = useChallengeAnswer(challenge, attempt, expired)
   const id = useId()
@@ -23,7 +23,7 @@ export function ChallengeQuestionPanel({ challenge, attempt, expired = false, ac
 
   return <section className={s.questionPanel} aria-label="Reto del día compartido">
     <form className={s.questionForm} aria-label={`Reto ${challenge.day}: ${challenge.topic}`} onSubmit={(event) => { setSubmittedHere(selected !== null); void submit(event) }}>
-      <div className={s.questionMeta}><span>{activityLabel??challenge.day} · {challenge.topic}</span><span>{attempt ? `+${attempt.points} PUNTOS OBTENIDOS` : 'HASTA +15 PUNTOS'}</span></div>
+      <div className={s.questionMeta}><span>{activityLabel??challenge.day} · {challenge.topic}</span><span>{attempt ? compactResult?'RESPUESTA GUARDADA':`+${attempt.points} PUNTOS OBTENIDOS` : 'HASTA +15 PUNTOS'}</span></div>
       <fieldset disabled={Boolean(attempt)||pending||unavailable} aria-describedby={`${id}-intro ${id}-help${error ? ` ${id}-error` : ''}`}>
         <legend>{challenge.question}</legend>
         <p className={s.questionIntro} id={`${id}-intro`}>{attempt ? 'Este reto ya está completado. Aquí puedes revisar tu respuesta y lo que aprendiste.' : `${challenge.instruction??'Una opción es correcta.'} Toca la que te suene mejor.`}</p>
@@ -53,7 +53,7 @@ export function ChallengeQuestionPanel({ challenge, attempt, expired = false, ac
         {!attempt.correct && <p>La respuesta correcta es: <b>{challenge.options[challenge.correctIndex]}</b></p>}
         <p>{challenge.explanation}</p>
         {challenge.example&&<p><b>Otro ejemplo:</b> {challenge.example}</p>}
-        <span>+{attempt.points} puntos{connection?'':' ficticios'} · {attempt.correct ? '5 por participar y 10 por acertar' : '5 por participar, sin penalizaciones'}</span>
+        {!compactResult&&<span>+{attempt.points} puntos{connection?'':' ficticios'} · {attempt.correct ? '5 por participar y 10 por acertar' : '5 por participar, sin penalizaciones'}</span>}
         <small>{connection?'Tu respuesta está guardada. Puedes repasarla cuando quieras, sin volver a sumar puntos.':'Este reto ya está registrado en la demo. No volverá a sumar puntos.'}</small>
       </m.div>}
     </form>
