@@ -1,3 +1,4 @@
+import { LearningArtwork } from '../../community/achievements/LearningArtwork'
 import { audiences, programs } from '../data/content'
 import { caiLife } from '../data/photos'
 import s from '../landing.module.css'
@@ -69,13 +70,12 @@ export function ProgramsSection() {
         <p className={s.lead}>Elige algo que disfrutes y conviértelo en un aprendizaje.</p>
         <ContentNote>Estas son las tres rutas disponibles en Logros dentro de la comunidad.</ContentNote>
         <CardCarousel label="Ideas para practicar inglés" kind="programs">
-          {programs.map(({ id, title, audience, icon, text, details }) => (
-            <article className={cx(s['p-card'], id === 'general' && s['p-card--featured'])} key={id} data-reveal>
-              <div className={s['p-card__top']}>
-                <span className={s['p-card__icon']}><Icon name={icon} /></span>
-                <span className={s['p-card__audience']}>{audience}</span>
-              </div>
-              <h3>{title}</h3>
+          {programs.map(({ id, title, audience, text, details }) => (
+            <article className={cx(s['p-card'], s[`route-${id}`])} key={id} data-reveal>
+              <div className={s.routeArt}><LearningArtwork category={id === 'reading' ? 'reading' : id === 'music' ? 'music' : 'screen'} /></div>
+              <span className={s.routeEyebrow}>{title}</span>
+              <h3>{id === 'reading' ? 'Lectura' : id === 'music' ? 'Música' : 'Cine y series'}</h3>
+              <span className={s['sr-only']}>{audience}</span>
               <p>{text}</p>
               <ul>{details.map((detail) => <li key={detail}><Icon name="check" size={16} />{detail}</li>)}</ul>
               <ButtonLink href="/community" variant="light">Ir a la comunidad <Icon name="arrow" size={16} /></ButtonLink>

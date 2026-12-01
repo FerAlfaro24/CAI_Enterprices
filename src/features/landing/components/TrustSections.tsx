@@ -27,7 +27,7 @@ export function StatisticsSection() {
             </div>
           ))}
         </div>
-        <ContentNote light>Practica inglés, registra lo aprendido y celebra cada avance con la comunidad.</ContentNote>
+        <ContentNote>Practica inglés, registra lo aprendido y celebra cada avance con la comunidad.</ContentNote>
       </div>
     </section>
   )

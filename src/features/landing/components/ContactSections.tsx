@@ -1,4 +1,4 @@
-import { photos } from '../data/photos'
+import { LearningArtwork } from '../../community/achievements/LearningArtwork'
 import { Link } from 'react-router'
 import { faqs } from '../data/content'
 import s from '../landing.module.css'
@@ -18,9 +18,11 @@ export function PlatformPreviewSection() {
           <p><Link className={s['demo-link']} to="/community">Entrar a la comunidad de alumnos →</Link></p>
           <p><Link className={s['demo-link']} to="/registro">¿Ya eres alumno? Solicita tu acceso →</Link></p>
         </div>
-        <div className={s.feature__media} data-reveal><div className={s['media-card']}>
-          <img src={photos.online} alt="Práctica en línea en CAI con computadora, videollamada y materiales de estudio." width="972" height="720" loading="lazy" decoding="async" />
-          <svg className={cx(s.doodle, s['doodle--tl'])} viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" aria-hidden="true"><path d="M20 20l60 70M45 15l55 60" /></svg>
+        <div className={s.feature__media} data-reveal><div className={s.communityArt}>
+          <span className={s.communityArtLabel}>APRENDE · COMPARTE · CELEBRA</span>
+          <LearningArtwork />
+          <p>Tu historia también tiene un lugar aquí.</p>
+          <div className={s.communityArtTags}><span><Icon name="book" size={16} /> Tus descubrimientos</span><span><Icon name="award" size={16} /> Tus insignias</span></div>
         </div></div>
       </div>
     </section>
