@@ -1,7 +1,8 @@
 import { currentRestriction, unrestrictedStudent } from './student-restrictions.ts'
 import { createHash, randomBytes } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
-import type { ActivationInvitation, GroupMember, StudentUser, Submission } from './contracts.ts'
+import type { ActivationInvitation, Classmate, GroupMember, StudentUser, Submission } from './contracts.ts'
+import { isSchoolClass } from '../shared/school-classes.ts'
 import { hashPassword, tokenFrom, verifyPassword } from './auth.ts'
 import { transaction, type Database } from './database.ts'
 import { HttpError } from './validation.ts'
@@ -56,6 +57,18 @@ export function studentAccounts(db: Database, cookies: CookiePolicy = localCooki
     const row = db.prepare('SELECT request_id FROM student_invitations WHERE token_hash = ? AND expires_at > ?').get(hashToken(token), Date.now()) as { request_id: number } | undefined
     if (!row || !available(row.request_id) || db.prepare('SELECT request_id FROM student_accounts WHERE request_id=?').get(row.request_id)) throw new HttpError(400, 'El enlace no es válido, ya se utilizó o caducó. Pide otro a CAI.')
     return row.request_id
+  }
+  const directory = (user: StudentUser) => {
+    const own = db.prepare(`${accessibleQuery} AND r.id = ?`).get(idOf(user.id)) as AccountRow | undefined
+    if (!own) throw new HttpError(401, 'Tu sesión terminó o el acceso no está disponible.')
+    const rows = db.prepare(`SELECT r.id,r.payload,s.joined_at FROM requests r JOIN students s ON s.request_id=r.id
+      WHERE r.status='aprobada' AND s.status='activo' ORDER BY s.joined_at DESC,r.id DESC`).all()
+    return rows.map(row => {
+      const p = JSON.parse(String(row.payload)) as Submission
+      const className = isSchoolClass(p.className) ? p.className : isSchoolClass(p.program) ? p.program : null
+      const member: GroupMember = { id: publicProfileId(db, Number(row.id)), displayName: p.displayName, avatarColor: p.avatarColor, joinedAt: String(row.joined_at), ...profileAppearance(db, Number(row.id)) }
+      return { member, className }
+    })
   }
   return {
     invite(id: string, revision: number, actor: number): ActivationInvitation {
@@ -140,14 +153,10 @@ export function studentAccounts(db: Database, cookies: CookiePolicy = localCooki
       return cookie('', 0)
     },
     group(user: StudentUser): GroupMember[] {
-      const own = db.prepare(`${accessibleQuery} AND r.id = ?`).get(idOf(user.id)) as AccountRow | undefined
-      if (!own) throw new HttpError(401, 'Tu sesión terminó o el acceso no está disponible.')
-      const rows = db.prepare(`SELECT r.id,r.payload,s.joined_at FROM requests r JOIN students s ON s.request_id=r.id
-        WHERE r.status='aprobada' AND s.status='activo' ORDER BY s.joined_at DESC,r.id DESC`).all()
-      return rows.map(row => {
-        const p = JSON.parse(String(row.payload)) as Submission
-        return { id: publicProfileId(db, Number(row.id)), displayName: p.displayName, avatarColor: p.avatarColor, joinedAt: String(row.joined_at), ...profileAppearance(db, Number(row.id)) }
-      })
+      return directory(user).map(item => item.member)
+    },
+    classmates(user: StudentUser): Classmate[] {
+      return directory(user).map(({ member, className }) => ({ ...member, className }))
     },
   }
 }

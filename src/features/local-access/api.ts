@@ -139,6 +139,7 @@ export const studentApi = {
   logout: () => call('/student/logout', 'POST', {}),
   me: () => call<{ user: StudentUser }>('/student/me'),
   group: () => call<{ members: GroupMember[] }>('/student/group'),
+  classmates: () => call<{ members: import('../../../server/contracts').Classmate[] }>('/student/classmates'),
   posts: () => call<{ demonstration?:boolean; posts: PublishedPost[]; mine: OwnPost[] }>('/student/posts'),
   createPost: (draft: PublicationDraft, key: string) => call<{ post: OwnPost }>('/student/posts', 'POST', draft, { 'Idempotency-Key': key }),
   withdrawPost: (post: Pick<OwnPost, 'id' | 'revision'>) => call(`/student/posts/${post.id}/withdraw`, 'POST', { revision: post.revision }),

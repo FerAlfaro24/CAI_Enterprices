@@ -363,6 +363,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
         return json(response, 200, { ok: true })
       }
       if (path === '/api/local/student/group' && method === 'GET') return json(response, 200, { members: studentAuth.group(user) })
+      if (path === '/api/local/student/classmates' && method === 'GET') return json(response, 200, { members: studentAuth.classmates(user) })
       if(path==='/api/local/student/welcomes'&&method==='GET')return json(response,200,{sent:greetings.sent(user)})
       const welcome=path.match(/^\/api\/local\/student\/members\/([a-f0-9-]{36})\/welcome$/)
       if(welcome&&method==='POST'){

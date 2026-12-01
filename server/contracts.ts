@@ -83,6 +83,8 @@ export type StudentUser = {
   avatarPath?: string; coverPath?: string
 }
 export type GroupMember = { id: string; displayName: string; avatarColor: string; joinedAt?: string; avatarPath?: string; coverPath?: string }
+/** Directorio de inscripción: solo la clase, sin expediente ni contactos de compañeros. */
+export type Classmate = GroupMember & { className: import('../shared/school-classes.ts').SchoolClass | null }
 export type StudentProfile = {
   displayName: string; avatarColor: string; revision: number; nameOptions: string[] | null
   avatarPath?: string; coverPath?: string
