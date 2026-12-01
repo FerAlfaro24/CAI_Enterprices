@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useCommunity } from '../context'
 import { demoMember } from '../data/members'
@@ -13,14 +13,23 @@ import { useCommunityDialogs } from '../dialogContext'
 import { Avatar, CommunityIcon } from './ui'
 import { ChallengeDemoSelector } from '../challenges/ChallengeDemoSelector'
 import { CommunityMotion, MotionButton } from './CommunityMotion'
-import { NotificationsDialog } from './NotificationsDialog'
+import { NotificationsDialog, type NotificationsHandle } from './NotificationsDialog'
+import { AccountMenu } from './AccountMenu'
+import { OwnAccountPanel } from './OwnAccountPanel'
 
 export function CommunityShell({ children }: { children: ReactNode }) {
   const { state, dispatch, connection } = useCommunity()
   const connected = Boolean(connection)
   const { theme, setTheme } = useCommunityTheme()
   const { profileId, setProfileId, detail, setDetail } = useCommunityDialogs()
-  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [panel,setPanel]=useState<'account'|'notices'|null>(null),[accountOpen,setAccountOpen]=useState(false)
+  const accountAnchor=useRef<HTMLButtonElement>(null),noticeAnchor=useRef<HTMLButtonElement>(null),notices=useRef<NotificationsHandle>(null),switching=useRef(false)
+  const notificationsOpen=panel==='notices'
+  const selectPanel=async(next:'account'|'notices')=>{
+    if(switching.current)return
+    switching.current=true
+    try{if(panel==='notices'&&notices.current&&!await notices.current.close())return;setPanel(panel===next?null:next)}finally{switching.current=false}
+  }
   useEffect(() => {
     const frame = requestAnimationFrame(() => { setProfileId(null); setDetail(null) })
     return () => cancelAnimationFrame(frame)
@@ -42,8 +51,8 @@ export function CommunityShell({ children }: { children: ReactNode }) {
               <MotionButton type="button" aria-label="Modo claro" aria-pressed={theme === 'light'} onClick={() => setTheme('light')} title="Modo claro"><CommunityIcon name="sun" size={19} /></MotionButton>
               <MotionButton type="button" aria-label="Modo oscuro" aria-pressed={theme === 'dark'} onClick={() => setTheme('dark')} title="Modo oscuro"><CommunityIcon name="moon" size={18} /></MotionButton>
             </div>
-            {connection && <MotionButton type="button" className={s.headerNotices} aria-label={`Mis notificaciones (${connection.notices.filter(item => !item.read).length})`} title="Mis notificaciones" aria-haspopup="dialog" onClick={() => setNotificationsOpen(true)}><CommunityIcon name="bell" size={21} />{connection.notices.some(item => !item.read) && <span>{connection.notices.filter(item => !item.read).length > 99 ? '99+' : connection.notices.filter(item => !item.read).length}</span>}</MotionButton>}
-            <MotionButton type="button" className={s.currentMember} aria-label={connection ? `Abrir mi perfil: ${connection.user.displayName}` : "Abrir perfil ficticio de Alex Demo"} aria-haspopup="dialog" onClick={() => setProfileId(connection?.user.publicId ?? 'alex')}><Avatar member={connection ? connection.resolveMember(connection.user.publicId) : demoMember} /><span>{connection?.user.displayName ?? 'Alex Demo'}<small>Mi perfil</small></span></MotionButton>
+            {connection && <MotionButton type="button" ref={noticeAnchor} className={s.headerNotices} aria-expanded={notificationsOpen} aria-controls={notificationsOpen?"community-notifications-panel":undefined} aria-label={`Mis notificaciones (${connection.notices.filter(item => !item.read).length})`} title="Mis notificaciones" aria-haspopup="dialog" onClick={() => {void selectPanel('notices')}}><CommunityIcon name="bell" size={21} />{connection.notices.some(item => !item.read) && <span>{connection.notices.filter(item => !item.read).length > 99 ? '99+' : connection.notices.filter(item => !item.read).length}</span>}</MotionButton>}
+            <MotionButton type="button" ref={accountAnchor} className={s.currentMember} aria-expanded={connection?panel==='account':undefined} aria-controls={connection&&panel==='account'?'community-account-menu':undefined} aria-label={connection ? `Mi cuenta: ${connection.user.displayName}` : "Abrir perfil ficticio de Alex Demo"} aria-haspopup="dialog" onClick={() => connection ? void selectPanel('account') : setProfileId('alex')}><Avatar member={connection ? connection.resolveMember(connection.user.publicId) : demoMember} /><span>{connection?.user.displayName ?? 'Alex Demo'}<small>{connection?'Mi cuenta':'Mi perfil'}</small></span></MotionButton>
           </div>
         </div>
       </header>
@@ -65,11 +74,13 @@ export function CommunityShell({ children }: { children: ReactNode }) {
       {connection?.error && <p role="alert" className={s.communityError}>{connection.error}</p>}
       <p className={connection ? s.noticeHidden : s.demoStatus} role="status" aria-live="polite" aria-atomic="true">{state.notice}</p>
       <main id="community-content" tabIndex={-1} className={s.workspace}>{children}</main>
-      {connection&&<BadgeUnlockNotice blocked={Boolean(profileId || detail || notificationsOpen)}/>}
+      {connection&&<BadgeUnlockNotice blocked={Boolean(profileId || detail || panel || accountOpen)}/>}
       <footer className={s.communityFooter}>{connection ? <><span>CAI Community · El inglés nos conecta.</span><Link to="/">Sitio institucional ↗</Link></> : <><span>CAI Community · Un prototipo para imaginar lo que podemos construir juntos.</span><span>Sin cuentas reales ni datos de alumnos. <Link to="/">Sitio institucional ↗</Link></span></>}</footer>
       {detail && <PostDetailDialog key={`${detail.postId}-${state.resetKey}`} />}
-      {profileId && <MemberProfileDialog key={profileId} memberId={profileId} onClose={() => setProfileId(null)} onOpenNotifications={() => { setProfileId(null); setNotificationsOpen(true) }} />}
-      {connection && notificationsOpen && <NotificationsDialog onClose={() => setNotificationsOpen(false)} />}
+      {profileId && <MemberProfileDialog key={profileId} memberId={profileId} onClose={() => setProfileId(null)} />}
+      {connection&&panel==='account'&&<AccountMenu connection={connection} anchor={accountAnchor} otherAnchor={noticeAnchor} onClose={()=>setPanel(null)} onAccount={()=>{setPanel(null);setAccountOpen(true)}}/>}
+      {connection&&accountOpen&&<OwnAccountPanel connection={connection} onClose={()=>setAccountOpen(false)}/>}
+      {connection&&notificationsOpen&&<NotificationsDialog ref={notices} anchor={noticeAnchor} otherAnchor={accountAnchor} onClose={()=>setPanel(null)} onAccount={()=>setAccountOpen(true)}/>}
     </div></CommunityMotion>
   )
 }

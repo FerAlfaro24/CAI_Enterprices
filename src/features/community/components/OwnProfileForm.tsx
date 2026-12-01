@@ -5,9 +5,9 @@ import type { CommunityConnection } from '../connection'
 import c from '../community.module.css'
 import s from './profileEditor.module.css'
 
-export function OwnProfileForm({ connection }: { connection: CommunityConnection }) {
+export function OwnProfileForm({ connection, initiallyEditing = false }: { connection: CommunityConnection; initiallyEditing?:boolean }) {
   const id = useId(), sending = useRef(false), alive = useRef(true)
-  const [draft, setDraft] = useState<StudentProfileDraft | null>(null)
+  const [draft, setDraft] = useState<StudentProfileDraft | null>(()=>initiallyEditing?{displayName:connection.profile.displayName,avatarColor:connection.profile.avatarColor,revision:connection.profile.revision}:null)
   const [error, setError] = useState(''), [loading, setLoading] = useState(false)
   const profile = connection.profile, busy = loading || connection.busy
   const changed = draft !== null && draft.revision !== profile.revision

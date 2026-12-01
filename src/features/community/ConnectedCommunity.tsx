@@ -96,8 +96,8 @@ export function ConnectedCommunity({ children }: { children: ReactNode }) {
     logout: async () => { await write(async () => { await studentApi.logout(); setSnapshot(null); setAnonymous(true); setProfileId(null); setDetail(null) }, 'Sesión cerrada.', { refresh: false }) },
   }
   const dispatch = (action: CommunityAction) => {
-    if (action.type === 'section') setUi(state => ({ ...state, section: action.section, spaceMemberId: undefined, filter: 'recent', achievementTab:action.achievementTab??'mine', focusRequest: state.focusRequest + 1 }))
-    else if (action.type === 'openSpace') setUi(state => ({ ...state, section: 'space', spaceMemberId: action.memberId, focusRequest: state.focusRequest + 1 }))
+    if (action.type === 'section') setUi(state => ({ ...state, section: action.section, spaceMemberId: undefined, spaceView:action.spaceView,spaceReview:action.spaceReview,filter: 'recent', achievementTab:action.achievementTab??'mine', focusRequest: state.focusRequest + 1 }))
+    else if (action.type === 'openSpace') setUi(state => ({ ...state, section: 'space', spaceMemberId: action.memberId,spaceView:undefined,spaceReview:undefined,focusRequest: state.focusRequest + 1 }))
     else if (action.type === 'achievementTab') setUi(state=>({...state,achievementTab:action.tab}))
     else if (action.type === 'filter') setUi(state => ({ ...state, filter: action.filter }))
     else if (action.type === 'focusPost') setDetail({ postId: action.postId, comments: false })

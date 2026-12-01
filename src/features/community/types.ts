@@ -86,6 +86,8 @@ export interface CommunityState {
   posts: Post[]
   mode: DemoMode
   spaceMemberId?: string
+  spaceView?: 'collection' | 'posts'
+  spaceReview?: boolean
   section: Section
   achievementTab?: 'mine' | 'badges' | 'community'
   filter: FeedFilter
@@ -100,7 +102,7 @@ export interface CommunityState {
 }
 
 export type CommunityAction =
-  | { type: 'section'; section: Section; achievementTab?: 'mine' | 'badges' | 'community' }
+  | { type: 'section'; section: Section; achievementTab?: 'mine' | 'badges' | 'community'; spaceView?:'collection'|'posts'; spaceReview?:boolean }
   | { type: 'achievementTab'; tab: 'mine' | 'badges' | 'community' }
   | { type: 'openSpace'; memberId: string }
   | { type: 'filter'; filter: FeedFilter }
