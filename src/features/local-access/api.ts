@@ -61,7 +61,7 @@ export const badgesApi={
  withdraw:(item:import('../../../server/contracts').BadgeApplication)=>call(`/student/badge-requests/${item.id}/withdraw`,'POST',{revision:item.revision,confirmed:true}),
  detail:(id:string)=>call<{request:import('../../../server/contracts').BadgeApplication;history:import('../../../server/contracts').BadgeAudit[]}>(`/student/badge-requests/${id}`),
  grantDetail:(id:string)=>call<{grant:import('../../../server/contracts').EarnedBadge;history:import('../../../server/contracts').BadgeAudit[]}>(`/student/badges/${id}`),
- counts:()=>call<{counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>}>('/badge-counts'),
+ counts:()=>call<{counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>;learningPending:number;legacyPending:number}>('/badge-counts'),
  reviews:(status:string,before=0)=>call<{items:import('../../../server/contracts').BadgeReview[];nextCursor:number|null;counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>}>(`/badge-requests?status=${status}&before=${before}`),
  reviewDetail:(id:string)=>call<{request:import('../../../server/contracts').BadgeReview;history:import('../../../server/contracts').BadgeAudit[]}>(`/badge-requests/${id}`),
  decide:(item:import('../../../server/contracts').BadgeReview,decision:'approve'|'reject',reason:string)=>call(`/badge-requests/${item.id}/${decision}`,'POST',{revision:item.revision,reason,confirmed:true}),

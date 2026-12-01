@@ -4,6 +4,7 @@ import { transaction, type Database } from './database.ts'
 import { ageAt, HttpError } from './validation.ts'
 import { queueNotice } from './notices.ts'
 import { administration, administrationAudit } from './administration.ts'
+import { currentRestriction } from './student-restrictions.ts'
 
 type RequestRow = { id: number; payload: string; status: RequestStatus; created_at: string; revision: number; confirmed_at: string | null; google_subject: string | null }
 const requestSelect = 'SELECT r.*, c.confirmed_at, g.subject AS google_subject FROM requests r LEFT JOIN consent_confirmations c ON c.request_id = r.id LEFT JOIN google_identities g ON g.request_id = r.id'
@@ -97,11 +98,13 @@ export function accessRepository(db: Database, onApproved?: (id:number, actor:nu
       const rows = db.prepare(`${requestSelect} JOIN students s ON s.request_id = r.id ORDER BY s.joined_at DESC`).all() as RequestRow[]
       return rows.map((row) => {
         const request = toRequest(row)
+        const restriction=currentRestriction(db,row.id)
         const student = db.prepare('SELECT joined_at, status, revision FROM students WHERE request_id = ?').get(row.id) as { joined_at: string; status: 'activo' | 'suspendido'; revision: number }
         return { id: request.id, name: request.name, program: request.program, group: request.applicant.group,
           ageGroup: request.ageGroup, guardianConsent: request.guardianConsent, joinedAt: student.joined_at.slice(0, 10),
           visibility: request.applicant.visibility, status: student.status, revision: student.revision,
-          accountStatus: db.prepare('SELECT request_id FROM student_accounts WHERE request_id = ?').get(row.id) ? 'activada' : 'pendiente' }
+          accountStatus: db.prepare('SELECT request_id FROM student_accounts WHERE request_id = ?').get(row.id) ? 'activada' : 'pendiente',
+          ...(restriction?{restriction:{id:Number(restriction.id),reason:String(restriction.reason),expiresAt:restriction.expires_at===null?null:new Date(Number(restriction.expires_at)).toISOString()}}:{}) }
       })
     },
     setStudentStatus(id: string, revision: number, status: 'activo' | 'suspendido', actor: number) {

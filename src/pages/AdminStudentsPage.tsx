@@ -37,7 +37,6 @@ export function AdminStudentsPage() {
     (!normalized || normalizeSearch(`${st.name} ${st.id} ${st.group} ${st.program} ${connection?.requests.find(item=>item.id===st.id)?.applicant.email??''}`).includes(normalized)),
   )
   const count = (value: Filter) => (value === 'todos' ? directory.length : directory.filter((st) => st.status === value).length)
-  const minors = directory.filter((st) => st.ageGroup === 'menor').length
   const newcomers = directory.filter((st) => st.isNew).length
 
   return (
@@ -54,7 +53,7 @@ export function AdminStudentsPage() {
 
       <section className={s.stats} aria-label="Resumen del directorio">
         <p><strong>{count('activo')}</strong>activos</p>
-        <p><strong>{minors}</strong>menores de edad</p>
+        <p><strong>{connection?.students.filter(student=>student.accountStatus==='pendiente').length??0}</strong>cuentas por activar</p>
         <p><strong>{newcomers}</strong>nuevos este mes</p>
         <p><strong>{count('suspendido')}</strong>suspendidos</p>
       </section>
@@ -68,17 +67,17 @@ export function AdminStudentsPage() {
           ))}
         </div>
         <div className={s['toolbar-group']}>
-          <label htmlFor="program-filter" className={s['sr-only']}>Programa</label>
+          <label htmlFor="program-filter" className={s['sr-only']}>Clase</label>
           <select id="program-filter" className={s.select} value={program} onChange={(event) => setProgram(event.target.value)}>
-            <option value="todos">Todos los programas</option>
+            <option value="todos">Todas las clases</option>
             {programs.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
-          <label className={s['sr-only']} htmlFor="group-filter">Grupo</label><select id="group-filter" className={s.select} value={group} onChange={e=>update('grupo',e.target.value)}><option value="todos">Todos los grupos</option>{groupNames.map(name=><option key={name}>{name}</option>)}</select>
+          {groupNames.some(name=>name.trim())&&<><label className={s['sr-only']} htmlFor="group-filter">Grupo anterior</label><select id="group-filter" className={s.select} value={group} onChange={e=>update('grupo',e.target.value)}><option value="todos">Todos los grupos</option>{groupNames.map(name=><option key={name}>{name}</option>)}</select></>}
           <label className={s['sr-only']} htmlFor="account-filter">Activación de cuenta</label><select id="account-filter" className={s.select} value={access} onChange={e=>update('acceso',e.target.value)}><option value="todos">Cualquier activación</option><option value="pendiente">Por activar</option><option value="activada">Activadas</option></select>
           <div className={s.search}>
             <Icon name="search" size={18} />
             <label htmlFor="student-search" className={s['sr-only']}>Buscar alumno</label>
-            <input id="student-search" type="search" placeholder="Nombre, correo, folio o grupo" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <input id="student-search" type="search" placeholder="Nombre, correo o folio" value={query} onChange={(event) => setQuery(event.target.value)} />
           </div>
         </div>
       </div>
@@ -90,7 +89,7 @@ export function AdminStudentsPage() {
           <thead>
             <tr>
               <th scope="col">Alumno</th>
-              <th scope="col">Programa y grupo</th>
+              <th scope="col">Clase</th>
               <th scope="col">Publicaciones</th>
               <th scope="col">Acceso</th>
               <th scope="col">Estado</th>
@@ -115,12 +114,12 @@ export function AdminStudentsPage() {
                       </div>
                     </div>
                   </td>
-                  <td data-label="Programa">
+                  <td data-label="Clase">
                     <span className={s['cell-stack']}>{student.program}<span>{student.group}</span></span>
                   </td>
                   <td data-label="Publicaciones">{student.posts}</td>
                   <td data-label="Acceso" className={s['cell-muted']}>
-                    <span className={s['cell-icon']}><Icon name={connection||isPrivate ? 'lock' : 'globe'} size={15} />{connection?(connection.students.find(item=>item.id===student.id)?.accountStatus==='activada'?'Cuenta activada':'Por activar'):isPrivate ? 'Privado' : 'Comunidad'}</span>
+                    <span className={s['cell-icon']}><Icon name={connection||isPrivate ? 'lock' : 'globe'} size={15} />{connection?(connection.students.find(item=>item.id===student.id)?.restriction?'Suspendido por moderación':connection.students.find(item=>item.id===student.id)?.accountStatus==='activada'?'Cuenta activada':'Por activar'):isPrivate ? 'Privado' : 'Comunidad'}</span>
                   </td>
                   <td data-label="Estado"><StatusBadge status={student.status} /></td>
                   <td>
@@ -137,7 +136,7 @@ export function AdminStudentsPage() {
         </table>
         {visible.length === 0 && <p className={s.empty}>Ningún alumno coincide con los filtros.</p>}
       </section>
-      <p className={s.footnote}>Abre una ficha para preparar el acceso, cambiar de grupo o corregir el expediente privado.</p>
+      <p className={s.footnote}>Abre una ficha para consultar el acceso, cambiar de clase o corregir el expediente privado.</p>
 
       <StudentDialog student={directory.find((st) => st.id === selectedId) ?? null} onClose={() => setSelectedId(null)} />
     </>

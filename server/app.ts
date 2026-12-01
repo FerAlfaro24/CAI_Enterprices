@@ -444,7 +444,10 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       const id=Number(learningReview[1]);if(!Number.isSafeInteger(id))throw new HttpError(400,'Logro inválido.')
       return json(response,200,{item:learning.decide(id,await protectedBody(),user.id)})
     }
-    if(path==='/api/local/badge-counts'&&method==='GET')return json(response,200,{counts:{...badges.counts(),pending:badges.counts().pending+learning.pendingCount()}})
+    if(path==='/api/local/badge-counts'&&method==='GET'){
+      const counts=badges.counts(),learningPending=learning.pendingCount()
+      return json(response,200,{counts:{...counts,pending:counts.pending+learningPending},learningPending,legacyPending:counts.pending})
+    }
     if(path==='/api/local/badge-requests'&&method==='GET')return json(response,200,badges.reviews(url.searchParams.get('status')??'pending',commentCursor(url.searchParams.get('before'))))
     const badgeReview=path.match(/^\/api\/local\/badge-requests\/(BSR-\d+)(?:\/(approve|reject))?$/)
     if(badgeReview&&!badgeReview[2]&&method==='GET')return json(response,200,badges.reviewDetail(badgeReview[1]!))

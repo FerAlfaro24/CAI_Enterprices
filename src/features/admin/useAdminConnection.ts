@@ -15,6 +15,7 @@ export function useAdminConnection() {
   const [invitation, setInvitation] = useState<(ActivationInvitation & {name:string}) | null>(null)
   const [team,setTeam]=useState<AdminAccount[]>([])
   const [badgeCounts,setBadgeCounts]=useState({pending:0,approved:0,rejected:0,withdrawn:0})
+  const [learningPending,setLearningPending]=useState(0),[legacyPending,setLegacyPending]=useState(0)
   const generation = useRef(0), writing = useRef(false)
   const failure = useCallback((error: unknown) => {
     if (error instanceof ApiError && error.status === 401) { generation.current++; setUser(null); setLoaded(false); setRequests([]); setStudents([]); setPosts([]); setInvitation(null); setConfiguration(null);setTeam([]) }
@@ -24,7 +25,7 @@ export function useAdminConnection() {
     const current = ++generation.current
     return Promise.all([localApi.requests(),localApi.students(),localApi.posts(),localApi.configuration(),adminTeamApi.list(),badgesApi.counts(),institutionalApi.list()]).then(([r,s,p,c,t,bc,official])=>{
       if (current !== generation.current) return
-      setRequests(r.requests);setStudents(s.students);setPosts([...p.posts,...official.posts]);setConfiguration(c);setTeam(t.accounts);setBadgeCounts(bc.counts);setLoaded(true);setError('')
+      setRequests(r.requests);setStudents(s.students);setPosts([...p.posts,...official.posts]);setConfiguration(c);setTeam(t.accounts);setBadgeCounts(bc.counts);setLearningPending(bc.learningPending);setLegacyPending(bc.legacyPending);setLoaded(true);setError('')
     }).catch((error:unknown)=>{if(current===generation.current)failure(error)})
   }, [failure])
   useEffect(() => {
@@ -75,17 +76,17 @@ export function useAdminConnection() {
   const correctRecord=(id:string,draft:StudentRecordDraft,key:string)=>configure(async()=>{
     try{return await studentRecordApi.correct(id,draft,key)}
     catch(error){if(error instanceof ApiError&&(error.status===0||error.status>=500||(error.status>=200&&error.status<300)))throw new ApiError(error.status,'No pudimos confirmar si se guardó la corrección. Conservamos tu borrador sin la contraseña. Puedes reintentar el mismo envío o cargar el expediente y revisar su historial.');throw error}
-  },'Expediente corregido. Se cerraron las sesiones del alumno; el correo y el grupo se conservaron.')
+  },'Expediente corregido. Se cerraron las sesiones del alumno; el correo y la clase se conservaron.')
   const manageTeam=(operation:()=>Promise<unknown>,message:string)=>configure(async()=>{
     try{return await operation()}
     catch(error){if(error instanceof ApiError&&(error.status===0||error.status>=500||(error.status>=200&&error.status<300)))throw new ApiError(error.status,'No pudimos confirmar el resultado. No se reintentó automáticamente. Actualiza el equipo antes de repetir; si era una invitación, prepara otro enlace.');throw error}
   },message)
-  const createGroup=(program:string,name:string)=>configure(()=>localApi.createGroup(program,name),'Grupo creado. Ya está disponible en el registro y en las fichas.')
+  const createGroup=(program:string,name:string)=>configure(()=>localApi.createGroup(program,name),'Grupo histórico creado. Disponible para las inscripciones anteriores.')
   const toggleGroup=(group:CatalogGroup)=>configure(()=>localApi.groupStatus(group,!group.active),group.active?'Grupo archivado para nuevas selecciones. Sus alumnos conservan el acceso.':'Grupo reactivado.')
   const assign=(id:string,program:string,group:string,confirmed:boolean)=>{
     const student=students.find(student=>student.id===id)
     if(!student)return Promise.resolve(false)
-    return configure(()=>localApi.assignStudent(student,program,group,confirmed),'Asignación guardada. El alumno debe volver a entrar; sus historias conservan el grupo de origen.')
+    return configure(()=>localApi.assignStudent(student,program,group,confirmed),'Inscripción actualizada. El alumno debe volver a entrar; su contenido se conserva.')
   }
   const invite=async(id:string)=>{
     const student=students.find(s=>s.id===id)
@@ -101,8 +102,8 @@ export function useAdminConnection() {
   const requireLogin=(message:string)=>{
     generation.current++;setUser(null);setLoaded(false);setRequests([]);setStudents([]);setPosts([]);setInvitation(null);setTeam([]);setConfiguration(null);setError('');setSessionError('');setNotice('');setAccessMessage(message)
   }
-  const directory=students.map(s=>({...s,posts:posts.filter(p=>p.studentId===s.id&&p.status==='publicada').length,isNew:s.joinedAt.startsWith(new Date().toISOString().slice(0,7))}))
+  const directory=students.map(s=>({...s,status:s.restriction?'suspendido' as const:s.status,posts:posts.filter(p=>p.studentId===s.id&&p.status==='publicada').length,isNew:s.joinedAt.startsWith(new Date().toISOString().slice(0,7))}))
   const state:AdminState={requests,posts:posts.map(p=>({id:p.id,author:p.studentName,authorIsMinor:p.authorIsMinor,program:p.program,type:p.category==='achievement'?'logro':'experiencia',title:p.title,body:p.body,submittedAt:p.createdAt.slice(0,10),status:p.status,rejectReason:p.reason??undefined})),suspended:students.filter(s=>s.status==='suspendido').map(s=>s.id),settings:{...defaultSettings,allowPhotos:false,allowReactions:false,allowComments:false},directory}
-  return {dismissNotice,badgeCounts,handleFailure:failure,setCommentsOpen,correctRecord,team,manageTeam,user,checking,sessionError,accessMessage,requireLogin,loaded,configuration,saveControls,createGroup,toggleGroup,assign,state,requests,students,posts,error,busy,notice,invitation,setInvitation,mutate,moderate,invite,refresh,logout,onLogin:(user:LocalUser)=>{setError('');setSessionError('');setAccessMessage('');setUser(user)}}
+  return {dismissNotice,badgeCounts,learningPending,legacyPending,handleFailure:failure,setCommentsOpen,correctRecord,team,manageTeam,user,checking,sessionError,accessMessage,requireLogin,loaded,configuration,saveControls,createGroup,toggleGroup,assign,state,requests,students,posts,error,busy,notice,invitation,setInvitation,mutate,moderate,invite,refresh,logout,onLogin:(user:LocalUser)=>{setError('');setSessionError('');setAccessMessage('');setUser(user)}}
 }
 export type AdminConnection=ReturnType<typeof useAdminConnection>

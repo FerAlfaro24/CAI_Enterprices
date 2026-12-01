@@ -75,6 +75,7 @@ export interface LocalStudent {
   status: 'activo' | 'suspendido'
   revision: number
   accountStatus: 'pendiente' | 'activada'
+  restriction?: {id:number;reason:string;expiresAt:string|null}
 }
 
 export type StudentUser = {

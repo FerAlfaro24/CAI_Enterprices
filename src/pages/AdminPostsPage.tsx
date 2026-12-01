@@ -15,7 +15,7 @@ const statusFilters: { value: PostStatus; label: string }[] = [
   { value: 'retirada', label: 'Eliminadas de la comunidad' },
 ]
 
-export function AdminPostsPage() {
+export function AdminPostsPage({studentOnly=false}:{studentOnly?:boolean}) {
   const { state, connection } = useAdmin()
   const [params]=useSearchParams()
   const [origin,setOrigin]=useState<'all'|'student'|'cai'>('all')
@@ -24,7 +24,7 @@ export function AdminPostsPage() {
   const [status, setStatus] = useState<PostStatus>('pendiente')
   const [type, setType] = useState<PostType | 'todas'>('todas')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const feedPosts=state.posts.filter(post=>connection?.posts.find(raw=>raw.id===post.id)?.feedVisible!==false)
+  const feedPosts=state.posts.filter(post=>connection?.posts.find(raw=>raw.id===post.id)?.feedVisible!==false&&(!studentOnly||!connection?.posts.find(raw=>raw.id===post.id)?.institutional))
   const counts = countByStatus(feedPosts, postStatuses)
   const visible = feedPosts.filter((p) => (origin==='all'||Boolean(connection?.posts.find(raw=>raw.id===p.id)?.institutional)===(origin==='cai')) && p.status === status && (type === 'todas' || p.type === type) && normalizeSearch(`${p.title} ${p.author} ${p.program} ${p.id} ${p.body}`).includes(normalizeSearch(query)))
   const flagged = state.posts.filter((p) => p.status === 'pendiente' && (connection || p.checks)).length
@@ -34,7 +34,7 @@ export function AdminPostsPage() {
     <>
       <div className={s['page-head']}>
         <div>
-          <p className={s.eyebrow}>Moderación</p>
+          <p className={s.eyebrow}>HISTORIAS DE ALUMNOS</p>
           <h1 className={s['page-title']}>Publicaciones</h1>
           <p className={s['page-lead']}>
             Revisa lo que envían los alumnos y administra lo que ya se publicó. Para compartir algo nuevo, abre Crear publicación.
@@ -52,7 +52,7 @@ export function AdminPostsPage() {
         <p><strong>{counts.rechazada}</strong>rechazadas</p>
       </section>
 
-      {connection&&<label className={s.publicationAuthor}>Autor de la publicación<select value={origin} onChange={event=>setOrigin(event.target.value as typeof origin)}><option value="all">Todos: alumnos y Equipo CAI</option><option value="student">Alumnos</option><option value="cai">Equipo CAI</option></select></label>}
+      {connection&&!studentOnly&&<label className={s.publicationAuthor}>Autor de la publicación<select value={origin} onChange={event=>setOrigin(event.target.value as typeof origin)}><option value="all">Todos: alumnos y Equipo CAI</option><option value="student">Alumnos</option><option value="cai">Equipo CAI</option></select></label>}
       <div className={s.toolbar}>
         <div className={s.tabs} role="group" aria-label="Filtrar por estado">
           {statusFilters.map(({ value, label }) => (
