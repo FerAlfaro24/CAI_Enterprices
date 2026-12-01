@@ -37,3 +37,14 @@ No se cambian servidor, permisos, autenticación, correos, alumnos ni datos real
 - Movimiento reducido habilitado durante revisión e interacciones. No son dispositivos físicos ni una auditoría integral AA.
 
 Capturas fuera de Git: `../Entregables/Landing-coherente-2026-11-30`. Publicación y comprobación pública posterior se registran en el PR y evidencia privada ignorada; evitar otro despliegue solo documental.
+
+## Más presencia de Canela · 1 de diciembre de 2026
+
+Refinamiento solicitado por el titular: la primera edición resultaba demasiado arena. Rama `design/cai-landing-canela-vivo-2026-12-01`, desde46997c1; destino piloto ops. Solo se modifican `landingHero.module.css` y `landing.module.css`, además de estas notas de continuidad.
+
+- Portada con fondo rojo Canela y texto marfil, palabra destacada dorada y botón crema. El círculo naranja y detalle verde aportan variedad sin introducir otra paleta.
+- Cifras sobre Canela, títulos/enlaces/iconos con más marca; banda fotográfica terracota suave y bloque de comunidad rojo. Crema entre bloques para mantener equilibrio.
+- Lectura, Cine y Música conservan su categoría y arte; fondos más saturados y botones sólidos oliva/naranja/ciruela. FAQ seleccionada y contacto con detalles Canela.
+- Se reutilizan tokens vigentes. Sin cambiar contenido, distribución, imágenes, funciones, base ni esquema27. Versión anterior recuperable en46997c1.
+
+Comprobaciones dirigidas: Brave1440/375/320 en ambos temas sin desbordamiento; capturas de portada y rutas revisadas. Contraste marfil sobre Canela4.91:1, botones de rutas mínimo5.50:1 y dorado grande3.18:1; no es una auditoría completa de accesibilidad. Lint y build/typecheck correctos. No se repiten envíos de contacto ni pruebas de servidor por este cambio CSS. Capturas fuera de Git en `../Entregables/Landing-color-2026-12-01`. Publicación final se registra en el PR y evidencia local.
