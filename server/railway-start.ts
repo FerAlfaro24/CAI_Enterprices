@@ -7,7 +7,6 @@ import { prepareProductionDatabase } from './production-storage.ts'
 import { startRuntime } from './runtime-server.ts'
 import { createRailwayProxy } from './railway-proxy.ts'
 import { upgradeReceiptsAtStart } from './upgrade-request-receipts.ts'
-import { importFinalPresentationAtStart } from './final-presentation/import.ts'
 import { upgradeProfileMediaAtStart } from './upgrade-profile-media.ts'
 
 async function main() {
@@ -46,9 +45,6 @@ async function main() {
   if (upgrade) console.info(JSON.stringify({ event: 'request_receipts_upgraded', schema: upgrade.schema, backupFile: upgrade.backupFile }))
   const profileUpgrade = await upgradeProfileMediaAtStart(config, process.env.CAI_UPGRADE_PROFILE_MEDIA, process.env.CAI_UPGRADE_PROFILE_MEDIA_ORIGIN)
   if (profileUpgrade) console.info(JSON.stringify({ event: 'profile_media_upgraded', schema: profileUpgrade.schema, backupFile: profileUpgrade.backupFile }))
-  // Carga única autorizada por el titular el2-12; retirar esta llamada tras verificarla.
-  const finalPresentation = await importFinalPresentationAtStart(config, { dataset:'cai-final-presentation-2026-12-02-v1', origin:'https://cai-piloto-production.up.railway.app' })
-  if (finalPresentation) console.info(JSON.stringify({ event:'final_presentation_prepared', ...finalPresentation }))
   const app = await startRuntime(config, { log: event => console.info(JSON.stringify(event)) })
   const proxy = createRailwayProxy({ publicOrigin: config.policy.publicOrigin, apiPort: config.port, publicDirectory: join(projectDirectory, 'dist') })
   try { await new Promise<void>((done, fail) => { proxy.once('error', fail); proxy.listen(port, '0.0.0.0', () => { proxy.off('error', fail); done() }) }) }

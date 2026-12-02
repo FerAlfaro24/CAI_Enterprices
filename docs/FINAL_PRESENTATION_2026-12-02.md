@@ -12,7 +12,7 @@ Rama: `feat/cai-presentacion-final-2026-12-02`, desdea497c70; destino `ops/cai-r
 - Nuevos pendientes:3 ingresos ficticios,2 publicaciones normales y2 aprendizajes (uno privado y otro solicitado para publicar). No se revisan automáticamente después de la carga.
 - Avisos: «Tu inglés también vive fuera del aula» y «Tres preguntas, un pequeño paso cada día». Publicación: «Pequeños momentos que hacen comunidad». Reutilizan copias de tres fotos autorizadas de un álbum oficial vigente, conservando las fuentes originales. Estas fotos permanecen en la base privada, fuera de Git.
 
-Correos reservados en cai-example.invalid, sin envíos externos. Los expedientes, motivos y auditoría identifican la ficción. Se preparará acceso por contraseña únicamente para Vale mediante invitación manual y activación ordinarias; el secreto queda fuera de Git. Los otros perfiles son estáticos y no actúan automáticamente. Los Top y rachas siguen su calendario normal; no se insertan respuestas futuras.
+Correos reservados en cai-example.invalid, sin envíos externos. Los expedientes, motivos y auditoría identifican la ficción. Se preparó y comprobó acceso por contraseña únicamente para Vale mediante invitación manual y activación ordinarias; el secreto queda fuera de Git. Los otros perfiles son estáticos y no actúan automáticamente. Los Top y rachas siguen su calendario normal; no se insertan respuestas futuras.
 
 ## Carga y recuperación
 
@@ -29,3 +29,9 @@ Cinco resultados correctos del test dirigido: reversión ante medio ausente, sei
 Imágenes generadas con la herramienta integrada, una por persona. Prompt común: retrato fotográfico natural de una persona adulta completamente ficticia, hombros y rostro centrados para recorte circular, luz suave, textura real de piel, ropa cotidiana y paleta cálida; sin texto/logotipos/personas adicionales. Variantes:Ana Lu pelo largo ondulado/blusa mostaza; Gabo rizos/gafas/barba/camisa terracota; Xime flequillo/blusa lila; Nico cabello corto/sobrecamisa oliva/biblioteca; Pau bob rizado/tejido crema; Vale coleta baja/gafas/blusa Canela. Guardados como ana/gabriel/ximena/nicolas/paula/valentina.webp en `server/final-presentation/assets/`; originales conservados en el destino de generación. Solo compresión y encuadre técnico, sin nuevas escenas generadas para publicaciones. Portadas:material aportado en `server/example-community/supplied-assets/`.
 
 La publicación, activación de Vale y cierre de la llamada temporal se registran en los PR y evidencia privada ignorada. Capturas y acceso de presentación en `../Entregables/Presentacion-final-2026-12-02`, fuera de Git.
+
+## Cierre comprobado en el piloto
+
+Carga81b673e/PR83 con Railway correcto. Antes/después:17→26 expedientes,17→23 alumnos,25→61 publicaciones de alumnos y8→11 institucionales. Comparación SHA256 de cada registro anterior en las cuatro listas:sin cambios. Tres contenidos oficiales encontrados y sus tres imágenes devuelven200. Tres solicitudes de ingreso pendientes; revisiones ficticias3/2/2 comprobadas en la base de prueba. Vale/CAI-0023 activada con invitación manual y contraseña privada; login200,18 aprendizajes (15 validados y3 borradores),8 insignias,3 guardados y tres retos actuales sin responder. No se aprobaron pendientes ni se respondieron retos del piloto durante la comprobación.
+
+Se retira la invocación temporal del importador en server/railway-start.ts. El importador conserva marcador y pruebas para auditoría, pero el arranque normal ya no lo invoca. No repetir la carga ni emitir otra invitación al perfil ya activado. No se repitieron Google/Gmail, correo real ni matriz histórica de pruebas.
