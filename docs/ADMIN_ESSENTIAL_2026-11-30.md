@@ -56,3 +56,9 @@ Pruebas:25 comprobaciones de admin-workspace/learning correctas, incluidas nueva
 ### Preferencia de acceso a álbum · 2 de diciembre de 2026
 
 El titular prefiere conservar el botón rojo superior que navega a `/admin/crear-publicacion?tipo=album`. Se restaura en AdminContentPage y se elimina el acceso local junto a Subir una foto, incluido el modo incrustado redundante de AdminGalleryPage. Sustituye únicamente la elección del botón del ajuste anterior; las bandejas corregidas se conservan. Rama `fix/cai-album-boton-superior-2026-12-02`, desdebee4559, destino piloto ops. Lint, typecheck/build y diff correctos; Brave aislado: un enlace superior Canela, cero botones locales duplicados, Subir una foto conservado, navegación al publicador de álbum y móvil375 sin desbordamiento. Solo interfaz, sin envíos de prueba nuevos, servidor, datos o esquema27.
+
+## Dashboard sencillo - 2 de diciembre de 2026
+
+Por petición expresa se añade un resumen visual compacto a Inicio: alumnos inscritos, inscripciones activas sin suspensión vigente, publicaciones publicadas con feedVisible distinto de false y distribución por Inglés/Francés/Español. Expedientes de programas históricos se identifican aparte, sin adivinar clase ni dividir comunidad. Contadores calculados desde la conexión existente; Actualizar conserva su función. Sin consultas nuevas, dependencias, servidor, base ni permisos.
+
+Archivos: AdminDashboard.tsx, AdminPage.tsx y admin.module.css. Identidad Canela/oliva/mostaza, temas y móvil. Se elimina la nota de directorio inferior repetida. Lint/typecheck/build correctos; Brave aislado1440/375, enlace al directorio, Actualizar y modo oscuro móvil sin desbordamiento. Sin pruebas de cuentas reales ni nueva matriz completa. Publicación y comprobación final en el PR de esta rama.
