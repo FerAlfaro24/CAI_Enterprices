@@ -4,14 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { galleryApi, institutionalApi, ApiError, type GalleryReview, type ReviewPost } from '../features/local-access/api'
 import { galleryCategories, galleryLimits } from '../../server/contracts'
 import { useAdmin } from '../features/admin/state'
-import { OfficialPublisher } from '../features/admin/components/OfficialPublisher'
 import { GalleryUploader } from '../features/admin/components/GalleryUploader'
 import s from '../features/admin/admin.module.css'
 
 export function AdminGalleryPage(){
   const {connection}=useAdmin()
   const [params]=useSearchParams(),albumId=params.get('album')
-  const [mode,setMode]=useState<'list'|'photo'|'album'>('list'),[albums,setAlbums]=useState<ReviewPost[]>([])
+  const [mode,setMode]=useState<'list'|'photo'>('list'),[albums,setAlbums]=useState<ReviewPost[]>([])
   const [images,setImages]=useState<GalleryReview[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false)
   const [statusFilter,setStatusFilter]=useState<GalleryReview['status']>('publicada'),[confirmId,setConfirmId]=useState<string|null>(null)
   const generation=useRef(0),writing=useRef(false),onAccessLost=connection?.refresh
@@ -28,8 +27,7 @@ export function AdminGalleryPage(){
   const visibleImages=images.filter(image=>albumId?image.linkedPostId===albumId:!albumPhotos.has(image.id))
   return <>
     <header className={s['page-head']}><div><p className={s.eyebrow}>RECUERDOS DE CAI</p><h1 className={s['page-title']}>Galería</h1><p className={s['page-lead']}>Fotos sueltas y álbumes de nuestra comunidad. Las imágenes de alumnos permanecen en sus publicaciones.</p></div><button type="button" disabled={busy} className={s.btn} onClick={()=>{void refresh()}}>Actualizar galería</button></header>
-    <div className={s.tabs} role="group" aria-label="Gestionar galería"><button type="button" className={s.tab} aria-pressed={mode==='list'} onClick={()=>setMode('list')}>Fotos y álbumes</button><button type="button" className={s.tab} aria-pressed={mode==='photo'} onClick={()=>setMode('photo')}>Subir una foto</button><button type="button" className={s.tab} aria-pressed={mode==='album'} onClick={()=>setMode('album')}>Crear álbum</button></div>
-    {mode==='album'&&<OfficialPublisher albumMode onAccessLost={()=>{void onAccessLost?.()}} onPublished={refresh}/>}
+    <div className={s.tabs} role="group" aria-label="Gestionar galería"><button type="button" className={s.tab} aria-pressed={mode==='list'} onClick={()=>setMode('list')}>Fotos y álbumes</button><button type="button" className={s.tab} aria-pressed={mode==='photo'} onClick={()=>setMode('photo')}>Subir una foto</button></div>
     {mode==='photo'&&connection?.configuration&&<GalleryUploader groups={connection.configuration.groups} onSaved={refresh} onAccessLost={()=>{void onAccessLost?.()}}/>}
     {mode==='list'&&<>
     {!albumId&&<GalleryAlbumList albums={albums} onSaved={refresh} onFailure={failure}/>}
