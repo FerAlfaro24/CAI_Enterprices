@@ -11,6 +11,7 @@
 .dashboardStat[data-tone=oliva] { --dashboard-accent:var(--success-text); --dashboard-soft:var(--green-soft); }
 .dashboardStat[data-tone=mostaza] { --dashboard-accent:var(--dashboard-gold); --dashboard-soft:var(--sun-soft); }
 .dashboardStat[data-tone=ciruela] { --dashboard-accent:var(--violet-strong); --dashboard-soft:var(--lilac-soft); }
+:global([data-theme='dark']) .dashboardStat[data-tone=ciruela] { --dashboard-accent:#EDD0E0; }
 .dashboardIcon { display:grid; place-items:center; width:43px; height:43px; border-radius:14px; background:color-mix(in srgb,var(--surface) 75%,transparent); color:var(--dashboard-accent); margin-bottom:18px; }
 .dashboardStat p { margin:0 0 12px; font-size:12px; font-weight:750; }
 .dashboardStat strong { display:block; font:800 clamp(44px,4.5vw,66px)/1 var(--font-display); color:var(--dashboard-accent); letter-spacing:-.05em; }
@@ -32,6 +33,7 @@
 .dashboardLanguages .donut-legend { font-size:12px; gap:12px; }
 .dashboardLanguages .donut-legend li { padding-bottom:10px; border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent); }
 .dashboardLanguageNote { margin:12px 0 0; text-align:center; font-size:10px; color:var(--muted); }
+@media(max-width:520px) { .dashboardActivity .chart-axis { font-size:18px; } }
 @media(max-width:1200px) { .dashboardStats { grid-template-columns:repeat(2,minmax(0,1fr)); } .dashboardStat { min-height:185px; } .dashboardCharts { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); } .dashboardActivity,.dashboardLanguages { padding:22px; } }
 @media(max-width:850px) { .dashboardCharts { grid-template-columns:1fr; } .dashboardLanguages .donut-wrap { grid-template-columns:1fr 1fr; align-items:center; } .dashboardLanguages .donut { width:200px; } }
 @media(max-width:520px) { .dashboardStats { gap:10px; } .dashboardStat { padding:18px; border-radius:22px; min-height:210px; } .dashboardStat p { font-size:11px; min-height:32px; margin-bottom:7px; } .dashboardStat strong { font-size:48px; } .dashboardIcon { width:36px; height:36px; margin-bottom:14px; } .dashboardStat>div>span { font-size:10px; } .dashboardActivity,.dashboardLanguages { padding:20px 16px; border-radius:24px; } .dashboardChartTitle h3 { font-size:22px; } .dashboardLanguages .donut-wrap { grid-template-columns:1fr; } .dashboardActivity .chart { min-height:190px; } .dashboardChartNote { font-size:10px; } }
