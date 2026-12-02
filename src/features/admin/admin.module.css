@@ -6,6 +6,8 @@
 .dashboardStat { --dashboard-accent:var(--link-ink); --dashboard-soft:var(--brand-soft); display:flex; align-items:flex-start; gap:16px; padding:24px; border-radius:22px; background:linear-gradient(135deg,color-mix(in srgb,var(--dashboard-soft) 65%,var(--surface)),var(--surface)); border:1px solid color-mix(in srgb,var(--dashboard-accent) 18%,var(--line)); }
 .dashboardStat[data-tone=oliva] { --dashboard-accent:var(--success-text); --dashboard-soft:var(--green-soft); }
 .dashboardStat[data-tone=mostaza] { --dashboard-accent:var(--sun-strong); --dashboard-soft:var(--sun-soft); }
+:global([data-theme='dark']) .dashboardStat[data-tone=mostaza] { --dashboard-accent:var(--sun); }
+:global([data-theme='dark']) .dashboardDistribution i[data-class='2'],:global([data-theme='dark']) .dashboardBar>span[data-class='2'] { background:var(--sun); }
 .dashboardIcon { display:grid; place-items:center; width:46px; height:46px; border-radius:15px; background:var(--dashboard-soft); color:var(--dashboard-accent); flex-shrink:0; }
 .dashboardStat>div { min-width:0; }
 .dashboardStat p { margin:0 0 9px; font-size:12px; font-weight:750; }
