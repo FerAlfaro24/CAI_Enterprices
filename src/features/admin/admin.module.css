@@ -9,6 +9,8 @@
 .dashboardStat { --dashboard-accent:var(--link-ink); --dashboard-soft:var(--brand-soft); position:relative; overflow:hidden; min-width:0; padding:26px; min-height:206px; border-radius:26px; background:linear-gradient(135deg,var(--dashboard-soft),var(--surface)); border:1px solid color-mix(in srgb,var(--dashboard-accent) 20%,var(--line)); box-shadow:var(--shadow-1); }
 .dashboardStat::after { content:''; position:absolute; pointer-events:none; width:130px; height:130px; border:22px solid var(--dashboard-accent); border-radius:50%; right:-69px; bottom:-66px; opacity:.07; }
 .dashboardStat[data-tone=oliva] { --dashboard-accent:var(--success-text); --dashboard-soft:var(--green-soft); }
+.dashboardStat { display:block; color:var(--ink); text-decoration:none; }
+.dashboardStat:hover { border-color:var(--dashboard-accent); }
 .dashboardStat[data-tone=mostaza] { --dashboard-accent:var(--dashboard-gold); --dashboard-soft:var(--sun-soft); }
 .dashboardStat[data-tone=ciruela] { --dashboard-accent:var(--violet-strong); --dashboard-soft:var(--lilac-soft); }
 :global([data-theme='dark']) .dashboardStat[data-tone=ciruela] { --dashboard-accent:#EDD0E0; }
