@@ -1,3 +1,4 @@
+import { reviewQueueCounts } from '../features/admin/reviewQueues'
 import { ThemeSelector } from '../components/ThemeSelector'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -39,9 +40,10 @@ export function AdminLayout() {
   const { pathname } = useLocation()
   const [previousPath,setPreviousPath]=useState(pathname)
   if(previousPath!==pathname){setPreviousPath(pathname);dismissNotice();setMessage('')}
+  const queues=reviewQueueCounts(connection.posts,connection.learningPending)
   const pending = {
     badges:connection.badgeCounts.pending,
-    requests: countByStatus(state.requests, requestStatuses).pendiente+state.posts.filter(post=>post.status==='pendiente').length+connection.learningPending,
+    requests: countByStatus(state.requests, requestStatuses).pendiente+queues.publications+queues.achievements,
     posts: countByStatus(state.posts, postStatuses).pendiente,
   }
   const pageTitle = titles[pathname.replace(/\/$/, '')] ?? (pathname==='/admin/crear-publicacion'?'Crear contenido':'Administración')

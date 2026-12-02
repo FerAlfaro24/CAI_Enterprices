@@ -1,3 +1,4 @@
+import { reviewQueueCounts } from '../features/admin/reviewQueues'
 import { Link } from 'react-router'
 import { ArrowUpRight, CheckCircle2, GraduationCap, Image, Inbox, Megaphone, ShieldCheck, Sparkles } from 'lucide-react'
 import { useAdmin } from '../features/admin/state'
@@ -6,10 +7,11 @@ import s from '../features/admin/admin.module.css'
 export function AdminPage() {
  const {connection}=useAdmin()
  if(!connection)return null
+ const counts=reviewQueueCounts(connection.posts,connection.learningPending)
  const queues=[
   {label:'Ingresos',count:connection.requests.filter(item=>item.status==='pendiente').length,to:'/admin/revisiones?tipo=ingresos',icon:GraduationCap,description:'Comprueba la inscripción y aprueba el acceso.'},
-  {label:'Publicaciones',count:connection.posts.filter(item=>!item.institutional&&item.status==='pendiente').length,to:'/admin/revisiones?tipo=publicaciones',icon:Inbox,description:'Revisa las historias que quieren compartir.'},
-  {label:'Logros',count:connection.learningPending,to:'/admin/revisiones?tipo=logros',icon:Sparkles,description:'Valida el aprendizaje y su opción de compartir.'},
+  {label:'Publicaciones',count:counts.publications,to:'/admin/revisiones?tipo=publicaciones',icon:Inbox,description:'Revisa las historias que quieren compartir.'},
+  {label:'Logros',count:counts.achievements,to:'/admin/revisiones?tipo=logros',icon:Sparkles,description:'Valida el aprendizaje y su opción de compartir.'},
  ]
  const total=queues.reduce((sum,item)=>sum+item.count,0)
  return <>

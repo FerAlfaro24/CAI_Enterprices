@@ -1,3 +1,4 @@
+import { isAchievementPost } from '../features/admin/reviewQueues'
 import { normalizeSearch } from '../features/admin/search'
 import { Navigate,Link } from 'react-router'
 import { useState } from 'react'
@@ -15,7 +16,7 @@ const statusFilters: { value: PostStatus; label: string }[] = [
   { value: 'retirada', label: 'Eliminadas de la comunidad' },
 ]
 
-export function AdminPostsPage({studentOnly=false}:{studentOnly?:boolean}) {
+export function AdminPostsPage({studentOnly=false,reviewKind}:{studentOnly?:boolean;reviewKind?:'publications'|'achievements'}) {
   const { state, connection } = useAdmin()
   const [params]=useSearchParams()
   const [origin,setOrigin]=useState<'all'|'student'|'cai'>('all')
@@ -25,9 +26,14 @@ export function AdminPostsPage({studentOnly=false}:{studentOnly?:boolean}) {
   const [type, setType] = useState<PostType | 'todas'>('todas')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const feedPosts=state.posts.filter(post=>connection?.posts.find(raw=>raw.id===post.id)?.feedVisible!==false&&(!studentOnly||!connection?.posts.find(raw=>raw.id===post.id)?.institutional))
-  const counts = countByStatus(feedPosts, postStatuses)
-  const visible = feedPosts.filter((p) => (origin==='all'||Boolean(connection?.posts.find(raw=>raw.id===p.id)?.institutional)===(origin==='cai')) && p.status === status && (type === 'todas' || p.type === type) && normalizeSearch(`${p.title} ${p.author} ${p.program} ${p.id} ${p.body}`).includes(normalizeSearch(query)))
-  const flagged = state.posts.filter((p) => p.status === 'pendiente' && (connection || p.checks)).length
+  const queuePosts=feedPosts.filter(post=>{
+    const raw=connection?.posts.find(item=>item.id===post.id)
+    if(!reviewKind||!raw)return true
+    return reviewKind==='publications'?!isAchievementPost(raw):isAchievementPost(raw)&&raw.learningId===undefined
+  })
+  const counts = countByStatus(queuePosts, postStatuses)
+  const visible = queuePosts.filter((p) => (origin==='all'||Boolean(connection?.posts.find(raw=>raw.id===p.id)?.institutional)===(origin==='cai')) && p.status === status && (type === 'todas' || p.type === type) && normalizeSearch(`${p.title} ${p.author} ${p.program} ${p.id} ${p.body}`).includes(normalizeSearch(query)))
+  const flagged = queuePosts.filter((p) => p.status === 'pendiente' && (connection || p.checks)).length
 
   if(official)return <Navigate to="/admin/crear-publicacion" replace/>
   return (
@@ -61,14 +67,14 @@ export function AdminPostsPage({studentOnly=false}:{studentOnly?:boolean}) {
             </button>
           ))}
         </div>
-        <div className={s.chips} role="group" aria-label="Filtrar por tipo">
+        {!reviewKind&&<div className={s.chips} role="group" aria-label="Filtrar por tipo">
           <button type="button" className={s.chip} aria-pressed={type === 'todas'} onClick={() => setType('todas')}>Todos los tipos</button>
           {(Object.keys(postTypes) as PostType[]).filter(key => !connection || ['logro', 'experiencia'].includes(key)).map((key) => (
             <button key={key} type="button" className={s.chip} aria-pressed={type === key} onClick={() => setType(key)}>
               {postTypes[key].label}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       <label className={s.listSearch}>Buscar publicación<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Título, alumno, programa o texto" /></label>

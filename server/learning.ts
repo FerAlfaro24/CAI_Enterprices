@@ -38,6 +38,8 @@ function field(value: unknown, max: number) {
         throw new HttpError(400, 'Revisa el texto del logro y su longitud.');
     return value.trim();
 }
+// Una validación privada y una publicación solicitada son decisiones distintas.
+const pendingReview = "((a.publication_id IS NULL AND a.review='pending') OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente'))";
 export function learningRepository(db: Database) {
     let processing = 0;
     const row = (id: number) => { const value = db.prepare('SELECT * FROM learning_achievements WHERE id=?').get(id) as Row | undefined; if (!value)
@@ -60,7 +62,7 @@ export function learningRepository(db: Database) {
     const audit = (id: number, action: string, actor: string, reason: string | null = null) => db.prepare('INSERT INTO learning_audit(achievement_id,action,actor,reason,created_at) VALUES (?,?,?,?,?)').run(id, action, actor, reason, at());
     const page = (rows: Row[]): LearningPage => ({ items: rows.slice(0, 20).map(view), nextCursor: rows.length > 20 ? rows[19]!.id : null });
     return {
-        pendingCount() { return Number(db.prepare("SELECT COUNT(*) AS n FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE a.review='pending' AND r.status='aprobada' AND s.status='activo' AND (a.publication_id IS NULL OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente'))").get()!.n) },
+        pendingCount() { return Number(db.prepare(`SELECT COUNT(*) AS n FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE r.status='aprobada' AND s.status='activo' AND ${pendingReview}`).get()!.n) },
         mine(user: StudentUser, before = 0) { const owner = active(user); return page(db.prepare('SELECT * FROM learning_achievements WHERE student_id=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21').all(owner.id, before, before) as Row[]); },
         browse(user: StudentUser, query: LearningCollectionQuery, before = 0): LearningCollectionPage { const owner = active(user); const {ids,...metadata} = queryLearningCollection(db,owner.id,query,before); return {...metadata,items:ids.map(id=>view(row(id)))}; },
         async save(user: StudentUser, id: number | null, value: unknown, key: string, session: () => boolean) {
@@ -220,13 +222,13 @@ export function learningRepository(db: Database) {
             return transaction(db, () => { const current = own(user, id); if (current.revision !== revision)
                 throw new HttpError(409, 'El logro cambió.'); db.prepare("UPDATE learning_achievements SET review='none',publication_id=NULL,revision=revision+1 WHERE id=?").run(id); audit(id, 'review_withdrawn', user.id); return view(row(id)); });
         },
-        reviews(before = 0) { const values = db.prepare("SELECT a.* FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE a.review='pending' AND r.status='aprobada' AND s.status='activo' AND (a.publication_id IS NULL OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente')) AND (?=0 OR a.id<?) ORDER BY a.id DESC LIMIT 21").all(before, before) as Row[]; return { items: values.slice(0, 20).map(item => { const profile = JSON.parse(String(db.prepare('SELECT payload FROM requests WHERE id=?').get(item.student_id)!.payload)) as Submission; return { ...view(item), studentName: profile.firstName + ' ' + profile.lastName, studentId: `CAI-${String(item.student_id).padStart(4, '0')}` } satisfies LearningReview; }), nextCursor: values.length > 20 ? values[19]!.id : null }; },
+        reviews(before = 0) { const values = db.prepare(`SELECT a.* FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE r.status='aprobada' AND s.status='activo' AND ${pendingReview} AND (?=0 OR a.id<?) ORDER BY a.id DESC LIMIT 21`).all(before, before) as Row[]; return { items: values.slice(0, 20).map(item => { const profile = JSON.parse(String(db.prepare('SELECT payload FROM requests WHERE id=?').get(item.student_id)!.payload)) as Submission; return { ...view(item), studentName: profile.firstName + ' ' + profile.lastName, studentId: `CAI-${String(item.student_id).padStart(4, '0')}` } satisfies LearningReview; }), nextCursor: values.length > 20 ? values[19]!.id : null }; },
         decide(id: number, value: unknown, admin: number) {
             const data = record(value), revision = revisionOf(data.revision), reason = field(data.reason, 280);
             if (Object.keys(data).some(k => !['revision', 'decision', 'reason', 'confirmed'].includes(k)) || !['approve', 'reject'].includes(String(data.decision)) || data.confirmed !== true || reason.length < 8)
                 throw new HttpError(400, 'Elige una decisión, escribe un motivo y confirma la revisión.');
             const item = row(id);
-            if (item.revision !== revision || item.review !== 'pending')
+            if (item.revision !== revision || !db.prepare(`SELECT 1 FROM learning_achievements a WHERE a.id=? AND ${pendingReview}`).get(id))
                 throw new HttpError(409, 'Esta revisión cambió. Actualiza antes de decidir.');
             const account = db.prepare("SELECT 1 FROM requests r JOIN students s ON s.request_id=r.id WHERE r.id=? AND r.status='aprobada' AND s.status='activo'").get(item.student_id);
             if (!account)

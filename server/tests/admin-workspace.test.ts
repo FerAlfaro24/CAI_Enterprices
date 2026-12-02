@@ -1,3 +1,4 @@
+import { reviewQueueCounts } from '../../src/features/admin/reviewQueues.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {once} from 'node:events'
@@ -8,7 +9,7 @@ import {createApplication} from '../app.ts'
 import {accessRepository} from '../access-repository.ts'
 import {validateSubmission} from '../validation.ts'
 import {hashPassword} from '../auth.ts'
-import type {LearningAchievement,LocalStudent} from '../contracts.ts'
+import type {LearningAchievement,LocalStudent,LearningReview,ReviewPost} from '../contracts.ts'
 
 test('Coordinación esencial: contadores separados y estado efectivo de acceso',async t=>{
  const root=resolve('.local/tests');await mkdir(root,{recursive:true});const dir=await mkdtemp(join(root,'admin-workspace-')),app=createApplication(join(dir,'fixture.sqlite'))
@@ -32,6 +33,33 @@ test('Coordinación esencial: contadores separados y estado efectivo de acceso',
   assert.equal((await call('/achievements/'+review.id+'/review','POST',{revision:review.revision,decision:'approve',reason:'Aprendizaje revisado en privado',confirmed:true})).status,200)
   const count=await(await call('/badge-counts')).json() as {learningPending:number;legacyPending:number};assert.equal(count.learningPending,0);assert.equal(count.legacyPending,1)
   assert.equal(app.db.prepare('SELECT count(*) AS n FROM publications WHERE author_id=?').get(student)!.n,0)
+ })
+ let sharedValidated:LearningReview
+ await t.test('las bandejas separan historias y logros sin duplicar los compartidos',async()=>{
+  for(const category of ['experience','achievement'])assert.equal((await call('/student/posts','POST',{category,title:'Historia '+category,body:'Contenido ficticio compartido para comprobar la bandeja.'},'student')).status,201)
+  const mine=(await(await call('/student/achievements','GET',undefined,'student')).json() as {items:LearningAchievement[]}).items
+  const validated=mine.find(value=>value.id===item.id)!
+  assert.equal((await call('/student/achievements/'+validated.id+'/submit','POST',{revision:validated.revision,share:true,confirmed:true},'student')).status,200)
+  for(const share of [true,false]){
+   const saved=await call('/student/achievements','POST',{category:'music',title:share?'Canción compartida':'Canción privada',practice:'Practiqué vocabulario en una canción.',expression:'',example:'',state:'completed',images:[]},'student')
+   assert.equal(saved.status,201);const current=(await saved.json() as {item:LearningAchievement}).item
+   assert.equal((await call('/student/achievements/'+current.id+'/submit','POST',{revision:current.revision,share,confirmed:true},'student')).status,200)
+  }
+  const reviews=(await(await call('/achievements/reviews')).json() as {items:LearningReview[]}).items
+  assert.equal(reviews.length,3);sharedValidated=reviews.find(value=>value.id===item.id)!;assert.equal(sharedValidated.review,'approved');assert.equal(sharedValidated.publication?.status,'pendiente')
+  const counts=(await(await call('/badge-counts')).json() as {learningPending:number}).learningPending;assert.equal(counts,3)
+  const posts=(await(await call('/posts')).json() as {posts:ReviewPost[]}).posts
+  assert.deepEqual(reviewQueueCounts(posts,counts),{publications:1,achievements:4})
+  assert.deepEqual(reviewQueueCounts([...posts,{...posts[0]!,institutional:true}],counts),{publications:1,achievements:4})
+ })
+ await t.test('un logro validado puede aprobar su publicación sin perder la validación',async()=>{
+  const previous=sharedValidated.validatedAt
+  const response=await call('/achievements/'+sharedValidated.id+'/review','POST',{revision:sharedValidated.revision,decision:'approve',reason:'Publicación del logro comprobada',confirmed:true});assert.equal(response.status,200)
+  const result=(await response.json() as {item:LearningAchievement}).item
+  assert.equal(result.publication?.status,'publicada');assert.equal(result.validatedAt,previous)
+  assert.equal((await call('/achievements/'+sharedValidated.id+'/review','POST',{revision:sharedValidated.revision,decision:'approve',reason:'Revisión repetida fuera de fecha',confirmed:true})).status,409)
+  const counts=(await(await call('/badge-counts')).json() as {learningPending:number}).learningPending,posts=(await(await call('/posts')).json() as {posts:ReviewPost[]}).posts
+  assert.equal(counts,2);assert.deepEqual(reviewQueueCounts(posts,counts),{publications:1,achievements:3})
  })
  await t.test('los contadores y expedientes requieren administración',async()=>{for(const path of ['/badge-counts','/students']){assert.equal((await call(path,'GET',undefined,'student')).status,401);assert.equal((await call(path,'GET',undefined,'anonymous')).status,401)}})
  await t.test('la ficha identifica moderación sin alterar el estado manual de inscripción',async()=>{

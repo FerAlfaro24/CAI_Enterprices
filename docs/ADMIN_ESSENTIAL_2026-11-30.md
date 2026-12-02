@@ -40,3 +40,15 @@ Ajustados: `src/app/router.tsx`, `src/layouts/AdminLayout.tsx`, `src/features/ad
 - No se probó de nuevo Gmail/OAuth real, pagos, dispositivos físicos ni administración de cuentas reales. Todo contenido y medidas de QA permanecen exclusivamente en la fixture local. Comunidad de alumnos, datos reales y permisos existentes conservados.
 
 Publicación posterior al último commit y comprobación pública se registran en el PR y evidencia privada ignorada, sin segundo despliegue documental. No repetir cargas de material, siembras, migraciones o configuración institucional por esta entrega.
+
+## Corrección de bandejas y álbum · 2 de diciembre de 2026
+
+Rama `fix/cai-bandejas-logros-album-2026-12-02`, desde53a1710, destino piloto ops. Sin migración ni cambios de datos reales/esquema27.
+
+Publicaciones muestra historias normales. Logros reúne aprendizajes personales (privados o enviados para compartir), incluidos los ya validados cuya publicación sigue pendiente, y los otros logros/insignias compartidos anteriores. Estos últimos mantienen sus acciones de revisión de publicaciones. Una clasificación común alimenta Inicio, pestañas y contador lateral; los aprendizajes vinculados no se suman dos veces.
+
+La consulta y decisión de Logros consideran el estado pendiente de la publicación además de la validación privada: publicar después de validar ya no desaparece de la bandeja ni exige perder la validación. Se conserva el control de revisión, autorización activa y privacidad. En Fotos y álbumes se retira el enlace superior duplicado; permanece Crear álbum junto a Subir una foto, que abre el publicador existente.
+
+Archivos: `server/learning.ts`, `server/tests/admin-workspace.test.ts`, nuevo `src/features/admin/reviewQueues.ts`, `src/features/admin/components/LearningReviews.tsx`, `src/layouts/AdminLayout.tsx` y páginas AdminPage/AdminReviewsPage/AdminPostsPage/AdminContentPage; este informe y notas de continuidad.
+
+Pruebas:25 comprobaciones de admin-workspace/learning correctas, incluidas nuevas regresiones de reparto, conteo único y publicación de logro previamente validado con protección contra revisión repetida. Lint, typecheck/build y diff correctos. Brave aislado con base nueva ficticia: una historia solo en Publicaciones, tres aprendizajes y un logro anterior solo en Logros; contador4 que pasa a3 al publicar el ya validado. Un único Crear álbum abre el formulario existente. Móvil375 claro/oscuro sin desbordamiento y logro privado visible. Sin modificar producción, cuentas reales ni fotos. No se repitieron Gmail/OAuth, la batería histórica completa ni dispositivos físicos. Publicación y comprobación pública posteriores se registran en el PR/evidencia ignorada.
