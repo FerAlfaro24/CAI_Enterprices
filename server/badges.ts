@@ -49,6 +49,8 @@ export function badgesRepository(db:Database){
  const counts=()=>{const result={pending:0,approved:0,rejected:0,withdrawn:0};for(const row of db.prepare('SELECT status,COUNT(*) AS n FROM badge_requests GROUP BY status').all())result[row.status as keyof typeof result]=Number(row.n);return result}
  return {
   counts,
+  /** Importaciones controladas: el llamador mantiene la transacción completa. No es una ruta HTTP. */
+  synchronizeAutomatic(user:StudentUser){return automatic(active(user))},
   snapshot(user:StudentUser):BadgeSnapshot{return transaction(db,()=>{const id=active(user),progress=automatic(id);return {pendingBadgeIds:db.prepare("SELECT badge_id FROM badge_requests WHERE student_id=? AND status='pending'").all(id).map(row=>String(row.badge_id)),catalog:badgeDefinitions.map(badge=>({...badge,progress:progress.find(p=>p.id===badge.id)?.progress??0,target:progress.find(p=>p.id===badge.id)?.target??1})),grants:(db.prepare('SELECT * FROM badge_grants WHERE student_id=? ORDER BY id DESC').all(id) as GrantRow[]).map(ownGrant),requests:mine(id)}})},
   mine(user:StudentUser,before=0){return mine(active(user),before)},
   requestDetail(user:StudentUser,id:string){const row=request(id);if(row.student_id!==active(user))throw new HttpError(404,'No se encontró la insignia o solicitud.');return {request:ownRequest(row),history:history('request_id',row.id)}},

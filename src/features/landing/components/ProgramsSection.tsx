@@ -1,3 +1,4 @@
+import { LearningArtwork } from '../../community/achievements/LearningArtwork'
 import { audiences, programs } from '../data/content'
 import { caiLife } from '../data/photos'
 import s from '../landing.module.css'
@@ -27,11 +28,11 @@ export function AudienceSection() {
     <section className={s.feature} aria-labelledby="audience-title">
       <div className={cx(s.container, s.feature__grid)}>
         <div className={s.feature__text} data-reveal>
-          <span className={s.eyebrow}>Para cada etapa</span>
-          <h2 id="audience-title">De la primaria a la oficina: inglés para cada etapa</h2>
-          <p>Aprender jugando, prepararse para el futuro académico o dar el siguiente paso profesional. La propuesta de CAI contempla una ruta para cada etapa y cada objetivo.</p>
-          <ContentNote>Públicos y modalidades de muestra, pendientes de validación con CAI.</ContentNote>
-          <ButtonLink href="#programas">Ver programas</ButtonLink>
+          <span className={s.eyebrow}>A tu manera</span>
+          <h2 id="audience-title">Encuentra lo que te mueve a aprender.</h2>
+          <p>Una actividad diaria, una historia que te gustó o una conversación con tus compañeros. Hay muchas formas de seguir cerca del inglés.</p>
+          <ContentNote>Tus logros pueden permanecer privados. Tú decides cuáles compartir.</ContentNote>
+          <ButtonLink href="#programas">Descubre ideas</ButtonLink>
         </div>
         <ul className={s.audiences} data-reveal>
           {audiences.map(({ icon, title, range, text }) => (
@@ -53,9 +54,9 @@ export function TrialClassSection() {
     <section className={s.cta} aria-labelledby="trial-title">
       <div className={s.container}><div className={s.cta__panel} data-reveal>
         <h2 id="trial-title">¿Listo para empezar a hablar inglés?</h2>
-        <p>Conoce la propuesta de una primera clase y un examen de ubicación para encontrar tu punto de partida.</p>
-        <ButtonLink href="#contacto" variant="white" large>Explora tu clase muestra <Icon name="arrow" size={18} /></ButtonLink>
-        <ContentNote light>Disponibilidad y gratuidad por confirmar. El formulario es una demostración y no reserva una clase.</ContentNote>
+        <p>Pregunta a coordinación por las opciones de CAI y encuentra tu siguiente paso.</p>
+        <ButtonLink href="#contacto" variant="white" large>Pedir información <Icon name="arrow" size={18} /></ButtonLink>
+        <ContentNote light>Cursos, horarios y condiciones se confirman directamente con CAI. No se reservan clases ni se reciben pagos desde aquí.</ContentNote>
       </div></div>
     </section>
   )
@@ -65,20 +66,19 @@ export function ProgramsSection() {
   return (
     <section className={s.programs} id="programas" aria-labelledby="programs-title">
       <div className={s.container}>
-        <h2 className={cx(s['section-title'], s['section-title--left'])} id="programs-title" data-reveal>Nuestros programas</h2>
-        <p className={s.lead}>Encuentra una propuesta para ti, para tu familia o para tu equipo.</p>
-        <ContentNote>Catálogo de muestra. Edades, niveles y oferta definitiva pendientes de validación.</ContentNote>
-        <CardCarousel label="Programas propuestos" kind="programs">
-          {programs.map(({ id, title, audience, icon, text, details }) => (
-            <article className={cx(s['p-card'], id === 'general' && s['p-card--featured'])} key={id} data-reveal>
-              <div className={s['p-card__top']}>
-                <span className={s['p-card__icon']}><Icon name={icon} /></span>
-                <span className={s['p-card__audience']}>{audience}</span>
-              </div>
-              <h3>{title}</h3>
+        <h2 className={cx(s['section-title'], s['section-title--left'])} id="programs-title" data-reveal>Tu próxima idea para practicar</h2>
+        <p className={s.lead}>Elige algo que disfrutes y conviértelo en un aprendizaje.</p>
+        <ContentNote>Estas son las tres rutas disponibles en Logros dentro de la comunidad.</ContentNote>
+        <CardCarousel label="Ideas para practicar inglés" kind="programs">
+          {programs.map(({ id, title, audience, text, details }) => (
+            <article className={cx(s['p-card'], s[`route-${id}`])} key={id} data-reveal>
+              <div className={s.routeArt}><LearningArtwork category={id === 'reading' ? 'reading' : id === 'music' ? 'music' : 'screen'} /></div>
+              <span className={s.routeEyebrow}>{title}</span>
+              <h3>{id === 'reading' ? 'Lectura' : id === 'music' ? 'Música' : 'Cine y series'}</h3>
+              <span className={s['sr-only']}>{audience}</span>
               <p>{text}</p>
               <ul>{details.map((detail) => <li key={detail}><Icon name="check" size={16} />{detail}</li>)}</ul>
-              <a href="#contacto" className={s['p-card__link']}>Pedir información<span className={s['sr-only']}> sobre {title}</span> <Icon name="arrow" size={16} /></a>
+              <ButtonLink href="/community" variant="light">Ir a la comunidad <Icon name="arrow" size={16} /></ButtonLink>
             </article>
           ))}
         </CardCarousel>

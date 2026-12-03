@@ -522,7 +522,7 @@
 
 /* Superficie propia de CAI: ilustración vectorial original, estática y decorativa. */
 .community { position:relative; isolation:isolate; }
-.community::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--primary); opacity:.045; mask-image:url('./assets/learning-pattern.svg'); mask-size:400px 400px; }
+.community::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--pattern-ink); opacity:var(--pattern-opacity); mask-image:var(--learning-pattern); mask-size:440px 440px; }
 .topbar { background:var(--paper); }
 .showcaseLabel { font-size:11px; }
 .demoNoticeRow { border:1px solid var(--line); border-radius:16px; background:var(--paper); }
@@ -672,3 +672,23 @@
 .photoViewer { margin:auto; font:inherit; }
 .photoViewerHeading h2 { font-weight:750; }
 .photoViewerHeading .iconButton { width:44px; height:44px; }
+
+/* Navegación v2: marca legible en ambos temas y cinco apartados. */
+.brandMark { background: var(--brand-strong); color: var(--on-strong); }
+.avatar { position: relative; overflow: hidden; }
+.avatar:not(.institutionAvatar) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.communityFooter { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
+.communityFooter a { color: var(--primary); }
+.communityFooter > span:first-child { color: var(--text); }
+.sectionNav { gap: clamp(4px,1vw,20px); }
+.community h1, .community h2, .community h3 { font-family: var(--font-display); }
+@media(max-width:700px) { .sectionNav { justify-content: space-between; gap: 4px; overflow-x: auto; }.sectionNav button { flex-shrink: 0; font-size: 12px; padding-inline: 10px; } }
+
+@media(max-width:700px) {
+ .connectedHeader .sectionNav { display:flex; flex-wrap:nowrap; justify-content:space-between; gap:2px; width:100%; overflow-x:auto; }
+ .connectedHeader .sectionNav button { flex-shrink:0; font-size:12px; padding:8px 5px; min-height:44px; white-space:nowrap; }
+}
+
+/* Canela: textura compartida y superficies de escritura reconocibles. */
+.community :is(input:not([type]),input[type='text'],input[type='email'],input[type='password'],input[type='search'],input[type='number'],input[type='tel'],input[type='date'],select,textarea) { background: var(--field); border-color: var(--control-border); color: var(--app-ink); }
+.community input:-webkit-autofill,.community input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px var(--field) inset; -webkit-text-fill-color: var(--app-ink); caret-color: var(--app-ink); }

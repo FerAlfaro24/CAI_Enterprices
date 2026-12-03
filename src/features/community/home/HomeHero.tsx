@@ -1,5 +1,5 @@
 import { useReducedMotionPreference } from '../useReducedMotionPreference'
-import { ConnectedHomeHero } from './ConnectedHomeHero'
+import { ConnectedHomeHero } from './NoticeHomeHero'
 import { useEffect, useId, useState } from 'react'
 import { m } from 'motion/react'
 import { useCommunity } from '../context'

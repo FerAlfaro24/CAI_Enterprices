@@ -30,7 +30,7 @@ test('Perfil propio: privacidad, concurrencia y persistencia', async t => {
     repo.decide(receipt.id, who === 'minor' ? 2 : 1, 'approve', admin)
     ids[who] = Number(receipt.id.slice(4))
     if (who === 'google') app.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('subject-fixture', `${who}@example.test`, ids[who]!, new Date().toISOString())
-    else app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(ids[who]!, encoded, new Date().toISOString())
+    app.db.prepare('INSERT INTO student_accounts VALUES (?,?,?)').run(ids[who]!, encoded, new Date().toISOString())
   }
   const cookies: Record<string, string> = {}
   const call = (path: string, method = 'GET', data?: unknown, actor = 'adult', headers: Record<string, string> = {}) => fetch(base + '/api/local' + path, { method, headers: { Origin: base, Cookie: cookies[actor] ?? '', ...(data === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers }, body: data === undefined ? undefined : JSON.stringify(data) })
@@ -52,7 +52,7 @@ test('Perfil propio: privacidad, concurrencia y persistencia', async t => {
     const value = await draft()
     assert.equal((await call('/student/profile', 'PATCH', value, 'adult', { Origin: 'https://other.example' })).status, 403)
     assert.equal((await call('/student/profile', 'PATCH', value, 'adult', { 'Content-Type': 'text/plain' })).status, 415)
-    assert.equal((await call('/student/profile', 'PATCH', { ...value, displayName: 'x'.repeat(17000) })).status, 413)
+    assert.equal((await call('/student/profile', 'PATCH', { ...value, displayName: 'x'.repeat(17000) })).status, 400)
   })
   await t.test('no permite elegir expediente ni cambiar datos protegidos; valida texto y color', async () => {
     const before = payload(), value = await draft()
@@ -60,10 +60,10 @@ test('Perfil propio: privacidad, concurrencia y persistencia', async t => {
     for (const invalid of [{ displayName: '' }, { displayName: 'x'.repeat(142) }, { displayName: 'Dos\nlíneas' }, { displayName: 'Invisible\u202ename' }, { displayName: null }, { avatarColor: 'url(x)' }, { avatarColor: '#abcd12;' }, { revision: 0 }]) assert.equal((await call('/student/profile', 'PATCH', { ...value, ...invalid })).status, 400)
     assert.deepEqual(payload(), before)
   })
-  await t.test('menores conservan abreviaturas sin recibir nacimiento/tutor ni cambiar visibilidad', async () => {
+  await t.test('menores pueden usar apodo sin recibir nacimiento/tutor ni cambiar el expediente', async () => {
     const before = payload('minor'), p = await profile('minor')
-    assert.deepEqual(p.nameOptions, ['Alumno F.', 'A. F.'])
-    assert.equal((await call('/student/profile', 'PATCH', { ...(await draft('minor')), displayName: 'Alumno Ficticio' }, 'minor')).status, 400)
+    assert.equal(p.nameOptions, null)
+    assert.equal((await call('/student/profile', 'PATCH', { ...(await draft('minor')), displayName: 'Luna lectora' }, 'minor')).status, 200)
     assert.equal((await call('/student/profile', 'PATCH', { ...(await draft('minor')), displayName: 'A. F.' }, 'minor')).status, 200)
     assert.deepEqual(payload('minor'), { ...before, displayName: 'A. F.' })
   })
@@ -99,7 +99,7 @@ test('Perfil propio: privacidad, concurrencia y persistencia', async t => {
   })
   await t.test('persiste tras reinicio con UUID, revisión y sin migración', async () => {
     const before = await profile(); await close(); app = createApplication(path); base = await listen()
-    assert.deepEqual(await profile(), before); assert.equal(app.db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n, 23)
+    assert.deepEqual(await profile(), before); assert.equal(app.db.prepare('SELECT MAX(version) AS n FROM migrations').get()!.n, 27)
   })
   await t.test('caducar sesión durante lectura del cuerpo impide editar', async () => {
     const before = payload(), value = JSON.stringify({ ...(await draft()), displayName: 'No guardar' }), received = once(app.server, 'request')

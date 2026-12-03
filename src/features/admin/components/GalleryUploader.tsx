@@ -14,7 +14,7 @@ function readImage(file: File) {
 
 export function GalleryUploader({groups,onSaved,onAccessLost}:{groups:CatalogGroup[];onSaved:()=>Promise<void>;onAccessLost:()=>void}){
   const id=useId(),form=useRef<HTMLFormElement>(null),objectUrl=useRef(''),writing=useRef(false),attempt=useRef({fingerprint:'',key:crypto.randomUUID()})
-  const [audience,setAudience]=useState<'group'|'community'>('group')
+  const [audience,setAudience]=useState<'group'|'community'>('community')
   const [program,setProgram]=useState(''),[group,setGroup]=useState(''),[confirmed,setConfirmed]=useState(false)
   const [preview,setPreview]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
   const active=groups.filter(group=>group.active&&group.name!=='Por asignar')
@@ -30,7 +30,7 @@ export function GalleryUploader({groups,onSaved,onAccessLost}:{groups:CatalogGro
       const fingerprint=JSON.stringify(draft)
       if(attempt.current.fingerprint!==fingerprint)attempt.current={fingerprint,key:crypto.randomUUID()}
       await galleryApi.upload(draft,attempt.current.key)
-      form.current?.reset();setProgram('');setGroup('');setAudience('group');setConfirmed(false);setPreview('');if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current=''
+      form.current?.reset();setProgram('');setGroup('');setAudience('community');setConfirmed(false);setPreview('');if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current=''
       attempt.current={fingerprint:'',key:crypto.randomUUID()};setNotice(audience==='community'?'Imagen guardada para todos los alumnos aprobados.':'Imagen guardada. Solo el programa y grupo elegido pueden verla.');await onSaved()
     }catch(error){if(error instanceof Error&&'status' in error&&error.status===401)onAccessLost();setError(error instanceof Error?error.message:'No pudimos guardar la imagen. El formulario conserva sus datos.')}
     finally{writing.current=false;setBusy(false)}

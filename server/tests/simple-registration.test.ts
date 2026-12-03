@@ -20,7 +20,7 @@ test('Registro por clase: menores sin tutor, matrícula automática y catálogo 
   const input=(className:string,email:string)=>({className,firstName:'Alumno',lastName:'Prueba',birthDate:'2016-01-01',email,displayName:'Alumno P.',avatarColor:'#1f56d6',visibility:'privado',message:'',acceptRules:true,acceptPrivacy:true})
   const ids:string[]=[]
   for(const [index,className] of schoolClasses.entries())await t.test(`alta y aprobación de ${className} sin grupo ni autorización`,async()=>{
-    const data=input(className,`class-${index}@example.test`),key=randomUUID()
+    const data={...input(className,`class-${index}@example.test`),acceptPrivacy:false},key=randomUUID()
     const response=await call('/requests','POST',data,'',key);assert.equal(response.status,201)
     const receipt=await response.json() as {id:string};ids.push(receipt.id);assert.match(receipt.id,/^CAI-\d{4,}$/)
     assert.deepEqual(await(await call('/requests','POST',data,'',key)).json(),receipt)
@@ -28,7 +28,7 @@ test('Registro por clase: menores sin tutor, matrícula automática y catálogo 
     const row=requests.requests.find(r=>r.id===receipt.id)!
     assert.equal(row.program,className);assert.equal(row.applicant.group,'');assert.equal(row.applicant.studentCode,receipt.id);assert.equal(row.guardianConsent,undefined)
     const saved=JSON.parse(String(app.db.prepare('SELECT payload FROM requests WHERE id=?').get(Number(receipt.id.slice(4)))!.payload))
-    assert.equal(saved.guardianConsent,false);assert.equal(saved.guardian,undefined)
+    assert.equal(saved.guardianConsent,false);assert.equal(saved.guardian,undefined);assert.equal(saved.acceptPrivacy,false)
     assert.equal((await call('/requests/'+receipt.id+'/approve','POST',{revision:row.revision},cookie)).status,200)
     assert.equal(app.db.prepare('SELECT count(*) AS n FROM consent_confirmations').get()!.n,0)
     const record=await(await call('/students/'+receipt.id+'/record','GET',undefined,cookie)).json() as {record:{revision:number;guardianRequired:boolean}}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import emblem from '../../../assets/cai/logo-cai-emblema.svg'
-import { navigation } from '../data/content'
+import { navigation, programs } from '../data/content'
 import s from '../landing.module.css'
 import { cx } from '../utils'
 import { Icon } from './ui'
@@ -102,21 +102,18 @@ export function LandingHeader() {
               if (!event.currentTarget.contains(event.relatedTarget)) setProgramsOpen(false)
             }}>
               <button ref={programsButton} className={s.dropdown__toggle} type="button" aria-expanded={programsOpen} aria-controls="landing-programs" onClick={() => setProgramsOpen(!programsOpen)}>
-                Programas <Icon name="chevron" size={12} />
+                Para practicar <Icon name="chevron" size={12} />
               </button>
               <div className={s.dropdown__menu} id="landing-programs">
-                <a href="#programas" onClick={onNavigate}>Inglés para niños</a>
-                <a href="#programas" onClick={onNavigate}>Inglés para adolescentes y adultos</a>
-                <a href="#programas" onClick={onNavigate}>Inglés empresarial</a>
-                <a href="#servicios" onClick={onNavigate}>Preparación de certificaciones</a>
+                {programs.map(program => <a key={program.id} href="#programas" onClick={onNavigate}>{program.title}</a>)}
               </div>
             </div>
-            {navigation.map(({ href, label }) => <a key={href} href={href} onClick={onNavigate}>{label}{href === '#plataforma' && <span className={s.pill}>Propuesta</span>}</a>)}
+            {navigation.map(({ href, label }) => <a key={href} href={href} onClick={onNavigate}>{label}</a>)}
             <a href="#faq" className={s['nav__mobile-only']} onClick={onNavigate}>Preguntas frecuentes</a>
             <Link to="/login" className={s['nav__mobile-only']} onClick={onNavigate}>Iniciar sesión / Registrarse</Link>
             <Link to="/registro" className={s['nav__mobile-only']} onClick={onNavigate}>Solicitar acceso</Link>
             <a href="#contacto" className={s['nav__mobile-only']} onClick={onNavigate}>Contacto</a>
-            <div className={s['nav__mobile-cta']}><a href="#contacto" className={cx(s.btn, s['btn--primary'], s['btn--lg'])} onClick={onNavigate}>Explora la clase muestra</a></div>
+            <div className={s['nav__mobile-cta']}><a href="#contacto" className={cx(s.btn, s['btn--primary'], s['btn--lg'])} onClick={onNavigate}>Pedir información</a></div>
           </nav>
           <div className={s.nav__actions}>
             <Link to="/login" className={cx(s.btn, s['btn--ghost'])} onClick={onNavigate}>Iniciar sesión / Registrarse</Link>

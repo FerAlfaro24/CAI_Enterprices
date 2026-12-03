@@ -7,6 +7,7 @@ const items = [
   { id: 'achievements', label: 'Logros' },
   { id: 'gallery', label: 'Galería' },
   { id: 'challenges', label: 'Retos' },
+  { id: 'space', label: 'Mi espacio' },
 ] as const
 
 export function CommunityNavigation() {

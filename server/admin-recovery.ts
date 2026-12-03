@@ -3,6 +3,7 @@ import { hashPassword } from './auth.ts'
 import { transaction, type Database } from './database.ts'
 import { HttpError } from './validation.ts'
 import { administrationAudit } from './administration.ts'
+import { adminPasswordHint, isValidAdminPassword } from '../shared/admin-password.ts'
 
 export type AdminRecoveryMail = { to: string; path: string; expiresAt: string }
 /** Adaptador privado de servidor. Nunca acepta un destino o URL proporcionado por el navegador. */
@@ -70,7 +71,7 @@ export function adminRecovery(db: Database, deliver?: AdminRecoveryDelivery) {
       }
     },
     async changePassword(token: unknown, password: unknown) {
-      if (typeof password !== 'string' || [...password].length<15 || password.trim().length<15 || password.length>128) throw new HttpError(400,'Elige una contraseña de 15 a 128 caracteres. Puedes usar una frase.')
+      if (!isValidAdminPassword(password)) throw new HttpError(400, adminPasswordHint)
       reset(token)
       const encoded=await hashPassword(password)
       return transaction(db,()=>{

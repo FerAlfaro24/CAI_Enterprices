@@ -1,0 +1,182 @@
+[
+  {
+    "name": "beatles",
+    "file": "beatles.webp",
+    "source": "musica/05-abbey-road-portada.jpg",
+    "sha256Original": "f3b847814b00b834efad5585c1d81b93174b7a3dfe5f9fea93515cad3b9f2fef",
+    "sha256Webp": "32c5edb8f6fbfd80daa98d4443aaa1d6a4fcd9e96e402f44b2826d2b4e30d4ee",
+    "width": 553,
+    "height": 555
+  },
+  {
+    "name": "blondie",
+    "file": "blondie.webp",
+    "source": "musica/06-blondie.jpg",
+    "sha256Original": "3c7dc5da8d8bb2e44a1cffa256fa6d2babd092de9d15828106cd91374cfb5f00",
+    "sha256Webp": "67cc9c076253351505afca83a6f713e7083fedc02650f81de8ead4ee791de097",
+    "width": 554,
+    "height": 554
+  },
+  {
+    "name": "bluestones",
+    "file": "bluestones.webp",
+    "source": "musica/03-the-blue-stones-black-holes.jpg",
+    "sha256Original": "f37a43601b5516240b50e3991dd29d0d9f0bb0b76a14477929805b4e32878975",
+    "sha256Webp": "3f384c14de26d013c703b468f4b693b2b05f8d57408177d8de4237f58354667a",
+    "width": 225,
+    "height": 225
+  },
+  {
+    "name": "shura",
+    "file": "shura.webp",
+    "source": "musica/09-shura.jpg",
+    "sha256Original": "1fe7e5eae7b993027e30aeef82a5288706c598d1cd45c216487c6043bf95c01f",
+    "sha256Webp": "228088d4f29ad2b80ae4da33eadcbd96fe0887b62e9531a29cff22caab83ed6b",
+    "width": 225,
+    "height": 225
+  },
+  {
+    "name": "gorillaz",
+    "file": "gorillaz.webp",
+    "source": "musica/11-gorillaz-humanz.jpg",
+    "sha256Original": "5d5c4e4c00a71115a8f253c9c652483c1d3f3dd407764d836bd9e38af5ebdaf8",
+    "sha256Webp": "4609ba82719769aa76c5dc95b22cc22e90cc66143c7ed76a6d9dec410a1adb85",
+    "width": 350,
+    "height": 350
+  },
+  {
+    "name": "wicked",
+    "file": "wicked.webp",
+    "source": "lecturas/01-wicked-novela.jpg",
+    "sha256Original": "e8b75af5ca42c719fff7291cd703e4ae42a0427a2fca4df1b111bfa9b70e2667",
+    "sha256Webp": "5813ad34e0b40004085fd2f99ed618be7cfa2bb4caa7b18b2eb99966dbdb2a65",
+    "width": 363,
+    "height": 550
+  },
+  {
+    "name": "orwell",
+    "file": "orwell.webp",
+    "source": "publicaciones-generales/04-1984.jpg",
+    "sha256Original": "ffd674e8bee496e7105df5f9f85a16b2cf43a5670b21c921ae73982fd6017c3d",
+    "sha256Webp": "8ca7ea5dc068e3002fe0925be707503c450251e6aaf5683cdd57182285ef6159",
+    "width": 434,
+    "height": 707
+  },
+  {
+    "name": "normal",
+    "file": "normal.webp",
+    "source": "publicaciones-generales/03-normal-people.jpg",
+    "sha256Original": "ea07592ffb473c3fa16589c5c01097aac253a926b2d7041b090e2eaa4d22df5b",
+    "sha256Webp": "0a47d33c9602c991438ef5a1c3b0c1cc197bc4796ccc8cb528e7036bd0b5b31a",
+    "width": 399,
+    "height": 501
+  },
+  {
+    "name": "verne",
+    "file": "verne.webp",
+    "source": "publicaciones-generales/06-jules-verne-four-novels.jpg",
+    "sha256Original": "bf84969ec2b0c19c0d618666ce7122d7deb5705068d545dbf3a1e28e22939a0a",
+    "sha256Webp": "547d3f07dea4a781920bc6422f626789dabfb0356f14f32a9de03a9f3955a76f",
+    "width": 358,
+    "height": 558
+  },
+  {
+    "name": "eden",
+    "file": "eden.webp",
+    "source": "publicaciones-generales/07-east-of-eden.jpg",
+    "sha256Original": "680d2d0c30f8932306f30931bc330c5050b8e05471e3b476b1d9ffc41d127d08",
+    "sha256Webp": "f3c1ec0ab17f0ad532c3d6cf1f8839e52034578791ad47a4fdde1ea174e8c6cd",
+    "width": 154,
+    "height": 250
+  },
+  {
+    "name": "children",
+    "file": "children.webp",
+    "source": "publicaciones-generales/08-children-of-time.jpg",
+    "sha256Original": "60539b26e3c44fb65f2b23b291f6d8b20494850a6f105f3911fb5d4f44f55184",
+    "sha256Webp": "6849a0f0f4afcea8ecbcf95285dda08363011e251d44c5c44208a8f89832bf5b",
+    "width": 450,
+    "height": 682
+  },
+  {
+    "name": "wonka",
+    "file": "wonka.webp",
+    "source": "cine/03-wonka.jpg",
+    "sha256Original": "f908273095fbd2754794dd2337742dd338d7cbd7c008d1ef10842f9569c38101",
+    "sha256Webp": "2d4563801f2f86cabea6694c50ad4a0317f34e7e981740f59d6ad788809e3e7a",
+    "width": 188,
+    "height": 268
+  },
+  {
+    "name": "harry",
+    "file": "harry.webp",
+    "source": "cine/02-harry-potter.jpg",
+    "sha256Original": "7dbc3fa98af8449f98995fae436ca80a6d4f62b36365eb3d227954dc23baf197",
+    "sha256Webp": "32d55f6e85d35f09755aef208d46656da8fa3f994ef3e63eb9052e4e16ad0dd4",
+    "width": 409,
+    "height": 488
+  },
+  {
+    "name": "aladdin",
+    "file": "aladdin.webp",
+    "source": "cine/04-aladdin.jpg",
+    "sha256Original": "4a33d3c606aaa0eec7c357c588dba005110201f3e47ad59198a723569300f1f1",
+    "sha256Webp": "937c2113342ee6a51d6a333f0db40a5c22631410e048f4e8a367d053c91c67dc",
+    "width": 455,
+    "height": 673
+  },
+  {
+    "name": "avatar",
+    "file": "avatar.webp",
+    "source": "cine/07-avatar.jpg",
+    "sha256Original": "fb1ee79fd1a12c2b5ce8c6e8349cbac31a09a7624be080f1291031f271a761bc",
+    "sha256Webp": "ec3967694014bfa10e64742c0a3f8db5f97b4618787dcc3d0026cfd02897e0f3",
+    "width": 491,
+    "height": 625
+  },
+  {
+    "name": "future",
+    "file": "future.webp",
+    "source": "cine/08-back-to-the-future.jpg",
+    "sha256Original": "f0d10b33da76bd1e9b5980a84088fe7bb04651e4c00754354db8d9a0d82b5bc7",
+    "sha256Webp": "4af412a904a983f02d1d17442bcf8d0768c846a44f6832d968eb07470b76710e",
+    "width": 491,
+    "height": 623
+  },
+  {
+    "name": "batman",
+    "file": "batman.webp",
+    "source": "cine/10-the-batman.jpg",
+    "sha256Original": "c8deee0e27322a7c338837d228306aadfe1fef851d7e0366d2aa1ab1969c2f62",
+    "sha256Webp": "af36825e48638f4a7b3b4f7e96e2d2fc022d62d1be16704ffb48b11040b205e9",
+    "width": 427,
+    "height": 718
+  },
+  {
+    "name": "tintin",
+    "file": "tintin.webp",
+    "source": "cine/11-the-adventures-of-tintin.jpg",
+    "sha256Original": "bfc58a3673b50a8c6c68a8f684ae4fe1c83f7d29d3e3f7e8111cb5ac6a0ea556",
+    "sha256Webp": "5f5713dc914826635fff65dfc05e79d267028cf64e3fec5d9d16e2c34af05771",
+    "width": 455,
+    "height": 673
+  },
+  {
+    "name": "turtles",
+    "file": "turtles.webp",
+    "source": "noticias-opiniones/01-tortugas-marinas.jpg",
+    "sha256Original": "daeab37735adaa4717c1f9d04a255f197b9595e81f4e619c052c098bf07969d5",
+    "sha256Webp": "f5b0631123d9a3c57b4c662f7f964866b72a733c5c9bcba1544b2c317c9c7606",
+    "width": 640,
+    "height": 359
+  },
+  {
+    "name": "flags",
+    "file": "flags.webp",
+    "source": "noticias-opiniones/02-concentracion-banderas-espana.jpg",
+    "sha256Original": "f4f1ecd45a553eda1ec50f6a443996d0f1eb94fd99120c63e7821191e65033de",
+    "sha256Webp": "76ee4e314c4fe43a4b55d9725287d3b7f59c8f96eb402148e7d63f2e57fb76ac",
+    "width": 678,
+    "height": 452
+  }
+]

@@ -14,7 +14,7 @@ export function PlaceholderPage({
   children,
 }: PlaceholderPageProps) {
   useEffect(() => {
-    document.title = `${title} · CAI · Prototipo`
+    document.title = `${title} · CAI`
   }, [title])
 
   return (
@@ -35,8 +35,7 @@ export function PlaceholderPage({
         {children}
       </div>
       <p className="text-sm text-slate-600">
-        Estructura provisional. El diseño y los contenidos definitivos están
-        pendientes de validación.
+        Comprueba la dirección o vuelve al inicio para encontrar lo que buscas.
       </p>
     </section>
   )

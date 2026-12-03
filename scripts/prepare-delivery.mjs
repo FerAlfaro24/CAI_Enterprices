@@ -50,13 +50,13 @@ async function main() {
   entries.push({ path: 'INSTALL.md', bytes: install.length, sha256: createHash('sha256').update(install).digest('hex') })
   const manifest = {
     format: 1, kind: 'connected-release-candidate', createdAt: new Date().toISOString(),
-    sourceCommit, branch, node: process.versions.node, schema: 23,
+    sourceCommit, branch, node: process.versions.node, schema: 24,
     publicRoot: 'dist', privateRuntime: ['server', 'shared', 'src', 'node_modules'],
     dependencies: 'Ejecutar npm ci --omit=dev en el servidor y su arquitectura; no copiar node_modules de Windows.',
     containsDatabase: false, containsCredentials: false, deployed: false, files: entries,
   }
   await writeFile(join(output, 'DELIVERY_MANIFEST.json'), JSON.stringify(manifest, null, 2) + '\n')
-  console.info(JSON.stringify({ package: relative(root, output).replaceAll('\\', '/'), sourceCommit, files: entries.length, schema: 23, deployed: false }))
+  console.info(JSON.stringify({ package: relative(root, output).replaceAll('\\', '/'), sourceCommit, files: entries.length, schema: 24, deployed: false }))
 }
 
 try { await main() } catch (error) { console.error(error instanceof Error ? error.message : 'No se pudo preparar el paquete.'); process.exitCode = 1 }

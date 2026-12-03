@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { ApiError, localApi } from '../../local-access/api'
 import { useAdmin } from '../state'
+import { adminPasswordHint, adminPasswordPolicy, isValidAdminPassword } from '../../../../shared/admin-password'
 import s from '../admin.module.css'
 
 export function AdminPasswordForm() {
@@ -14,7 +15,7 @@ export function AdminPasswordForm() {
     if (writing.current) return
     const values = new FormData(event.currentTarget)
     const previous = String(values.get('currentPassword')), password = String(values.get('password')), confirm = String(values.get('confirm'))
-    if ([...password].length < 15 || password.trim().length < 15 || password.length > 128) { setError('Elige una contraseña de 15 a 128 caracteres. Puedes usar una frase.'); form.current?.querySelector<HTMLInputElement>('[name=password]')?.focus(); return }
+    if (!isValidAdminPassword(password)) { setError(adminPasswordHint); form.current?.querySelector<HTMLInputElement>('[name=password]')?.focus(); return }
     if (password !== confirm) { setError('Las contraseñas no coinciden.'); form.current?.querySelector<HTMLInputElement>('[name=confirm]')?.focus(); return }
     if (previous === password) { setError('Elige una contraseña diferente de la actual.'); return }
     writing.current = true; setBusy(true); setError('')
@@ -36,12 +37,12 @@ export function AdminPasswordForm() {
   }
 
   return <section className={s.card} aria-labelledby={`${id}-title`}>
-    <div className={s['card-head']}><div><h2 id={`${id}-title`} className={s['card-title']}>Seguridad de mi cuenta</h2><p id={`${id}-help`} className={s['card-sub']}>Cambia solo tu contraseña. Se cerrarán todas las sesiones de esta cuenta, incluida esta. Usa una frase de 15 a 128 caracteres.</p></div></div>
+    <div className={s['card-head']}><div><h2 id={`${id}-title`} className={s['card-title']}>Seguridad de mi cuenta</h2><p id={`${id}-help`} className={s['card-sub']}>Cambia tu contraseña de CAI. {adminPasswordHint} Al guardarla se cerrarán todas tus sesiones, incluida esta.</p></div></div>
     <form ref={form} onSubmit={event => { void submit(event) }} aria-label="Cambiar mi contraseña administrativa" aria-describedby={`${id}-help`} aria-busy={busy}>
       <fieldset className={s['password-fields']} disabled={busy || connection.busy}>
         <label htmlFor={`${id}-current`}>Contraseña actual</label><input ref={current} id={`${id}-current`} name="currentPassword" type={show ? 'text' : 'password'} autoComplete="current-password" maxLength={128} required />
-        <label htmlFor={`${id}-password`}>Nueva contraseña administrativa</label><input id={`${id}-password`} name="password" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={15} maxLength={128} required />
-        <label htmlFor={`${id}-confirm`}>Confirma la nueva contraseña</label><input id={`${id}-confirm`} name="confirm" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={15} maxLength={128} required />
+        <label htmlFor={`${id}-password`}>Nueva contraseña administrativa</label><input id={`${id}-password`} name="password" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={adminPasswordPolicy.minLength} maxLength={adminPasswordPolicy.maxLength} required />
+        <label htmlFor={`${id}-confirm`}>Confirma la nueva contraseña</label><input id={`${id}-confirm`} name="confirm" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={adminPasswordPolicy.minLength} maxLength={adminPasswordPolicy.maxLength} required />
         <label className={s.confirm}><input type="checkbox" checked={show} onChange={event => setShow(event.target.checked)} aria-controls={`${id}-current ${id}-password ${id}-confirm`} />Mostrar contraseñas</label>
         <button className={`${s.btn} ${s['btn--primary']}`} type="submit">{busy ? 'Guardando…' : 'Guardar contraseña y cerrar mis sesiones'}</button>
       </fieldset>

@@ -1,3 +1,6 @@
+import type { Receipt } from '../../../server/contracts'
+import { RequestReceiptText } from '../local-access/RequestReceiptText'
+import { BirthDatePicker } from './BirthDatePicker'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode, type Ref } from 'react'
 import { Link } from 'react-router'
 import { isSchoolClass, schoolClasses } from '../../../shared/school-classes'
@@ -27,7 +30,6 @@ type Values = {
   visibility: 'privado' | 'comunidad'
   message: string
   acceptRules: boolean
-  acceptPrivacy: boolean
 }
 type FieldName = keyof Values
 type Errors = Partial<Record<FieldName, string>>
@@ -36,12 +38,12 @@ const initialValues: Values = {
   firstName: '', lastName: '', birthDate: '', email: '', password: '', confirm: '',
   program: '',
   nameStyle: 'short', avatarColor: avatarColors[0]!.id, visibility: 'privado',
-  message: '', acceptRules: false, acceptPrivacy: false,
+  message: '', acceptRules: false,
 }
 
 const steps = [
   { title: 'Datos del alumno', short: 'Alumno' },
-  { title: 'Perfil y privacidad', short: 'Perfil' },
+  { title: 'Tu presentación', short: 'Perfil' },
   { title: 'Revisar y enviar', short: 'Enviar' },
 ] as const
 
@@ -58,7 +60,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
   const [errors, setErrors] = useState<Errors>({})
   const [step, setStep] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
-  const [submitted, setSubmitted] = useState<AccessRequest | null>(null)
+  const [submitted, setSubmitted] = useState<(AccessRequest & Pick<Receipt, 'receiptEmail'>) | null>(null)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
   const submissionKey = useRef(crypto.randomUUID())
@@ -95,7 +97,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
       if (v.lastName.trim().length < 2) next.lastName = 'Escribe al menos un apellido.'
       if (age === null) next.birthDate = 'Indica la fecha de nacimiento.'
       else if (age < 5 || age > 99) next.birthDate = 'Revisa la fecha: la edad debe estar entre 5 y 99 años.'
-      if (!isEmail(v.email.trim())) next.email = 'Escribe un correo con formato válido, por ejemplo demo@example.test.'
+      if (!isEmail(v.email.trim())) next.email = 'Escribe un correo electrónico válido.'
       if (!local) {
         if (!isValidStudentPassword(v.password)) next.password = studentPasswordHint
         else if (v.confirm !== v.password) next.confirm = 'Las contraseñas no coinciden.'
@@ -104,7 +106,6 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
     }
     if (index === 2) {
       if (!v.acceptRules) next.acceptRules = 'Acepta las normas de la comunidad para enviar la solicitud.'
-      if (!v.acceptPrivacy) next.acceptPrivacy = 'Acepta el aviso de privacidad para enviar la solicitud.'
     }
     return next
   }
@@ -113,7 +114,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
     const first = Object.keys(next)[0]
     if (!first) return
     requestAnimationFrame(() => {
-      const field = form.current?.querySelector<HTMLElement>(`[name="${first}"]`)
+      const field = form.current?.querySelector<HTMLElement>(`[name="${first === 'birthDate' ? 'birthDay' : first}"]`)
       field?.focus()
     })
   }
@@ -161,7 +162,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
           firstName: values.firstName.trim(), lastName: values.lastName.trim(), birthDate: values.birthDate,
           email: values.email.trim(), className: values.program as typeof schoolClasses[number],
           displayName: shownName, avatarColor: color.value, visibility: isMinor ? 'privado' : values.visibility,
-          message: values.message.trim(), acceptRules: values.acceptRules, acceptPrivacy: values.acceptPrivacy,
+          message: values.message.trim(), acceptRules: values.acceptRules, acceptPrivacy: false,
         }, submissionKey.current)
         setSubmitted({ ...request, ...receipt })
         google?.onSubmitted()
@@ -200,6 +201,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
       <div className={s['step-head']}>
         <p className={s['step-count']}>Paso {step + 1} de {steps.length}</p>
         <h2 id={`${id}-title`} ref={heading} tabIndex={-1}>{steps[step]!.title}</h2>
+        <p className={s.stepDescription}>{['Lo básico para conocerte y confirmar tu inscripción.', 'Así te verán tus compañeros. Dale tu toque personal.', 'Todo listo. Comprueba tus datos antes de enviarlos.'][step]}</p>
       </div>
 
       {Object.values(errors).some(Boolean) && (
@@ -210,15 +212,15 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
         <div className={s.fields}>
           <div className={s.row}>
             <Field label={'Nombre(s)'} htmlFor={`${id}-firstName`} error={err('firstName')} errorId={`${id}-firstName-error`}>
-              <input {...fieldProps('firstName')} type="text" autoComplete="off" maxLength={60} value={values.firstName} onChange={onText('firstName')} placeholder="Alumno" />
+              <input {...fieldProps('firstName')} type="text" autoComplete="given-name" maxLength={60} value={values.firstName} onChange={onText('firstName')} placeholder="Tu nombre" />
             </Field>
             <Field label={'Apellidos'} htmlFor={`${id}-lastName`} error={err('lastName')} errorId={`${id}-lastName-error`}>
-              <input {...fieldProps('lastName')} type="text" autoComplete="off" maxLength={80} value={values.lastName} onChange={onText('lastName')} placeholder="Demo" />
+              <input {...fieldProps('lastName')} type="text" autoComplete="family-name" maxLength={80} value={values.lastName} onChange={onText('lastName')} placeholder="Tus apellidos" />
             </Field>
           </div>
 
           <Field label="Fecha de nacimiento" htmlFor={`${id}-birthDate`} hint={age !== null && age >= 5 && age <= 99 ? `${age} años` : 'Nos ayuda a adaptar tu perfil y proteger tus datos.'} hintId={`${id}-birthDate-hint`} error={err('birthDate')} errorId={`${id}-birthDate-error`}>
-            <input {...fieldProps('birthDate', true)} type="date" max={todayIso()} value={values.birthDate} onChange={onText('birthDate')} className={s.short} />
+            <BirthDatePicker id={`${id}-birthDate`} value={values.birthDate} onChange={value => set('birthDate', value)} error={err('birthDate')} describedBy={`${id}-birthDate-hint${err('birthDate') ? ` ${id}-birthDate-error` : ''}`} />
           </Field>
 
           <Field label="Clase" htmlFor={`${id}-program`} error={err('program')} errorId={`${id}-program-error`}>
@@ -231,8 +233,8 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
 
           <div className={s.divider}><span>{local ? 'Correo de contacto' : 'Datos de acceso'}</span></div>
 
-          <Field label={'Correo electrónico'} htmlFor={`${id}-email`} hint={google ? 'Cuenta confirmada por Google. Completa los datos del alumno; CAI revisará su inscripción.' : local ? 'Con este correo entrarás después de la aprobación y activación. Por ahora no se envían correos automáticos.' : 'Usa un correo ficticio: en la demo no se envían mensajes.'} hintId={`${id}-email-hint`} error={err('email')} errorId={`${id}-email-error`}>
-            <input {...fieldProps('email', true)} type="email" inputMode="email" autoComplete="off" maxLength={120} value={values.email} readOnly={Boolean(google)} onChange={onText('email')} placeholder="demo@example.test" />
+          <Field label={'Correo electrónico'} htmlFor={`${id}-email`} hint={google ? 'Cuenta confirmada por Google. Completa los datos del alumno; CAI revisará su inscripción.' : local ? 'Con este correo recibirás las instrucciones de acceso después de que CAI apruebe tu solicitud.' : 'Usa un correo ficticio: en la demo no se envían mensajes.'} hintId={`${id}-email-hint`} error={err('email')} errorId={`${id}-email-error`}>
+            <input {...fieldProps('email', true)} type="email" inputMode="email" autoComplete="email" maxLength={120} value={values.email} readOnly={Boolean(google)} onChange={onText('email')} placeholder={local ? 'Tu correo electrónico' : 'demo@example.test'} />
           </Field>
 
           {!local && <>
@@ -257,7 +259,7 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
             <li className={s['rule-note']}>No uses una contraseña real: la demo no la guarda.</li>
           </ul>
           </>}
-          {local && <p className={s.hint}>{google ? 'No necesitas crear otra contraseña. Continuar con Google no sustituye la aprobación de CAI.' : 'Primero envía la solicitud. Cuando CAI la apruebe, te compartirá un enlace privado para elegir tu contraseña y activar la cuenta.'}</p>}
+          {local && <p className={s.hint}>Cuando CAI apruebe tu solicitud, podrás crear tu contraseña y activar tu acceso{google ? ', también si después entras con Google' : ''}.</p>}
         </div>
       )}
 
@@ -315,10 +317,6 @@ export function SignupForm({ local = false, google }: { local?: boolean; google?
               Acepto las normas de la comunidad de CAI.
             </Checkbox>
             <FieldError id={`${id}-acceptRules-error`} message={err('acceptRules')} />
-            <Checkbox {...fieldProps('acceptPrivacy')} checked={values.acceptPrivacy} onChange={(checked) => set('acceptPrivacy', checked)}>
-              He leído el aviso de privacidad <span className={s.optional}>(texto pendiente de redactar con CAI)</span>.
-            </Checkbox>
-            <FieldError id={`${id}-acceptPrivacy-error`} message={err('acceptPrivacy')} />
           </div>
         </div>
       )}
@@ -409,17 +407,18 @@ function Check({ on }: { on: boolean }) {
   )
 }
 
-function SignupSuccess({ ref, request, onRestart, local = false, google = false }: { ref: Ref<HTMLHeadingElement>; request: AccessRequest; onRestart: () => void; local?: boolean; google?: boolean }) {
+function SignupSuccess({ ref, request, onRestart, local = false, google = false }: { ref: Ref<HTMLHeadingElement>; request: AccessRequest & Pick<Receipt, 'receiptEmail'>; onRestart: () => void; local?: boolean; google?: boolean }) {
   const timeline = [
     { title: 'Solicitud recibida', text: `Folio ${request.id} · Hoy`, done: true },
     { title: 'Revisión de CAI', text: 'La coordinación verifica que el alumno esté inscrito.', done: false },
-    { title: 'Acceso a la comunidad', text: google ? 'Tras la aprobación, vuelve a entrar con la misma cuenta de Google.' : local ? 'Tras la aprobación, coordinación te compartirá el enlace para elegir tu contraseña. No se envían correos automáticos.' : 'Llegaría un aviso al correo registrado. En la demo no se envían correos.', done: false },
+    { title: 'Acceso a la comunidad', text: google ? 'Tras la aprobación, vuelve a entrar con la misma cuenta de Google.' : local ? 'Tras la aprobación, recibirás las instrucciones para elegir tu contraseña y entrar.' : 'Llegaría un aviso al correo registrado. En la demo no se envían correos.', done: false },
   ]
   return (
     <div className={s.success}>
       <span className={s['success-icon']} aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg></span>
       <h2 ref={ref} tabIndex={-1}>¡Solicitud enviada!</h2>
       <p>La solicitud <strong>{request.id}</strong> de {request.applicant?.displayName ?? request.name} quedó pendiente de revisión. {google ? 'Tu cuenta de Google quedó asociada a esta solicitud; todavía no tienes acceso de alumno.' : local ? 'CAI ya puede revisar tu solicitud. Después de aprobarla, te compartirá el enlace para elegir tu contraseña y activar tu acceso.' : 'Esto es una simulación: no se creó una cuenta real.'}</p>
+      {local && <p role="status"><RequestReceiptText state={request.receiptEmail} /></p>}
       <ol className={s.timeline} aria-label="Qué sigue">
         {timeline.map(({ title, text, done }) => (
           <li key={title} className={cx(done && s['timeline--done'])}>

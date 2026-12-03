@@ -1,20 +1,18 @@
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
+const AdminReviewsPage = lazy(() => import('../pages/AdminReviewsPage').then(m => ({default:m.AdminReviewsPage})))
+const AdminContentPage = lazy(() => import('../pages/AdminContentPage').then(m => ({default:m.AdminContentPage})))
+const AdminLearningPage = lazy(() => import('../pages/AdminLearningPage').then(m => ({default:m.AdminLearningPage})))
 const AdminLayout = lazy(() => import('../layouts/AdminLayout').then(module => ({ default: module.AdminLayout })))
 const AppLayout = lazy(() => import('../layouts/AppLayout').then(module => ({ default: module.AppLayout })))
 const LandingLayout = lazy(() => import('../layouts/LandingLayout').then(module => ({ default: module.LandingLayout })))
 const CommunityLayout = lazy(() => import('../layouts/CommunityLayout').then(module => ({ default: module.CommunityLayout })))
 const AdminPage = lazy(() => import('../pages/AdminPage').then(module => ({ default: module.AdminPage })))
-const AdminRequestsPage = lazy(() => import('../pages/AdminRequestsPage').then(module => ({ default: module.AdminRequestsPage })))
 const AdminStudentsPage = lazy(() => import('../pages/AdminStudentsPage').then(module => ({ default: module.AdminStudentsPage })))
-const AdminGalleryPage = lazy(() => import('../pages/AdminGalleryPage').then(module => ({ default: module.AdminGalleryPage })))
-const AdminBadgesPage = lazy(() => import('../pages/AdminBadgesPage').then(module => ({ default: module.AdminBadgesPage })))
-const AdminChallengesPage = lazy(() => import('../pages/AdminChallengesPage').then(module => ({ default: module.AdminChallengesPage })))
 const AdminInboxPage = lazy(() => import('../pages/AdminInboxPage').then(module => ({ default: module.AdminInboxPage })))
 const AdminSettingsPage = lazy(() => import('../pages/AdminSettingsPage').then(module => ({ default: module.AdminSettingsPage })))
 const AdminCommunityPage = lazy(() => import('../pages/AdminCommunityPage').then(module => ({ default: module.AdminCommunityPage })))
 const AdminPublishPage = lazy(() => import('../pages/AdminPublishPage').then(module => ({ default: module.AdminPublishPage })))
-const AdminPostsPage = lazy(() => import('../pages/AdminPostsPage').then(module => ({ default: module.AdminPostsPage })))
 const ConnectedCommunity = lazy(() => import('../features/community/ConnectedCommunity').then(module => ({ default: module.ConnectedCommunity })))
 const CommunityPage = lazy(() => import('../pages/CommunityPage').then(module => ({ default: module.CommunityPage })))
 const InstitutionalPage = lazy(() => import('../pages/InstitutionalPage').then(module => ({ default: module.InstitutionalPage })))
@@ -58,16 +56,19 @@ export function AppRoutes() {
       </Route>
       <Route path="admin" element={<AdminLayout />}>
         <Route index element={<AdminPage />} />
-        <Route path="solicitudes" element={<AdminRequestsPage />} />
-        <Route path="publicaciones" element={<AdminPostsPage />} />
+        <Route path="revisiones" element={<AdminReviewsPage />} />
+<Route path="contenido" element={<AdminContentPage />} />
+<Route path="aprendizaje" element={<AdminLearningPage />} />
+<Route path="solicitudes" element={<Navigate to="/admin/revisiones?tipo=ingresos" replace />} />
+        <Route path="publicaciones" element={<Navigate to="/admin/revisiones?tipo=publicaciones" replace />} />
         <Route path="comunidad" element={<AdminCommunityPage />} />
         <Route path="crear-publicacion" element={<AdminPublishPage />} />
         <Route path="alumnos" element={<AdminStudentsPage />} />
         <Route path="configuracion" element={<AdminSettingsPage />} />
         <Route path="mensajes" element={<AdminInboxPage />} />
-        <Route path="galeria" element={<AdminGalleryPage />} />
-        <Route path="retos" element={<AdminChallengesPage />} />
-        <Route path="insignias" element={<AdminBadgesPage />} />
+        <Route path="galeria" element={<Navigate to="/admin/contenido?tipo=galeria" replace />} />
+        <Route path="retos" element={<Navigate to="/admin/aprendizaje?tipo=retos" replace />} />
+        <Route path="insignias" element={<Navigate to="/admin/aprendizaje?tipo=insignias" replace />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Route>
       <Route element={<AppLayout />}>

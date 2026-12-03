@@ -1,3 +1,5 @@
+import { reviewQueueCounts } from '../features/admin/reviewQueues'
+import { ThemeSelector } from '../components/ThemeSelector'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useAdminConnection } from '../features/admin/useAdminConnection'
@@ -14,17 +16,14 @@ import { cx } from '../features/landing/utils'
 type Section = { to: string; label: string; icon: IconName; countKey?: 'requests' | 'posts' | 'badges' }
 
 const sections: Section[] = [
-  { to: '/admin', label: 'Resumen', icon: 'home' },
-  { to: '/admin/solicitudes', label: 'Solicitudes de ingreso', icon: 'inbox', countKey: 'requests' },
-  { to: '/admin/crear-publicacion', label: 'Crear publicación', icon: 'file' },
-  { to: '/admin/publicaciones', label: 'Publicaciones', icon: 'file', countKey: 'posts' },
-  { to: '/admin/comunidad', label: 'Ver comunidad', icon: 'chat' },
-  { to: '/admin/alumnos', label: 'Alumnos', icon: 'users' },
-  { to: '/admin/galeria', label: 'Galería privada', icon: 'image' },
-  { to: '/admin/retos', label: 'Retos de inglés', icon: 'trend' },
-  { to: '/admin/insignias', label: 'Logros e insignias', icon: 'shield',countKey:'badges' },
-  { to: '/admin/mensajes', label: 'Mensajes y avisos', icon: 'chat' },
-  { to: '/admin/configuracion', label: 'Configuración', icon: 'settings' },
+  { to:'/admin',label:'Inicio',icon:'home' },
+  { to:'/admin/revisiones',label:'Revisiones',icon:'inbox',countKey:'requests' },
+  { to:'/admin/alumnos',label:'Alumnos',icon:'users' },
+  { to:'/admin/contenido',label:'Contenido de CAI',icon:'image' },
+  { to:'/admin/aprendizaje',label:'Retos e insignias',icon:'trend' },
+  { to:'/admin/comunidad',label:'Moderación',icon:'shield' },
+  { to:'/admin/mensajes',label:'Consultas',icon:'chat' },
+  { to:'/admin/configuracion',label:'Ajustes',icon:'settings' },
 ]
 
 const titles: Record<string, string> = Object.fromEntries(
@@ -37,21 +36,29 @@ export function AdminLayout() {
   const [message, setMessage] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const sidebar=useRef<HTMLElement>(null)
+  const createMenu=useRef<HTMLDetailsElement>(null)
   const { pathname } = useLocation()
   const [previousPath,setPreviousPath]=useState(pathname)
   if(previousPath!==pathname){setPreviousPath(pathname);dismissNotice();setMessage('')}
+  const queues=reviewQueueCounts(connection.posts,connection.learningPending)
   const pending = {
     badges:connection.badgeCounts.pending,
-    requests: countByStatus(state.requests, requestStatuses).pendiente,
+    requests: countByStatus(state.requests, requestStatuses).pendiente+queues.publications+queues.achievements,
     posts: countByStatus(state.posts, postStatuses).pendiente,
   }
-  const pageTitle = titles[pathname.replace(/\/$/, '')] ?? 'Administración'
+  const pageTitle = titles[pathname.replace(/\/$/, '')] ?? (pathname==='/admin/crear-publicacion'?'Crear contenido':'Administración')
 
   const announce = useCallback((text: string) => setMessage(text), [])
   const context = useMemo<AdminContext>(() => ({ state, dispatch: (action) => { void connection.mutate(action) }, announce, connection }), [state, announce, connection])
 
   useEffect(() => { document.title = `${pageTitle} · Administración · CAI` }, [pageTitle])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
+  useEffect(()=>{
+    const outside=(event:PointerEvent)=>{const menu=createMenu.current;if(menu?.open&&!menu.contains(event.target as Node))menu.open=false}
+    const escape=(event:KeyboardEvent)=>{const menu=createMenu.current;if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus()}}
+    document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape)
+    return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)}
+  },[])
 
   useEffect(()=>{
     const query=matchMedia('(min-width:1024px)')
@@ -63,13 +70,16 @@ export function AdminLayout() {
     if(!menuOpen)return
     const panel=sidebar.current,previous=document.activeElement,overflow=document.body.style.overflow
     document.body.style.overflow='hidden'
-    panel?.querySelector<HTMLButtonElement>('[aria-label="Cerrar menú del panel"]')?.focus()
+    const focus=()=>panel?.querySelector<HTMLButtonElement>('[aria-label="Cerrar menú del panel"]')?.focus()
+    const focusFrame=requestAnimationFrame(focus)
+    const afterTransition=(event:TransitionEvent)=>{if(event.target===panel&&event.propertyName==='transform'){focus();panel?.removeEventListener('transitionend',afterTransition)}}
+    panel?.addEventListener('transitionend',afterTransition)
     const onKey=(event:KeyboardEvent)=>{
       if(event.key==='Escape'){event.preventDefault();setMenuOpen(false)}
-      if(event.key==='Tab'&&panel){const controls=[...panel.querySelectorAll<HTMLElement>('a,button')].filter(node=>node.getClientRects().length&&!node.hasAttribute('disabled'));const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
+      if(event.key==='Tab'&&panel){const controls=[...panel.querySelectorAll<HTMLElement>('a,button')].filter(node=>node.getClientRects().length&&!node.hasAttribute('disabled'));const first=controls[0],last=controls.at(-1);if(!panel.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first)?.focus()}else if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
     }
     window.addEventListener('keydown',onKey)
-    return()=>{document.body.style.overflow=overflow;window.removeEventListener('keydown',onKey);if(previous instanceof HTMLElement&&previous.isConnected)previous.focus({preventScroll:true})}
+    return()=>{cancelAnimationFrame(focusFrame);panel?.removeEventListener('transitionend',afterTransition);document.body.style.overflow=overflow;window.removeEventListener('keydown',onKey);if(previous instanceof HTMLElement&&previous.isConnected)previous.focus({preventScroll:true})}
   },[menuOpen])
 
   if (connection.checking) return <main className={s.admin}><p role="status" className={s.content}>Comprobando acceso…</p></main>
@@ -82,19 +92,19 @@ export function AdminLayout() {
         <aside ref={sidebar} role={menuOpen?'dialog':undefined} aria-modal={menuOpen||undefined} id="admin-sidebar" className={cx(s.sidebar, menuOpen && s['sidebar--open'])} aria-label="Menú del panel">
           <Link to="/admin" className={s.brand} onClick={() => setMenuOpen(false)}>
             <img src={emblem} alt="" />
-            <span><strong>CAI</strong><span>Panel administrativo</span></span>
+            <span><strong>CAI</strong><span>Coordinación</span></span>
           </Link>
 
           <button type="button" className={s['sidebar-close']} aria-label="Cerrar menú del panel" onClick={()=>setMenuOpen(false)}><span aria-hidden="true">✕</span></button>
           <nav aria-label="Secciones de administración">
-            <p className={s['nav-label']}>Gestión</p>
+            <p className={s['nav-label']}>Tu comunidad</p>
             <ul className={s['nav-list']}>
               {sections.map(({ to, label, icon, countKey }) => (
                 <li key={label}>
                   <NavLink
                     to={to}
                     end
-                    className={({ isActive }) => cx(s['nav-item'], isActive && s['nav-item--active'])}
+                    className={({ isActive }) => cx(s['nav-item'], (isActive||(to==='/admin/contenido'&&pathname==='/admin/crear-publicacion')) && s['nav-item--active'])}
                     onClick={() => setMenuOpen(false)}
                   >
                     <Icon name={icon} />{label}
@@ -112,8 +122,8 @@ export function AdminLayout() {
               <p className={s['nav-label']}>Otros espacios</p>
               <div className={s.areas}>
                 <Link to="/"><Icon name="globe" size={18} />Sitio institucional</Link>
-                <Link to="/community"><Icon name="chat" size={18} />Comunidad</Link>
-                <Link to="/login"><Icon name="users" size={18} />Acceso de alumnos</Link>
+                <Link to="/admin/comunidad"><Icon name="eye" size={18} />Vista de moderación</Link>
+
               </div>
             </nav>
             <div className={s['user-card']}>
@@ -141,8 +151,8 @@ export function AdminLayout() {
               <Icon name="menu" />
             </button>
             <p className={s['topbar-title']}>Administración / <strong>{pageTitle}</strong></p>
-            <div className={s['topbar-end']}>
-              <button type="button" className={`${s.btn} ${s['btn--ghost']}`} disabled={connection.busy} onClick={()=>{void connection.logout()}}>Cerrar sesión</button>
+            <div className={s['topbar-end']}><ThemeSelector/><details ref={createMenu} className={s.createMenu}><summary><Icon name="file" size={16}/>Crear</summary><div><Link to="/admin/crear-publicacion?tipo=aviso" onClick={event=>event.currentTarget.closest('details')?.removeAttribute('open')}>Aviso de CAI<span>Carrusel de Inicio</span></Link><Link to="/admin/crear-publicacion" onClick={event=>event.currentTarget.closest('details')?.removeAttribute('open')}>Publicación<span>Una historia para todos</span></Link><Link to="/admin/crear-publicacion?tipo=album" onClick={event=>event.currentTarget.closest('details')?.removeAttribute('open')}>Álbum de fotos<span>Galería · Inicio opcional</span></Link></div></details>
+              <button type="button" className={`${s.btn} ${s['btn--ghost']}`} disabled={connection.busy} onClick={()=>{void connection.logout()}} aria-label="Cerrar sesión"><Icon name="lock" size={16}/><span className={s.logoutLabel}>Salir</span></button>
               <span className={cx(s.avatar, s['avatar--sm'])} aria-hidden="true">CO</span>
             </div>
           </header>

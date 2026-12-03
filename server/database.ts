@@ -1,3 +1,7 @@
+import { migrateLearningCollection } from './learning-collection-migration.ts'
+import { migrateRequestReceipts } from './request-receipt-migration.ts'
+import { migrateProfileMedia } from './profile-media-migration.ts'
+import { migrateEditorialGallery } from './gallery-editorial-migration.ts'
 import { migrateAccountEmail } from './account-email-migration.ts'
 import { migrateCommunityModeration } from './community-moderation-migration.ts'
 import { migrateNoticeHistory } from './notice-history-migration.ts'
@@ -320,6 +324,10 @@ export function migrateDatabase(db: DatabaseSync) {
   migrateSharedCommunity(db)
   migrateCommunityModeration(db)
   migrateAccountEmail(db)
+  migrateRequestReceipts(db)
+  migrateProfileMedia(db)
+  migrateEditorialGallery(db)
+  migrateLearningCollection(db)
   return db
 }
 

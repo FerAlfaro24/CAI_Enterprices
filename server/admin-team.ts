@@ -5,6 +5,7 @@ import { transaction,type Database } from './database.ts'
 import { HttpError,record,revisionOf } from './validation.ts'
 import { administrationAudit } from './administration.ts'
 import type { ActivationInvitation,AdminAccount } from './contracts.ts'
+import { adminPasswordHint, isValidAdminPassword } from '../shared/admin-password.ts'
 
 const digest=(token:string)=>createHash('sha256').update(token).digest('hex')
 const invalid=()=>new HttpError(400,'El enlace no es válido, caducó o ya se utilizó. Pide otra invitación al administrador.')
@@ -93,7 +94,7 @@ export function adminTeam(db:Database){
       })
     },
     async activate(token:unknown,password:unknown){
-      if(typeof password!=='string'||[...password].length<15||password.trim().length<15||password.length>128)throw new HttpError(400,'Elige una contraseña de 15 a 128 caracteres. Puedes usar una frase.')
+      if(!isValidAdminPassword(password))throw new HttpError(400,adminPasswordHint)
       invitation(token)
       const encoded=await hashPassword(password)
       return transaction(db,()=>{

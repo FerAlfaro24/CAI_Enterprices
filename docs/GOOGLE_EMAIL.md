@@ -1,5 +1,9 @@
 # Google y correo de acceso — F6
 
+**Publicado y comprobado — 28-11:** continuar en `ops/cai-railway-pilot-2026-11-25`, con acuse por correo y contraseña de CAI obligatoria también para Google. Integración autorizada hasta `03aba45`; base24 tras respaldo23 verificado, autorización temporal retirada y bootstrap=false. CAI-0005 registrada/aprobada; acuse y aprobación recibidos en Recibidos del buzón institucional, formulario de contraseña abierto. [Despliegue, evidencia y pendientes](PILOT_DEPLOYMENT_2026-11-28.md). Google real pendiente de comprobación manual por bloqueo de permisos del navegador; no crear contraseñas por el titular. Vercel/main/release y claves existentes conservados.
+
+Los estados fechados siguientes conservan evidencia histórica; ante contradicciones prevalece el informe del28-11. No repetir permisos, migración o envíos históricos.
+
 ## Cierre de prueba real de Gmail — 24-11-2026
 
 **Google y correo reales comprobados en muestras locales independientes.** Desde `9dc2a61` de esta misma rama/PR #36, se añadió `scripts/check-live-account-email.browser.mjs` para verificar el envío por fases sin destinatarios o credenciales en código. No se cambia el alcance del Top ni se inicia alojamiento definitivo.

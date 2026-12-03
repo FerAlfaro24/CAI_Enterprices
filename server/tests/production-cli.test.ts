@@ -47,7 +47,7 @@ test('CLI productiva: preparación, comprobación, arranque y copia sin datos ha
       })
       req.on('error', fail); req.end()
     })
-    assert.equal(response.status, 200); assert.deepEqual(JSON.parse(response.body), { status: 'ok' })
+    assert.equal(response.status, 200); assert.deepEqual(JSON.parse(response.body), { status: 'ok',schema:27 })
     const backup = await run('production-backup.ts'); assert.match(backup.stdout, /backup_created/)
     assert.equal((await readdir(join(data, 'backups'))).length, 1)
     assert.ok(!stdout.includes(secret) && !stderr.includes(secret))

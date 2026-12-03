@@ -75,7 +75,7 @@ export function LineChart({ title, labels, series, max }: { title: string; label
             <g key={label}>
               <path d={`${line} L${x(values.length - 1)},${y(0)} L${x(0)},${y(0)} Z`} fill={color} opacity=".08" />
               <path d={line} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" />
-              <circle cx={points.at(-1)![0]} cy={points.at(-1)![1]} r="5" fill="#fff" stroke={color} strokeWidth="3" />
+              <circle cx={points.at(-1)![0]} cy={points.at(-1)![1]} r="5" fill="var(--surface)" stroke={color} strokeWidth="3" />
             </g>
           )
         })}
@@ -120,7 +120,7 @@ export function Donut({ segments, center, footer }: {
     <div className={s['donut-wrap']}>
       <div className={s.donut}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r={radius} fill="none" stroke="#eef1f7" strokeWidth="11" />
+          <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--line)" strokeWidth="11" />
           {arcs.filter((arc) => arc.value > 0).map(({ label, color, length, offset }) => (
             <circle key={label} cx="50" cy="50" r={radius} fill="none" stroke={color} strokeWidth="11"
               strokeDasharray={`${Math.max(length - 1.5, 0)} ${circumference}`} strokeDashoffset={-offset} />

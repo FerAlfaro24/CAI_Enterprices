@@ -48,7 +48,8 @@ export function validateSubmission(value: unknown, now = new Date(), catalog?: P
   if (!simple && (!['alumno', 'tutor'].includes(String(v.filledBy)) || (age < 13 && v.filledBy !== 'tutor') || (!minor && v.filledBy !== 'alumno'))) throw new HttpError(400, 'Revisa quién llena la solicitud.')
   const email = text(v.email, 'el correo', 5, 160).toLowerCase()
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, 'Revisa el correo electrónico.')
-  if (v.acceptRules !== true || v.acceptPrivacy !== true) throw new HttpError(400, 'Debes aceptar las normas y el aviso de privacidad de prueba.')
+  if (v.acceptRules !== true) throw new HttpError(400, 'Debes aceptar las normas de la comunidad.')
+  if ((!simple && v.acceptPrivacy !== true) || (simple && v.acceptPrivacy !== undefined && typeof v.acceptPrivacy !== 'boolean')) throw new HttpError(400, 'Revisa los datos de privacidad de la solicitud.')
   if (!simple && typeof v.guardianConsent !== 'boolean') throw new HttpError(400, 'Revisa la autorización del tutor.')
   if (v.visibility !== 'privado' && v.visibility !== 'comunidad') throw new HttpError(400, 'Revisa la visibilidad del perfil.')
   const program = simple ? String(v.className) : text(v.program, 'el programa', 2, 100)
@@ -80,7 +81,7 @@ export function validateSubmission(value: unknown, now = new Date(), catalog?: P
     program, group,
     studentCode, displayName, avatarColor, visibility: v.visibility,
     message: text(v.message ?? '', 'el mensaje', 0, 240), guardian,
-    guardianConsent: minor && !simple, acceptRules: true, acceptPrivacy: true,
+    guardianConsent: minor && !simple, acceptRules: true, acceptPrivacy: v.acceptPrivacy === true,
   }
 }
 

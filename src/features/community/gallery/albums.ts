@@ -74,10 +74,10 @@ export function privateAlbums(images: readonly GalleryItem[]): Album[] {
   const albums=new Map<string,Album>()
   for(const image of images){
     const photo:Photo={id:image.id,src:image.imagePath,alt:image.alt,caption:image.description}
-    const linked=image.publication,id=linked?.id??image.id
+    const linked=image.album,id=linked?.id??image.id
     const previous=albums.get(id)
     if(previous){previous.photos=[...previous.photos,photo];previous.categories=[...new Set([...(previous.categories??[]),image.category])];continue}
-    albums.set(id,{standalone:!linked,id,postId:linked?.id??`gallery:${image.id}`,title:linked?.title??image.title,description:linked?.description??image.description,category:image.category,categories:[image.category],cover:photo,photos:[photo],author:{id:'cai-team',alias:'Equipo CAI'},provenance:'Fotografías compartidas por coordinación con tu cuenta de la comunidad.',createdAt:linked?.createdAt??image.createdAt,status:'approved',celebrations:0,private:true})
+    albums.set(id,{standalone:!linked,id,postId:image.publication?.id??`gallery:${image.id}`,title:linked?.title??image.title,description:linked?.description??image.description,category:image.category,categories:[image.category],cover:photo,photos:[photo],author:{id:'cai-team',alias:'Equipo CAI'},provenance:'Fotografías compartidas por coordinación con tu cuenta de la comunidad.',createdAt:linked?.createdAt??image.publication?.createdAt??image.createdAt,status:'approved',celebrations:0,private:true})
   }
   return [...albums.values()]
 }

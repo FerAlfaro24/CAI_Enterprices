@@ -102,7 +102,7 @@ test('Publicaciones: revisión, privacidad, retirada y persistencia', async (t) 
     assert.equal((await decide(post, 'reject', { reason: 'Un motivo ficticio' })).status, 409)
     const feed = (await lists('bob')).posts
     assert.equal(feed.length, 1); assert.equal(feed[0]!.id, post.id)
-    assert.deepEqual(Object.keys(feed[0]!).sort(), ['author', 'body', 'category', 'commentCount', 'commentsOpen', 'createdAt', 'engagement', 'id', 'publishedAt', 'title'])
+    assert.deepEqual(Object.keys(feed[0]!).sort(), ['author', 'body', 'category', 'commentCount', 'commentPreviews', 'commentsOpen', 'createdAt', 'engagement', 'id', 'publishedAt', 'title'])
     assert.deepEqual(feed[0]!.engagement, { counts: { love: 0, wellDone: 0, congrats: 0, amazing: 0, funny: 0 }, myReaction: null, revision: 0 })
     assert.deepEqual(Object.keys(feed[0]!.author).sort(), ['avatarColor', 'displayName', 'id'])
     const session = await (await call('/student/me')).json() as { user: { publicId: string } }
@@ -170,7 +170,7 @@ test('Publicaciones: revisión, privacidad, retirada y persistencia', async (t) 
   await t.test('las cuentas Google aprobadas usan los mismos permisos de publicaciones', async () => {
     const google = enroll('google@example.test')
     const key = Number(google.slice(4))
-    app.db.prepare('DELETE FROM student_accounts WHERE request_id = ?').run(key)
+    // Google también conserva la contraseña obligatoria antes de publicar.
     app.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('subject-publications', 'google@example.test', key, new Date().toISOString())
     const account = studentAccounts(app.db)
     cookies.google = account.start(account.forGoogle('subject-publications')!).split(';')[0]!

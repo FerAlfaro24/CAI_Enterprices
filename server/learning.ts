@@ -1,4 +1,8 @@
+import { queryLearningCollection } from './learning-collection-query.ts';
+import type { LearningCollectionQuery, LearningCollectionPage } from './contracts.ts';
 import { learningLimits, learningPublicationBody } from '../shared/learning.ts';
+import { learningDetails, validateLearningDetails } from './learning-details.ts';
+import { learningRecommendations } from './learning-recommendations.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { transaction, type Database } from './database.ts';
@@ -26,7 +30,7 @@ type Row = {
     validated_at: string | null;
     publication_id: number | null;
 };
-const fields = ['category', 'title', 'practice', 'expression', 'example', 'state', 'images'];
+const fields = ['category', 'title', 'practice', 'expression', 'example', 'state', 'images', 'details', 'originPublicationId'];
 const at = () => new Date().toISOString();
 const pubId = (id: number) => `PUB-${String(id).padStart(4, '0')}`;
 function field(value: unknown, max: number) {
@@ -34,6 +38,8 @@ function field(value: unknown, max: number) {
         throw new HttpError(400, 'Revisa el texto del logro y su longitud.');
     return value.trim();
 }
+// Una validación privada y una publicación solicitada son decisiones distintas.
+const pendingReview = "((a.publication_id IS NULL AND a.review='pending') OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente'))";
 export function learningRepository(db: Database) {
     let processing = 0;
     const row = (id: number) => { const value = db.prepare('SELECT * FROM learning_achievements WHERE id=?').get(id) as Row | undefined; if (!value)
@@ -48,15 +54,17 @@ export function learningRepository(db: Database) {
         throw new HttpError(404, 'No se encontró el logro.'); return item; };
     const view = (item: Row): LearningAchievement => {
         const post = item.publication_id ? db.prepare('SELECT status,revision FROM publications WHERE id=?').get(item.publication_id) : null;
-        return { id: item.id, category: item.category, title: item.title, practice: item.practice, expression: item.expression, example: item.example, state: item.state, review: item.review, reason: item.reason, revision: item.revision, createdAt: item.created_at, validatedAt: item.validated_at,
+        const origin = db.prepare('SELECT origin_publication_id FROM learning_details WHERE achievement_id=?').get(item.id)?.origin_publication_id;
+        return { id: item.id, details: learningDetails(db, item.id), ...(origin ? { originPublicationId: pubId(Number(origin)) } : {}), category: item.category, title: item.title, practice: item.practice, expression: item.expression, example: item.example, state: item.state, review: item.review, reason: item.reason, revision: item.revision, createdAt: item.created_at, validatedAt: item.validated_at,
             images: db.prepare('SELECT id,width,height FROM learning_images WHERE achievement_id=? ORDER BY position').all(item.id).map(image => ({ id: String(image.id), width: Number(image.width), height: Number(image.height), imagePath: `/api/local/learning-images/${image.id}` })),
             publication: post ? { id: pubId(item.publication_id!), status: post.status as PublicationStatus, revision: Number(post.revision) } : null };
     };
     const audit = (id: number, action: string, actor: string, reason: string | null = null) => db.prepare('INSERT INTO learning_audit(achievement_id,action,actor,reason,created_at) VALUES (?,?,?,?,?)').run(id, action, actor, reason, at());
     const page = (rows: Row[]): LearningPage => ({ items: rows.slice(0, 20).map(view), nextCursor: rows.length > 20 ? rows[19]!.id : null });
     return {
-        pendingCount() { return Number(db.prepare("SELECT COUNT(*) AS n FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE a.review='pending' AND r.status='aprobada' AND s.status='activo' AND (a.publication_id IS NULL OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente'))").get()!.n) },
+        pendingCount() { return Number(db.prepare(`SELECT COUNT(*) AS n FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE r.status='aprobada' AND s.status='activo' AND ${pendingReview}`).get()!.n) },
         mine(user: StudentUser, before = 0) { const owner = active(user); return page(db.prepare('SELECT * FROM learning_achievements WHERE student_id=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21').all(owner.id, before, before) as Row[]); },
+        browse(user: StudentUser, query: LearningCollectionQuery, before = 0): LearningCollectionPage { const owner = active(user); const {ids,...metadata} = queryLearningCollection(db,owner.id,query,before); return {...metadata,items:ids.map(id=>view(row(id)))}; },
         async save(user: StudentUser, id: number | null, value: unknown, key: string, session: () => boolean) {
             const data = record(value), revision = id ? revisionOf(data.revision) : null;
             if (Object.keys(data).some(k => ![...fields, ...(id ? ['revision'] : [])].includes(k)) || !/^[a-f0-9-]{36}$/i.test(key))
@@ -69,7 +77,11 @@ export function learningRepository(db: Database) {
             const owner = active(user);
             if (id)
                 own(user, id);
-            const fingerprint = createHash('sha256').update(JSON.stringify([draft, data.images])).digest('hex');
+            const details = validateLearningDetails(data.details ?? (id ? learningDetails(db, id) : {}), draft.category as LearningDraft['category']);
+            const existingOrigin = id ? db.prepare('SELECT origin_publication_id FROM learning_details WHERE achievement_id=?').get(id)?.origin_publication_id : null;
+            const origin = data.originPublicationId ?? (existingOrigin ? pubId(Number(existingOrigin)) : undefined);
+            if (origin !== undefined && (typeof origin !== 'string' || !/^PUB-\d{4,}$/.test(origin) || !Number.isSafeInteger(Number(origin.slice(4))))) throw new HttpError(400, 'Revisa el origen de la aventura.');
+            const fingerprint = createHash('sha256').update(JSON.stringify([draft, data.images, details, origin ?? null])).digest('hex');
             const replay = () => id ? db.prepare('SELECT * FROM learning_achievements WHERE id=? AND student_id=? AND revision=? AND fingerprint=?').get(id, owner.id, revision! + 1, fingerprint) as Row | undefined : db.prepare('SELECT * FROM learning_achievements WHERE student_id=? AND create_key=?').get(owner.id, key) as Row | undefined;
             const previous = replay();
             if (previous) {
@@ -91,7 +103,14 @@ export function learningRepository(db: Database) {
                     const image = record(input);
                     if (Object.keys(image).length !== 1)
                         throw new HttpError(400, 'Revisa las imágenes del logro.');
-                    if (typeof image.id === 'string') {
+                    if (typeof image.sourceImageId === 'string') {
+                        if (!origin) throw new HttpError(400, 'Falta la recomendación de origen.');
+                        const sourceId = learningRecommendations(db).assertSource(user, origin);
+                        const stored = db.prepare('SELECT * FROM learning_images WHERE id=? AND achievement_id=? AND position=0').get(image.sourceImageId, sourceId);
+                        if (!stored) throw new HttpError(404, 'La portada ya no está disponible.');
+                        images.push({ id: randomUUID(), bytes: Buffer.from(stored.bytes as Uint8Array), width: Number(stored.width), height: Number(stored.height) });
+                    }
+                    else if (typeof image.id === 'string') {
                         const stored = id ? db.prepare('SELECT * FROM learning_images WHERE id=? AND achievement_id=?').get(image.id, id) : undefined;
                         if (!stored)
                             throw new HttpError(400, 'La imagen debe pertenecer a este logro.');
@@ -126,6 +145,10 @@ export function learningRepository(db: Database) {
                             throw new HttpError(409, 'El guardado ya tiene otros datos.');
                         return view(repeated);
                     }
+                    if (origin) {
+                        const sourceId = learningRecommendations(db).assertSource(user, origin);
+                        if (row(sourceId).category !== draft.category) throw new HttpError(400, 'Conserva la categoría de la aventura guardada.');
+                    }
                     if (id) {
                         const current = own(user, id);
                         if (current.revision !== revision || current.review === 'pending' || current.validated_at)
@@ -144,6 +167,8 @@ export function learningRepository(db: Database) {
                         db.prepare("UPDATE learning_achievements SET category=?,title=?,practice=?,expression=?,example=?,state=?,fingerprint=?,updated_at=?,review='none',reason=NULL,publication_id=NULL,revision=revision+1 WHERE id=?").run(...values, id);
                     db.prepare('DELETE FROM learning_images WHERE achievement_id=?').run(savedId);
                     images.forEach((image, index) => db.prepare('INSERT INTO learning_images VALUES (?,?,?,?,?,?)').run(image.id, savedId, index, image.bytes, image.width, image.height));
+                    db.prepare('INSERT INTO learning_details(achievement_id,details,origin_publication_id) VALUES (?,?,?) ON CONFLICT(achievement_id) DO UPDATE SET details=excluded.details,origin_publication_id=excluded.origin_publication_id').run(savedId, JSON.stringify(details), draft.state === 'draft' && origin ? Number(origin.slice(4)) : null);
+                    if (origin && draft.state === 'completed') db.prepare('DELETE FROM learning_saved WHERE student_id=? AND publication_id=?').run(owner.id, Number(origin.slice(4)));
                     audit(savedId, 'saved', user.id);
                     return view(row(savedId));
                 });
@@ -197,13 +222,13 @@ export function learningRepository(db: Database) {
             return transaction(db, () => { const current = own(user, id); if (current.revision !== revision)
                 throw new HttpError(409, 'El logro cambió.'); db.prepare("UPDATE learning_achievements SET review='none',publication_id=NULL,revision=revision+1 WHERE id=?").run(id); audit(id, 'review_withdrawn', user.id); return view(row(id)); });
         },
-        reviews(before = 0) { const values = db.prepare("SELECT a.* FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE a.review='pending' AND r.status='aprobada' AND s.status='activo' AND (a.publication_id IS NULL OR EXISTS(SELECT 1 FROM publications p WHERE p.id=a.publication_id AND p.status='pendiente')) AND (?=0 OR a.id<?) ORDER BY a.id DESC LIMIT 21").all(before, before) as Row[]; return { items: values.slice(0, 20).map(item => { const profile = JSON.parse(String(db.prepare('SELECT payload FROM requests WHERE id=?').get(item.student_id)!.payload)) as Submission; return { ...view(item), studentName: profile.firstName + ' ' + profile.lastName, studentId: `CAI-${String(item.student_id).padStart(4, '0')}` } satisfies LearningReview; }), nextCursor: values.length > 20 ? values[19]!.id : null }; },
+        reviews(before = 0) { const values = db.prepare(`SELECT a.* FROM learning_achievements a JOIN requests r ON r.id=a.student_id JOIN students s ON s.request_id=r.id WHERE r.status='aprobada' AND s.status='activo' AND ${pendingReview} AND (?=0 OR a.id<?) ORDER BY a.id DESC LIMIT 21`).all(before, before) as Row[]; return { items: values.slice(0, 20).map(item => { const profile = JSON.parse(String(db.prepare('SELECT payload FROM requests WHERE id=?').get(item.student_id)!.payload)) as Submission; return { ...view(item), studentName: profile.firstName + ' ' + profile.lastName, studentId: `CAI-${String(item.student_id).padStart(4, '0')}` } satisfies LearningReview; }), nextCursor: values.length > 20 ? values[19]!.id : null }; },
         decide(id: number, value: unknown, admin: number) {
             const data = record(value), revision = revisionOf(data.revision), reason = field(data.reason, 280);
             if (Object.keys(data).some(k => !['revision', 'decision', 'reason', 'confirmed'].includes(k)) || !['approve', 'reject'].includes(String(data.decision)) || data.confirmed !== true || reason.length < 8)
                 throw new HttpError(400, 'Elige una decisión, escribe un motivo y confirma la revisión.');
             const item = row(id);
-            if (item.revision !== revision || item.review !== 'pending')
+            if (item.revision !== revision || !db.prepare(`SELECT 1 FROM learning_achievements a WHERE a.id=? AND ${pendingReview}`).get(id))
                 throw new HttpError(409, 'Esta revisión cambió. Actualiza antes de decidir.');
             const account = db.prepare("SELECT 1 FROM requests r JOIN students s ON s.request_id=r.id WHERE r.id=? AND r.status='aprobada' AND s.status='activo'").get(item.student_id);
             if (!account)

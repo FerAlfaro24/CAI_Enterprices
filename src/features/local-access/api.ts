@@ -61,7 +61,7 @@ export const badgesApi={
  withdraw:(item:import('../../../server/contracts').BadgeApplication)=>call(`/student/badge-requests/${item.id}/withdraw`,'POST',{revision:item.revision,confirmed:true}),
  detail:(id:string)=>call<{request:import('../../../server/contracts').BadgeApplication;history:import('../../../server/contracts').BadgeAudit[]}>(`/student/badge-requests/${id}`),
  grantDetail:(id:string)=>call<{grant:import('../../../server/contracts').EarnedBadge;history:import('../../../server/contracts').BadgeAudit[]}>(`/student/badges/${id}`),
- counts:()=>call<{counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>}>('/badge-counts'),
+ counts:()=>call<{counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>;learningPending:number;legacyPending:number}>('/badge-counts'),
  reviews:(status:string,before=0)=>call<{items:import('../../../server/contracts').BadgeReview[];nextCursor:number|null;counts:Record<import('../../../server/contracts').BadgeApplication['status'],number>}>(`/badge-requests?status=${status}&before=${before}`),
  reviewDetail:(id:string)=>call<{request:import('../../../server/contracts').BadgeReview;history:import('../../../server/contracts').BadgeAudit[]}>(`/badge-requests/${id}`),
  decide:(item:import('../../../server/contracts').BadgeReview,decision:'approve'|'reject',reason:string)=>call(`/badge-requests/${item.id}/${decision}`,'POST',{revision:item.revision,reason,confirmed:true}),
@@ -121,6 +121,8 @@ async function noticeBatches(path:string,ids:number[],confirmation=false) {
   for(let offset=0;offset<ids.length;offset+=500)await call(path,'POST',{ids:ids.slice(offset,offset+500),...(confirmation?{confirmed:true}:{})})
 }
 export const studentApi = {
+  welcomes:()=>call<{sent:string[]}>('/student/welcomes'),
+  welcome:(memberId:string)=>call<{sent:boolean}>(`/student/members/${encodeURIComponent(memberId)}/welcome`,'POST',{}),
   react: (postId: string, reaction: import('../../../server/contracts').ReactionKind | null, revision: number, key: string) => call(`/student/posts/${postId}/reaction`, 'PATCH', { reaction, revision }, { 'Idempotency-Key': key }),
   profile: () => call<{ profile: import('../../../server/contracts').StudentProfile }>('/student/profile'),
   updateProfile: (draft: import('../../../server/contracts').StudentProfileDraft) => call<{ profile: import('../../../server/contracts').StudentProfile }>('/student/profile', 'PATCH', draft),
@@ -137,6 +139,7 @@ export const studentApi = {
   logout: () => call('/student/logout', 'POST', {}),
   me: () => call<{ user: StudentUser }>('/student/me'),
   group: () => call<{ members: GroupMember[] }>('/student/group'),
+  classmates: () => call<{ members: import('../../../server/contracts').Classmate[] }>('/student/classmates'),
   posts: () => call<{ demonstration?:boolean; posts: PublishedPost[]; mine: OwnPost[] }>('/student/posts'),
   createPost: (draft: PublicationDraft, key: string) => call<{ post: OwnPost }>('/student/posts', 'POST', draft, { 'Idempotency-Key': key }),
   withdrawPost: (post: Pick<OwnPost, 'id' | 'revision'>) => call(`/student/posts/${post.id}/withdraw`, 'POST', { revision: post.revision }),
@@ -157,6 +160,7 @@ export const googleApi = {
   signIn: (credential: string) => call<{ destination: string }>('/google/signin', 'POST', { credential }),
   session: () => call<GoogleState>('/google/session'),
   submit: (submission: Submission | import('../../../server/contracts').SchoolRegistration, key: string) => call<Receipt>('/google/profile', 'POST', submission, { 'Idempotency-Key': key }),
+  createPassword: (password: string, confirm: string) => call<{destination:string}>('/google/password', 'POST', {password,confirm}),
   enter: () => call<{ destination: string }>('/google/continue', 'POST', {}),
   logout: () => call('/google/logout', 'POST', {}),
 }
@@ -164,6 +168,7 @@ export const googleApi = {
 export type { GalleryItem, GalleryReview, GalleryUpload, ContactInquiry, ContactReceipt, ContactSubmission, ContactStatus, StudentNotice, CatalogGroup, CommunityControls, PublicCatalog, ActivationInvitation, GroupMember, LocalRequest, LocalStudent, LocalUser, OwnPost, PublicationDecision, PublicationDraft, PublishedPost, RequestDecision, ReviewPost, StudentUser, Submission }
 
 export const institutionalApi={
+ setFeedVisibility:(post:ReviewPost,feedVisible:boolean)=>call(`/institutional-posts/${post.id}`,'PATCH',{revision:post.revision,confirmed:true,withdraw:false,highlighted:false,expiresAt:post.expiresAt??null,feedVisible}),
  list:()=>call<{posts:ReviewPost[]}>('/institutional-posts'),
  create:(draft:import('../../../server/contracts').InstitutionalDraft,key:string)=>call<{id:number}>('/institutional-posts','POST',draft,{'Idempotency-Key':key}),
  update:(post:ReviewPost,withdraw=false,reason?:string)=>call(`/institutional-posts/${post.id}`,'PATCH',{revision:post.revision,confirmed:true,withdraw,highlighted:withdraw?false:post.kind==='notice',expiresAt:post.expiresAt??null,...(reason?{reason}:{})}),
@@ -171,6 +176,12 @@ export const institutionalApi={
 
 
 export const learningApi={
+  collection:(query:import('../../../server/contracts').LearningCollectionQuery,before=0)=>call<import('../../../server/contracts').LearningCollectionPage>('/student/achievements?'+new URLSearchParams({...query,collection:'1',before:String(before)})),
+  recommendation:(id:string)=>call<import('../../../server/contracts').LearningRecommendation>(`/student/learning-saved/${id}`),
+  discover:(before=0)=>call<{items:import('../../../server/contracts').LearningRecommendation[];nextCursor:number|null}>(`/student/learning-discover?before=${before}`),
+  saved:(before=0,category='all')=>call<{items:import('../../../server/contracts').SavedLearning[];nextCursor:number|null}>(`/student/learning-saved?before=${before}&category=${encodeURIComponent(category)}`),
+  interest:(id:string,saved:boolean)=>call<{saved:boolean}>(`/student/learning-saved/${id}`,'PATCH',{saved}),
+  prefill:(id:string)=>call<import('../../../server/contracts').LearningPrefill>(`/student/learning-saved/${id}/prefill`),
   mine:(before=0)=>call<import('../../../server/contracts').LearningPage>(`/student/achievements?before=${before}`),
   save:(id:number|null,draft:import('../../../server/contracts').LearningDraft,key:string,revision?:number)=>call<{item:import('../../../server/contracts').LearningAchievement}>('/student/achievements'+(id?'/'+id:''),id?'PATCH':'POST',{...draft,...(id?{revision}:{})},{'Idempotency-Key':key}),
   submit:(item:{id:number;revision:number},share:boolean)=>call(`/student/achievements/${item.id}/submit`,'POST',{revision:item.revision,share,confirmed:true}),
@@ -195,3 +206,5 @@ export const accountEmailApi = {
  status: (id:string) => call<{enabled:boolean;delivery:import('../../../server/contracts').AccountEmailStatus|null}>(`/students/${id}/access-email`),
  resend: (student:LocalStudent) => call<{enabled:boolean;delivery:import('../../../server/contracts').AccountEmailStatus|null}>(`/students/${student.id}/access-email`,'POST',{revision:student.revision}),
 }
+
+export const leaderboardsApi = { get: () => call<import('../../../server/contracts').LeaderboardsSnapshot>('/student/leaderboards') }

@@ -2,6 +2,7 @@ import { transaction, type Database } from './database.ts'
 import { publications } from './publications.ts'
 import { administration } from './administration.ts'
 import { publicProfileId } from './public-profiles.ts'
+import { profileAppearance } from './profile-media.ts'
 import { queueNotice } from './notices.ts'
 import { HttpError, record, revisionOf } from './validation.ts'
 import type { CommentCounts, CommentPage, CommentReview, CommentStatus, OwnComment, PublicComment, StudentUser, Submission, CommentHistory } from './contracts.ts'
@@ -38,7 +39,7 @@ export function holdAuthorComments(db:Database,author:number,admin:number,reason
 function page<T>(rows:Row[],map:(row:Row)=>T):CommentPage<T> {return {items:rows.slice(0,20).map(map),nextCursor:rows.length>20?rows[19]!.id:null}}
 export function commentsRepository(db:Database) {
  const posts=publications(db)
- const publicComment=(row:Row):PublicComment=>{const profile=JSON.parse(row.payload) as Submission;return {id:folio(row.id),body:row.body,createdAt:row.created_at,author:{id:publicProfileId(db,row.author_id),displayName:profile.displayName,avatarColor:profile.avatarColor}}}
+ const publicComment=(row:Row):PublicComment=>{const profile=JSON.parse(row.payload) as Submission;return {id:folio(row.id),body:row.body,createdAt:row.created_at,author:{id:publicProfileId(db,row.author_id),displayName:profile.displayName,avatarColor:profile.avatarColor,...profileAppearance(db,row.author_id)}}}
  const own=(row:Row):OwnComment=>({...publicComment(row),status:row.status,reason:row.reason,revision:row.revision})
  const get=(id:string)=>{const row=db.prepare(select+' WHERE c.id=?').get(numberId(id)) as Row|undefined;if(!row)throw new HttpError(404,'No se encontró el comentario.');return row}
  const audit=(id:number,action:string,admin:number|null,student:number|null,reason:string|null=null)=>db.prepare('INSERT INTO comment_audit(comment_id,admin_id,student_id,action,reason,created_at) VALUES (?,?,?,?,?,?)').run(id,admin,student,action,reason,new Date().toISOString())
@@ -46,6 +47,11 @@ export function commentsRepository(db:Database) {
  const review=(row:Row):CommentReview=>({...own(row),authorActive:active(row),publication:{id:'PUB-'+String(row.publication_id).padStart(4,'0'),title:row.title,status:row.publication_status,program:row.program,group:row.group_name,revision:row.post_revision,commentsOpen:row.comments_open===1}})
  return {
   count(postId:string) {return Number(db.prepare(`SELECT COUNT(*) AS n FROM post_comments c JOIN requests r ON r.id=c.author_id JOIN students s ON s.request_id=c.author_id JOIN publications p ON p.id=c.publication_id WHERE c.publication_id=? AND c.status='publicado' AND ${eligible}`).get(numberId(postId,'PUB'))!.n)},
+  preview(user:StudentUser,postId:string):PublicComment[] {
+   const post=posts.visible(user,postId)
+   const rows=db.prepare(`${select} WHERE c.publication_id=? AND c.status='publicado' AND ${eligible} ORDER BY c.id DESC LIMIT 2`).all(post.id) as Row[]
+   return rows.reverse().map(publicComment)
+  },
   list(user:StudentUser,postId:string,before=0) {
    const post=posts.visible(user,postId)
    const rows=db.prepare(`${select} WHERE c.publication_id=? AND c.status='publicado' AND ${eligible} AND (?=0 OR c.id<?) ORDER BY c.id DESC LIMIT 21`).all(post.id,before,before) as Row[]

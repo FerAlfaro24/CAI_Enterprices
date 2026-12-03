@@ -1,6 +1,9 @@
+import { parseCollectionQuery } from './learning-collection-query.ts'
+import { requestReceipts } from './request-receipt.ts'
 import { accountEmail, type AccountMailDelivery } from './account-email.ts'
 import { communityModeration } from './community-moderation.ts'
 import { learningRepository } from './learning.ts'
+import { learningRecommendations } from './learning-recommendations.ts'
 import { socialProfiles } from './social-profiles.ts'
 import { institutionalPosts } from './institutional-posts.ts'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
@@ -11,16 +14,19 @@ import { studentAccounts } from './student-accounts.ts'
 import { googleAccounts, type GoogleOptions } from './google-auth.ts'
 import { publications, validatePublication } from './publications.ts'
 import { notices } from './notices.ts'
+import { welcomes } from './welcomes.ts'
 import { administration } from './administration.ts'
 import { contactRepository, validateContact } from './contact.ts'
 import { galleryRepository } from './gallery.ts'
 import { importOfficialMedia } from './official-media.ts'
 import { studentProfiles } from './public-profiles.ts'
+import { profileMediaBodyLimit, readProfileImage } from './profile-media.ts'
 import { adminRecovery, adminRecoveryMessage, type AdminRecoveryDelivery } from './admin-recovery.ts'
 import { adminTeam } from './admin-team.ts'
 import { studentRecords } from './student-records.ts'
 import { commentsRepository, commentCursor, commentStatus } from './comments.ts'
 import { challengesRepository } from './challenges.ts'
+import { leaderboardsRepository } from './leaderboards.ts'
 import { badgesRepository } from './badges.ts'
 import { galleryLimits } from './contracts.ts'
 import { HttpError, record, revisionOf, validateSubmission } from './validation.ts'
@@ -60,14 +66,16 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   const log = options.log ?? (policy.mode === 'production' ? event => console.info(JSON.stringify(event)) : undefined)
   const db = openDatabase(databasePath)
   const emails = accountEmail(db, options.emailDelivery)
-  const access = accessRepository(db, emails.enabled ? emails.approved : undefined)
-  const dispatchEmail = () => setImmediate(() => { void emails.deliverPending().catch(() => console.error('No se pudo procesar la entrega de cuentas.')) })
+  const receipts = requestReceipts(db, options.emailDelivery)
+  const access = accessRepository(db, emails.enabled ? emails.approved : undefined, receipts.submitted)
+  const dispatchEmail = () => setImmediate(() => { void Promise.all([emails.deliverPending(), receipts.deliverPending()]).catch(() => console.error('No se pudo procesar la entrega de cuentas.')) })
   const auth = authRepository(db, cookies)
   const studentAuth = studentAccounts(db, cookies)
   const google = googleAccounts(db, googleOptions, cookies)
   const posts = publications(db)
   const institutional = institutionalPosts(db)
   const mail = notices(db)
+  const greetings = welcomes(db)
   const config = administration(db)
   const contacts = contactRepository(db)
   const gallery = galleryRepository(db)
@@ -78,6 +86,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   const comments=commentsRepository(db)
   const moderation=communityModeration(db)
   const challenges=challengesRepository(db,options.challengeClock)
+  const leaderboards = leaderboardsRepository(db, options.challengeClock)
   const badges=badgesRepository(db)
   const learning=learningRepository(db), socialProfile=socialProfiles(db)
   const limits = new Map<string, { count: number; until: number }>()
@@ -95,8 +104,8 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
     limit(`all:${clientAddress}`, 600, 60_000)
     if (path === '/api/local/health' && method === 'GET') return json(response, 200, { status: 'ok', mode: policy.mode === 'production' ? 'production' : 'local-test' })
     if (path === '/api/local/ready' && method === 'GET') {
-      db.prepare('SELECT 1').get()
-      return json(response, 200, { status: 'ok' })
+      const schema = Number(db.prepare('SELECT max(version) AS version FROM migrations').get()!.version)
+      return json(response, 200, { status: 'ok', schema })
     }
     if (path === '/api/local/delivery/config' && method === 'GET') return json(response, 200, { enabled:emails.enabled, adminEnabled:Boolean(options.adminRecoveryDelivery) })
     if (path === '/api/local/catalog' && method === 'GET') return json(response, 200, config.publicCatalog())
@@ -181,7 +190,10 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       response.setHeader('Set-Cookie',[...result.cookies,studentAuth.end(request),studentAuth.start(linked)])
       return json(response,200,{destination:'/community'})
     }
-    if (path === '/api/local/google/session' && method === 'GET') return json(response, 200, google.state(request))
+    if (path === '/api/local/google/session' && method === 'GET') {
+      const state = google.state(request)
+      return json(response, 200, state.status === 'pending' ? { ...state, receiptEmail: receipts.status(state.requestId) } : state)
+    }
     if (path === '/api/local/google/logout' && method === 'POST') {
       response.setHeader('Set-Cookie', [...google.end(request), studentAuth.end(request)])
       return json(response, 200, { ok: true })
@@ -194,10 +206,24 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       if (typeof data.email !== 'string' || data.email.toLowerCase() !== identity.email.toLowerCase()) throw new HttpError(400, 'Usa el correo confirmado por Google.')
       const key = request.headers['idempotency-key']
       if (typeof key !== 'string' || !/^[a-f0-9-]{36}$/i.test(key)) throw new HttpError(400, 'Falta el identificador de la solicitud.')
-      return json(response, 201, access.submit(validateSubmission(data, new Date(), config.groups()), key, identity.subject))
+      const receipt = access.submit(validateSubmission(data, new Date(), config.groups()), key, identity.subject)
+      dispatchEmail()
+      return json(response, 201, { ...receipt, receiptEmail: receipts.status(receipt.id) })
+    }
+    if (path === '/api/local/google/password' && method === 'POST') {
+      limit(`google-password:${clientAddress}`, 20, 15 * 60_000)
+      const identity = google.requireIdentity(request), data = await body(request)
+      if (Object.keys(data).some(key => !['password', 'confirm'].includes(key))) throw new HttpError(400, 'El formulario contiene datos no admitidos.')
+      if (typeof data.confirm !== 'string' || data.password !== data.confirm) throw new HttpError(400, 'Las contraseñas no coinciden.')
+      await studentAuth.createGooglePassword(identity.subject, data.password, () => google.requireIdentity(request).subject === identity.subject)
+      const user = studentAuth.forGoogle(identity.subject)
+      if (!user) throw new HttpError(403, 'Consulta tu estado con CAI antes de entrar.')
+      response.setHeader('Set-Cookie', [studentAuth.end(request), studentAuth.start(user)])
+      return json(response, 200, { destination: '/community' })
     }
     if (path === '/api/local/google/continue' && method === 'POST') {
       const identity = google.requireIdentity(request)
+      if (google.state(request).status === 'password-required') throw new HttpError(403, 'Crea tu contraseña de CAI antes de entrar a la comunidad.')
       const user = studentAuth.forGoogle(identity.subject)
       if (!user) throw new HttpError(403, 'CAI debe aprobar tu solicitud y mantener el acceso activo para que puedas entrar.')
       response.setHeader('Set-Cookie', [studentAuth.end(request), studentAuth.start(user)])
@@ -261,6 +287,13 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       response.writeHead(200,{'Content-Type':'image/webp','Content-Length':bytes.length,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; sandbox"})
       response.end(bytes);return
     }
+    const profileImage = path.match(/^\/api\/local\/profile-images\/([a-f0-9-]{36})$/)
+    if (profileImage && method === 'GET') {
+      if (!studentAuth.session(request) && !auth.session(request)) throw new HttpError(401, 'Inicia sesión para ver la foto.')
+      const bytes = readProfileImage(db, profileImage[1]!)
+      response.writeHead(200, { 'Content-Type': 'image/webp', 'Content-Length': bytes.length, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'none'; sandbox" })
+      response.end(bytes); return
+    }
     if (path.startsWith('/api/local/student/')) {
       const user = studentAuth.session(request)
       if (!user) throw new HttpError(401, 'Tu sesión terminó o el acceso no está disponible. Vuelve a entrar o consulta con CAI.')
@@ -269,7 +302,13 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
         if (studentAuth.session(request)?.id !== user.id) throw new HttpError(401, 'Tu sesión terminó. Vuelve a entrar antes de guardar cambios.')
         return data
       }
-      if(path==='/api/local/student/achievements'&&method==='GET')return json(response,200,learning.mine(user,commentCursor(url.searchParams.get('before'))))
+      if(path==='/api/local/student/learning-discover'&&method==='GET')return json(response,200,learningRecommendations(db).discover(user,commentCursor(url.searchParams.get('before'))))
+      if(path==='/api/local/student/learning-saved'&&method==='GET')return json(response,200,learningRecommendations(db).list(user,commentCursor(url.searchParams.get('before')),url.searchParams.get('category')??'all'))
+      const recommendation=path.match(/^\/api\/local\/student\/learning-saved\/(PUB-\d{4,})(\/prefill)?$/)
+      if(recommendation&&method==='GET'&&recommendation[2])return json(response,200,learningRecommendations(db).prefill(user,recommendation[1]!))
+      if(recommendation&&method==='GET'&&!recommendation[2])return json(response,200,learningRecommendations(db).available(user,recommendation[1]!))
+      if(recommendation&&method==='PATCH'&&!recommendation[2]){limit(`learning-save:${user.id}`,100,15*60_000);return json(response,200,learningRecommendations(db).set(user,recommendation[1]!,await protectedBody()))}
+      if(path==='/api/local/student/achievements'&&method==='GET')return json(response,200,url.searchParams.get('collection')==='1'?learning.browse(user,parseCollectionQuery(url.searchParams),commentCursor(url.searchParams.get('before'))):learning.mine(user,commentCursor(url.searchParams.get('before'))))
       const achievement=path.match(/^\/api\/local\/student\/achievements(?:\/([1-9]\d*)(?:\/(submit|cancel))?)?$/)
       if(achievement&&(method==='POST'||method==='PATCH')) {
         limit(`learning:${user.id}`,30,60*60_000)
@@ -294,6 +333,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       const badgeGrant=path.match(/^\/api\/local\/student\/badges\/(BDG-\d+)$/)
       if(badgeGrant&&method==='GET')return json(response,200,badges.grantDetail(user,badgeGrant[1]!))
       if(path==='/api/local/student/challenges'&&method==='GET')return json(response,200,challenges.snapshot(user))
+      if(path==='/api/local/student/leaderboards'&&method==='GET')return json(response,200,leaderboards.snapshot(user))
       if(path==='/api/local/student/challenges/history'&&method==='GET')return json(response,200,challenges.history(user,commentCursor(url.searchParams.get('before'))))
       const challenge=path.match(/^\/api\/local\/student\/challenges\/(Q-\d+)\/answer$/)
       if(challenge&&method==='POST'){
@@ -305,7 +345,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       if (path === '/api/local/student/profile' && method === 'GET') return json(response, 200, { profile: profiles.get(user) })
       if (path === '/api/local/student/profile' && method === 'PATCH') {
         limit(`profile:${user.id}`, 30, 15 * 60_000)
-        return json(response, 200, { profile: profiles.update(user, await protectedBody()) })
+        return json(response, 200, { profile: await profiles.update(user, await protectedBody(profileMediaBodyLimit), () => studentAuth.session(request)?.id === user.id) })
       }
       if (path === '/api/local/student/gallery' && method === 'GET') return json(response, 200, { images: gallery.forStudent(user) })
       if (path === '/api/local/student/notices' && method === 'GET') return json(response, 200, { notices: mail.forStudent(user) })
@@ -323,7 +363,14 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
         return json(response, 200, { ok: true })
       }
       if (path === '/api/local/student/group' && method === 'GET') return json(response, 200, { members: studentAuth.group(user) })
-      if (path === '/api/local/student/posts' && method === 'GET') return json(response, 200, { demonstration:options.demonstration===true, posts: posts.feed(user).map(post=>({...post,commentCount:comments.count(post.id)})), mine: posts.mine(user) })
+      if (path === '/api/local/student/classmates' && method === 'GET') return json(response, 200, { members: studentAuth.classmates(user) })
+      if(path==='/api/local/student/welcomes'&&method==='GET')return json(response,200,{sent:greetings.sent(user)})
+      const welcome=path.match(/^\/api\/local\/student\/members\/([a-f0-9-]{36})\/welcome$/)
+      if(welcome&&method==='POST'){
+        limit(`welcome:${user.id}`,30,60*60_000)
+        return json(response,200,greetings.send(user,welcome[1]!,await protectedBody()))
+      }
+      if (path === '/api/local/student/posts' && method === 'GET') return json(response, 200, { demonstration:options.demonstration===true, posts: posts.feed(user).map(post=>({...post,commentCount:comments.count(post.id),commentPreviews:comments.preview(user,post.id)})), mine: posts.mine(user) })
       const conversation=path.match(/^\/api\/local\/student\/posts\/(PUB-\d+)\/comments(\/mine)?$/)
       if(conversation&&method==='GET')return json(response,200,conversation[2]?comments.mine(user,conversation[1]!,commentCursor(url.searchParams.get('before'))):comments.list(user,conversation[1]!,commentCursor(url.searchParams.get('before'))))
       if(conversation&&!conversation[2]&&method==='POST'){
@@ -362,7 +409,9 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       limit(`submission:${clientAddress}`, 20, 60 * 60_000)
       const key = request.headers['idempotency-key']
       if (typeof key !== 'string' || !/^[a-f0-9-]{36}$/i.test(key)) throw new HttpError(400, 'Falta el identificador de la solicitud.')
-      return json(response, 201, access.submit(validateSubmission(await body(request), new Date(), config.groups()), key))
+      const receipt = access.submit(validateSubmission(await body(request), new Date(), config.groups()), key)
+      dispatchEmail()
+      return json(response, 201, { ...receipt, receiptEmail: receipts.status(receipt.id) })
     }
     const user = auth.session(request)
     if (!user || user.role !== 'admin') throw new HttpError(401, 'Inicia sesión para abrir la administración local.')
@@ -395,7 +444,10 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
       const id=Number(learningReview[1]);if(!Number.isSafeInteger(id))throw new HttpError(400,'Logro inválido.')
       return json(response,200,{item:learning.decide(id,await protectedBody(),user.id)})
     }
-    if(path==='/api/local/badge-counts'&&method==='GET')return json(response,200,{counts:{...badges.counts(),pending:badges.counts().pending+learning.pendingCount()}})
+    if(path==='/api/local/badge-counts'&&method==='GET'){
+      const counts=badges.counts(),learningPending=learning.pendingCount()
+      return json(response,200,{counts:{...counts,pending:counts.pending+learningPending},learningPending,legacyPending:counts.pending})
+    }
     if(path==='/api/local/badge-requests'&&method==='GET')return json(response,200,badges.reviews(url.searchParams.get('status')??'pending',commentCursor(url.searchParams.get('before'))))
     const badgeReview=path.match(/^\/api\/local\/badge-requests\/(BSR-\d+)(?:\/(approve|reject))?$/)
     if(badgeReview&&!badgeReview[2]&&method==='GET')return json(response,200,badges.reviewDetail(badgeReview[1]!))
@@ -584,7 +636,7 @@ export function createApplication(databasePath: string, googleOptions: GoogleOpt
   server.headersTimeout = 10_000
   server.on('listening',()=>{dispatchEmail();void recovery.deliverPending().catch(()=>console.error('No se pudo procesar la entrega administrativa.'))})
   let closed = false
-  const dispose = () => { if (!closed) { closed = true; emails.stop(); recovery.stop(); db.close() } }
+  const dispose = () => { if (!closed) { closed = true; emails.stop(); receipts.stop(); recovery.stop(); db.close() } }
   server.on('close', dispose)
   server.on('error', () => { if (!server.listening) dispose() })
   return { server, db }

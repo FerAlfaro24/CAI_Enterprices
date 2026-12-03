@@ -90,12 +90,13 @@ test('Reinicio distingue pendientes de entregas interrumpidas sin duplicar enví
   await interrupted.deliverPending();assert.equal(interrupted.forStudent(f.id).delivery?.state,'failed')
 })
 
-test('Aprobación Google notifica sin pedir una contraseña CAI',async t=>{
+test('Aprobación Google incluye enlace obligatorio de contraseña CAI',async t=>{
   const captured:AccountMail[]=[],f=await fixture(async mail=>{captured.push(mail)});t.after(f.close)
   f.db.prepare('INSERT INTO google_identities VALUES (?,?,?,?)').run('fictional-subject','mail-student@example.test',f.key,new Date().toISOString())
   f.repo.decide(f.id,1,'approve',f.actor);await f.service.deliverPending()
   assert.equal(captured[0]!.kind,'google-approved');assert.equal(captured[0]!.path,'/login')
-  assert.equal(f.db.prepare('SELECT count(*) AS n FROM student_invitations').get()!.n,0)
+  assert.equal(f.db.prepare('SELECT count(*) AS n FROM student_invitations').get()!.n,1)
+  assert.ok(captured[0]!.kind === 'google-approved' && captured[0]!.passwordPath?.startsWith('/activar#token='))
 })
 
 test('Modo sin proveedor conserva enlaces manuales y no crea trabajos de correo',async t=>{

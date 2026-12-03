@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { LearningPostDetail } from '../achievements/LearningPostDetail'
+import { InterestButton } from '../achievements/LearningDiscovery'
 import { useCommunity } from '../context'
 import { categoryLabels, reactionOptions } from '../data/fixtures'
 import { getMember } from '../data/members'
@@ -27,11 +29,12 @@ export function PostCard({ post, initialCommentsOpen = false }: { post: Post; in
         <span className={[s.category, s[post.category]].join(' ')}>{connection&&post.category==='gallery'?'Álbum':categoryLabels[post.category]}</span>
       </header>
       <h2 id={`post-title-${post.id}`} className={s.postTitle}>{post.title}</h2>
-      <p className={s.postBody}>{post.body}</p>
+      {post.learningCard ? <LearningPostDetail post={post}/> : <p className={s.postBody}>{post.body}</p>}
+      {post.learningCard && <InterestButton publicationId={post.id}/>}
       <SharedBadge post={post}/>
       {post.milestone && <div className={s.milestone}><span aria-hidden="true">✦</span><div><small>UN PASO QUE CUENTA</small><strong>{post.milestone.label}</strong><p>{post.milestone.detail}</p></div><CommunityIcon name="award" size={36} /></div>}
       {post.event && <div className={s.eventCard}><div className={s.eventDate}><strong>{post.event.day}</strong><span>{post.event.month}</span></div><div><strong>{post.event.detail}</strong><p>Escenario de muestra · Sin registro real</p></div></div>}
-      {post.photos.length > 0 && <PostMedia post={post} />}
+      {!post.learningCard && post.photos.length > 0 && <PostMedia post={post} />}
       {connection && <ReactionsBar post={post} />}
       {connection && <Comments post={post} autoFocus={initialCommentsOpen}/>}
       {!connection && <><div className={s.engagementLine}><span><span className={s.miniReactions} aria-hidden="true">💙 👏 🎉</span> {celebrationCount(post)} celebraciones</span><span>{commentCount}</span></div>

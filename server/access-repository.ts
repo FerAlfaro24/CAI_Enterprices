@@ -4,6 +4,7 @@ import { transaction, type Database } from './database.ts'
 import { ageAt, HttpError } from './validation.ts'
 import { queueNotice } from './notices.ts'
 import { administration, administrationAudit } from './administration.ts'
+import { currentRestriction } from './student-restrictions.ts'
 
 type RequestRow = { id: number; payload: string; status: RequestStatus; created_at: string; revision: number; confirmed_at: string | null; google_subject: string | null }
 const requestSelect = 'SELECT r.*, c.confirmed_at, g.subject AS google_subject FROM requests r LEFT JOIN consent_confirmations c ON c.request_id = r.id LEFT JOIN google_identities g ON g.request_id = r.id'
@@ -28,7 +29,7 @@ function toRequest(row: RequestRow): LocalRequest {
   }
 }
 
-export function accessRepository(db: Database, onApproved?: (id:number, actor:number) => void) {
+export function accessRepository(db: Database, onApproved?: (id:number, actor:number) => void, onSubmitted?: (id:number) => void) {
   const audit = (actor: number | null, id: number, action: string) => db.prepare('INSERT INTO audit_log(actor_id, request_id, action, created_at) VALUES (?, ?, ?, ?)').run(actor, id, action, new Date().toISOString())
   return {
     submit(payload: Submission, key: string, googleSubject?: string): Receipt {
@@ -53,6 +54,7 @@ export function accessRepository(db: Database, onApproved?: (id:number, actor:nu
         const id = Number(result.lastInsertRowid)
         if (googleSubject) db.prepare('UPDATE google_identities SET request_id = ? WHERE subject = ? AND request_id IS NULL').run(id, googleSubject)
         audit(null, id, 'request.submitted')
+        onSubmitted?.(id)
         return { id: folio(id), submittedAt: created.slice(0, 10), status: 'pendiente' }
       })
     },
@@ -89,18 +91,20 @@ export function accessRepository(db: Database, onApproved?: (id:number, actor:nu
         }
         if (decision === 'approve') onApproved?.(key, actor)
         audit(actor, key, `request.${decision}`)
-        if (decision === 'approve' || decision === 'reject') queueNotice(db, key, 'Revisión de tu solicitud', decision === 'approve' ? onApproved ? 'CAI aprobó tu solicitud. Usa tu cuenta de Google o revisa tu correo para recibir el enlace de activación.' : 'CAI aprobó tu solicitud. Usa tu cuenta de Google o consulta con coordinación para activar tu acceso por contraseña.' : 'CAI revisó tu solicitud. Consulta con coordinación e indica tu folio para conocer el siguiente paso.')
+        if (decision === 'approve' || decision === 'reject') queueNotice(db, key, 'Revisión de tu solicitud', decision === 'approve' ? onApproved ? 'CAI aprobó tu solicitud. Crea tu contraseña de CAI para activar el acceso. Consulta tu correo o las instrucciones de tu cuenta.' : 'CAI aprobó tu solicitud. Crea tu contraseña al volver a entrar con Google o consulta con coordinación para recibir tu enlace.' : 'CAI revisó tu solicitud. Consulta con coordinación e indica tu folio para conocer el siguiente paso.')
       })
     },
     students(): LocalStudent[] {
       const rows = db.prepare(`${requestSelect} JOIN students s ON s.request_id = r.id ORDER BY s.joined_at DESC`).all() as RequestRow[]
       return rows.map((row) => {
         const request = toRequest(row)
+        const restriction=currentRestriction(db,row.id)
         const student = db.prepare('SELECT joined_at, status, revision FROM students WHERE request_id = ?').get(row.id) as { joined_at: string; status: 'activo' | 'suspendido'; revision: number }
         return { id: request.id, name: request.name, program: request.program, group: request.applicant.group,
           ageGroup: request.ageGroup, guardianConsent: request.guardianConsent, joinedAt: student.joined_at.slice(0, 10),
           visibility: request.applicant.visibility, status: student.status, revision: student.revision,
-          accountStatus: row.google_subject || db.prepare('SELECT request_id FROM student_accounts WHERE request_id = ?').get(row.id) ? 'activada' : 'pendiente' }
+          accountStatus: db.prepare('SELECT request_id FROM student_accounts WHERE request_id = ?').get(row.id) ? 'activada' : 'pendiente',
+          ...(restriction?{restriction:{id:Number(restriction.id),reason:String(restriction.reason),expiresAt:restriction.expires_at===null?null:new Date(Number(restriction.expires_at)).toISOString()}}:{}) }
       })
     },
     setStudentStatus(id: string, revision: number, status: 'activo' | 'suspendido', actor: number) {

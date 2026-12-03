@@ -10,7 +10,7 @@ export type ContactReceipt = { id: string; createdAt: string }
 export type StudentNotice = { id: number; subject: string; message: string; kind: string; createdAt: string; read: boolean; important: boolean }
 export const galleryCategories = { activities: 'Actividades', achievements: 'Logros', events: 'Eventos', backstage: 'Detrás de cámaras' } as const
 export const galleryLimits = { uploadBytes: 3 * 1024 * 1024, inputPixels: 12_000_000, outputSide: 1600, totalBytes: 128 * 1024 * 1024 } as const
-export type GalleryItem = { publication?: {id:string;title:string;description:string;createdAt:string}; id: string; title: string; description: string; category: keyof typeof galleryCategories; alt: string; width: number; height: number; byteSize: number; createdAt: string; imagePath: string }
+export type GalleryItem = { album?:{id:string;title:string;description:string;createdAt:string}; publication?: {id:string;title:string;description:string;createdAt:string}; id: string; title: string; description: string; category: keyof typeof galleryCategories; alt: string; width: number; height: number; byteSize: number; createdAt: string; imagePath: string }
 export type GalleryReview = GalleryItem & { linkedPostId?:string; audience: 'group' | 'community'; program: string; group: string; authorizationReference: string; revision: number; status: 'publicada' | 'retirada' | 'borrador' }
 export type GalleryUpload = { title: string; description: string; category: keyof typeof galleryCategories; alt: string; audience?: 'group' | 'community'; draft?:boolean; program: string; group: string; authorizationReference: string; confirmed: boolean; imageBase64: string }
 
@@ -75,17 +75,22 @@ export interface LocalStudent {
   status: 'activo' | 'suspendido'
   revision: number
   accountStatus: 'pendiente' | 'activada'
+  restriction?: {id:number;reason:string;expiresAt:string|null}
 }
 
 export type StudentUser = {
   id: string; publicId: string; role: 'student'; name: string; displayName: string
   program: string; group: string; avatarColor: string
+  avatarPath?: string; coverPath?: string
 }
-export type GroupMember = { id: string; displayName: string; avatarColor: string; joinedAt?: string }
+export type GroupMember = { id: string; displayName: string; avatarColor: string; joinedAt?: string; avatarPath?: string; coverPath?: string }
+/** Directorio de inscripción: solo la clase, sin expediente ni contactos de compañeros. */
+export type Classmate = GroupMember & { className: import('../shared/school-classes.ts').SchoolClass | null }
 export type StudentProfile = {
   displayName: string; avatarColor: string; revision: number; nameOptions: string[] | null
+  avatarPath?: string; coverPath?: string
 }
-export type StudentProfileDraft = Pick<StudentProfile, 'displayName' | 'avatarColor' | 'revision'>
+export type StudentProfileDraft = Pick<StudentProfile, 'displayName' | 'avatarColor' | 'revision'> & { avatar?: string | null; cover?: string | null }
 export type ActivationInvitation = { path: string; expiresAt: string }
 export type AdminAccount = { id:number; name:string; email:string; active:boolean; activated:boolean; revision:number }
 export type StudentRecordValues = {
@@ -100,12 +105,12 @@ export type StudentRecordDraft = StudentRecordValues & {revision:number;reason:s
 
 export type RequestDecision = 'approve' | 'reject' | 'undo' | 'consent'
 export type LocalUser = { id: number; name: string; role: 'admin' }
-export type Receipt = { id: string; submittedAt: string; status: 'pendiente' }
+export type Receipt = { id: string; submittedAt: string; status: 'pendiente'; receiptEmail?: 'disabled' | AccountEmailStatus['state'] }
 
 export type GoogleState =
   | { status: 'anonymous' }
   | { status: 'profile'; email: string }
-  | { status: 'pending' | 'approved' | 'rejected' | 'suspended'; requestId: string }
+  | { status: 'pending' | 'approved' | 'password-required' | 'rejected' | 'suspended'; requestId: string; receiptEmail?: Receipt['receiptEmail'] }
 
 export const publicationLimits = { titleMin: 4, titleMax: 100, bodyMin: 10, bodyMax: 1200 } as const
 export const publicationCategories = { achievement: 'Logro', experience: 'Experiencia' } as const
@@ -117,7 +122,9 @@ export type ReactionKind = typeof reactionKinds[number]
 export type ReactionSummary = { counts: Record<ReactionKind, number>; myReaction: ReactionKind | null; revision: number }
 export type PublishedPost = PublicationDraft & {
   learningId?: number
-  institutional?:boolean; kind?:'story'|'notice'|'album'; audience?:'group'|'community'; highlighted?:boolean; expiresAt?:string|null; photos?:GalleryItem[]; showInGallery?:boolean;
+  learningCard?: LearningCardData
+  commentPreviews?: PublicComment[]
+  institutional?:boolean; kind?:'story'|'notice'|'album'; audience?:'group'|'community'; highlighted?:boolean; expiresAt?:string|null; photos?:GalleryItem[]; showInGallery?:boolean; feedVisible?:boolean;
   recognition?:{badgeId:string;title:string;awardedAt:string}
   id: string; author: GroupMember; createdAt: string; publishedAt: string | null; engagement?: ReactionSummary; commentCount?:number; commentsOpen?:boolean
 }
@@ -142,6 +149,10 @@ export type ChallengeBankItem=ChallengeDefinition&{revision:number;status:'draft
 export type ChallengeResult={answerIndex:number;correct:boolean;points:number;createdAt:string;correctIndex:number;explanation:string;example:string}
 export type DailyQuestion={id:string;revision:number;day:string;slot:number;topic:string;kind:ChallengeKind;instruction:string;question:string;options:string[];attempt:ChallengeResult|null;previousGroup:boolean}
 export type ChallengeProgress={points:number;answered:number;correct:number;participatedDays:number;completedDays:number;currentStreak:number;longestStreak:number;todayAnswered:number}
+export type LeaderboardPeriod = 'week' | 'month' | 'global'
+export type LeaderboardEntry = { rank: number; points: number; tied: boolean; member: GroupMember }
+export type LeaderboardWindow = { period: LeaderboardPeriod; startDay: string | null; endDay: string | null; participants: number; entries: LeaderboardEntry[]; me: { rank: number | null; points: number } }
+export type LeaderboardsSnapshot = { day: string; timeZone: string; serverTime: string; week: LeaderboardWindow; month: LeaderboardWindow; global: LeaderboardWindow }
 export type ChallengeSnapshot={day:string;timeZone:string;serverTime:string;nextRefreshAt:string;enabled:boolean;items:DailyQuestion[];progress:ChallengeProgress;needsGroup:boolean}
 export type ChallengeSchedule={id:string;day:string;slot:number;program:string;group:string;revision:number;state:'published'|'archived';question:ChallengeDefinition;source:'automatic'|'scheduled';attempts:number}
 export type ChallengeHistory={items:DailyQuestion[];nextCursor:number|null}
@@ -154,13 +165,28 @@ export type BadgeReview=BadgeApplication&{studentId:string;studentName:string;pr
 export type BadgeGrantReview=EarnedBadge&{studentId:string;studentName:string;program:string;group:string;active:boolean}
 export type BadgeAudit={action:string;reason:string|null;actor:string;createdAt:string}
 
-export type InstitutionalDraft = {title:string;body:string;kind:'story'|'notice'|'album';audience:'group'|'community';program:string;group:string;imageIds:string[];showInGallery:boolean;highlighted:boolean;expiresAt:string|null;confirmed:boolean}
+export type InstitutionalDraft = {title:string;body:string;kind:'story'|'notice'|'album';audience:'group'|'community';program:string;group:string;imageIds:string[];showInGallery:boolean;highlighted:boolean;expiresAt:string|null;confirmed:boolean;feedVisible?:boolean}
 
 
 export type LearningCategory = 'reading' | 'screen' | 'music'
+export type LearningDetails = {
+  creator?: string; recommendation?: string; practiceModes?: string[];
+  readingAmount?: string; favoriteQuote?: string;
+  screenType?: 'movie' | 'series'; season?: string; episode?: string;
+  watchScope?: string; audioLanguage?: string; subtitlesLanguage?: string;
+}
+export type LearningCardData = {
+  category: LearningCategory; title: string; practice: string; expression: string;
+  example?: string;
+  details: LearningDetails;
+}
+export type LearningRecommendation = { post: PublishedPost; interested: number; saved: boolean }
+export type SavedLearning = { publicationId: string; savedAt: string; recommendation: LearningRecommendation | null }
+export type LearningPrefill = { publicationId: string; category: LearningCategory; title: string; details: LearningDetails; images: LearningImage[] }
 export type LearningDraft = {
   category: LearningCategory; title: string; practice: string; expression: string; example: string;
-  state: 'draft' | 'completed'; images: ({ id: string } | { data: string })[];
+  details?: LearningDetails; originPublicationId?: string;
+  state: 'draft' | 'completed'; images: ({ id: string } | { data: string } | { sourceImageId: string })[];
 }
 export type LearningImage = { id: string; imagePath: string; width: number; height: number }
 export type LearningAchievement = Omit<LearningDraft, 'images'> & {
@@ -168,6 +194,8 @@ export type LearningAchievement = Omit<LearningDraft, 'images'> & {
   reason: string | null; createdAt: string; validatedAt: string | null; images: LearningImage[];
   publication: { id: string; status: PublicationStatus; revision: number } | null;
 }
+export type LearningCollectionQuery = {q:string;category:'all'|LearningCategory;status:'all'|'private'|'published'|'draft';sort:'recent'|'oldest'}
+export type LearningCollectionPage = LearningPage & {counts:Record<'all'|LearningCategory,number>;filteredTotal:number}
 export type LearningPage = { items: LearningAchievement[]; nextCursor: number | null }
 export type LearningReview = LearningAchievement & { studentName: string; studentId: string }
 export type SocialProfile = {

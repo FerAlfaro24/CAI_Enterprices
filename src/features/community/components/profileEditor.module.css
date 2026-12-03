@@ -1,0 +1,14 @@
+.intro { margin-block: 24px; padding: 20px; border-radius: 20px; background: var(--brand-soft); }
+.intro h3 { margin: 0 0 8px; font-size: 24px; }.intro p,.editor > p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+.editor fieldset { display: grid; gap: 14px; min-width: 0; padding: 0; border: 0; }
+.editor label { font-size: 14px; font-weight: 750; }
+.editor input,.editor select { min-width: 0; width: 100%; min-height: 46px; padding: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--text); border-radius: 12px; font: inherit; font-size: 16px; }
+.upload { display: grid; gap: 12px; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+.upload small { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.avatarPreview { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; color: #fff; font-size: 26px; font-weight: 800; overflow: hidden; }
+.coverPreview { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 8/3; border-radius: 16px; background: var(--surface-muted); color: var(--text); overflow: hidden; }
+.avatarPreview img,.coverPreview img { width: 100%; height: 100%; object-fit: cover; }
+.upload button,.actions button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; position: sticky; bottom: -28px; padding-block: 12px; background: var(--paper); }
+.actions button[type='submit'] { background: var(--brand-strong); color: var(--on-strong); border-color: transparent; font-weight: 800; }
+.editor :disabled { opacity: .6; cursor: wait; }

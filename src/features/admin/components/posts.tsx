@@ -21,6 +21,7 @@ function MediaPlaceholder({ caption }: { caption: string }) {
 export function PostCard({ post, onReview }: { post: Post; onReview: () => void }) {
   const { dispatch, announce, connection } = useAdmin()
   const [deleting,setDeleting]=useState(false)
+  const cover=connection?.posts.find(item=>item.id===post.id)?.photos?.[0]
   return (
     <>
     <article className={cx(s.card, s.post)}>
@@ -28,7 +29,7 @@ export function PostCard({ post, onReview }: { post: Post; onReview: () => void 
         <TypeTag type={post.type} />
         <StatusBadge status={post.status} />
       </div>
-      <h2 className={s['post-title']}>{post.title}</h2>
+      {cover&&<img className={s.reviewCover} src={cover.imagePath} alt={cover.alt} loading="lazy"/>}<h2 className={s['post-title']}>{post.title}</h2>
       <p className={s['post-body']}>{post.body}</p>
       {post.media && <MediaPlaceholder caption={post.media.caption} />}
       {post.checks && post.status === 'pendiente' && (

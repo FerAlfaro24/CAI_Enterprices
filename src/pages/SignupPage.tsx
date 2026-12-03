@@ -1,6 +1,8 @@
 import { DemoStoreProvider } from '../app/DemoStoreProvider'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
+import { ArrowLeft, ArrowUpRight, BookOpen, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react'
+import { ThemeSelector } from '../components/ThemeSelector'
 import emblem from '../assets/cai/logo-cai-blanco.svg'
 import { PrototypeNotice } from '../components/PrototypeNotice'
 import { SignupForm, type GoogleSignup } from '../features/signup/SignupForm'
@@ -9,9 +11,8 @@ import { googleApi } from '../features/local-access/api'
 import s from '../features/signup/signup.module.css'
 
 const benefits = [
-  { title: 'Comparte tus logros', text: 'Publica tus avances, certificaciones y experiencias en inglés.' },
-  { title: 'Celebra en comunidad', text: 'Conoce lo que logran tus compañeros y maestros.' },
-  { title: 'Un espacio cuidado', text: 'CAI revisa cada solicitud y cada publicación antes de mostrarla.' },
+  { title: 'Aprende a tu manera', text: 'Dale un lugar a cada pequeño avance.' },
+  { title: 'Encuentra a tu gente', text: 'Comparte experiencias con tu comunidad.' },
 ]
 
 export function SignupPage({ local: localOption = false, google }: { local?: boolean; google?: GoogleSignup }) {
@@ -22,34 +23,42 @@ export function SignupPage({ local: localOption = false, google }: { local?: boo
     <DemoStoreProvider>
     <div className={s.page}>
       <a className={s['skip-link']} href="#signup-content">Saltar al formulario</a>
-      {local ? <aside className={s['local-notice']}>{google ? 'Completa los datos del alumno y espera la aprobación de CAI. Todos los alumnos aprobados comparten la comunidad.' : 'Primero envía tu solicitud. CAI debe aprobarla y compartirte un enlace para que elijas tu contraseña. Por ahora no se envían correos automáticos.'}</aside> : <PrototypeNotice />}
+      {!local && <PrototypeNotice />}
       <div className={s.layout}>
         <aside className={s.aside} aria-label="Sobre la comunidad CAI">
           <Link to="/" className={s.brand}>
             <img src={emblem} alt="" width="44" height="41" />
-            <span>Centro de Asesorías<br />Integrales</span>
+            <span>CAI <small>EL INGLÉS NOS CONECTA</small></span>
           </Link>
           <div className={s['aside-body']}>
-            <span className={s.eyebrow}>Comunidad de alumnos</span>
-            <h1>Únete a la comunidad CAI</h1>
-            <p>Solicita tu acceso. Cuando CAI confirme tu inscripción, podrás entrar a la comunidad.</p>
+            <span className={s.eyebrow}><Sparkles size={14} aria-hidden="true" /> AQUÍ EMPIEZA ALGO BUENO</span>
+            <h1><span>Aprende.</span><span>Comparte.</span><em>Conecta.</em></h1>
+            <p>Un idioma abre puertas.<br />Una comunidad te acompaña a cruzarlas.</p>
+            <div className={s.communityArt} aria-hidden="true">
+              <span className={s.artOrbit} />
+              <div className={s.artCard}><span>THE COMMUNITY EDITION</span><strong>Hello,<br /><em>CAI.</em></strong><div>Tu próxima historia empieza aquí. <ArrowUpRight size={22} /></div></div>
+              <span className={s.artBubble}><MessageCircle size={32} /><span>¡Qué gusto verte!</span></span>
+              <span className={s.artStar}><Sparkles size={28} /></span>
+              <span className={s.artBook}><BookOpen size={25} /></span>
+            </div>
             <ul className={s.benefits}>
               {benefits.map(({ title, text }) => (
                 <li key={title}><strong>{title}</strong><span>{text}</span></li>
               ))}
             </ul>
           </div>
-          <p className={s['aside-note']}>{google ? 'Google confirma la cuenta utilizada. CAI revisa por separado los datos del alumno y su inscripción.' : local ? 'Tu acceso estará disponible después de que CAI apruebe la solicitud y actives tu cuenta.' : 'Prototipo: usa datos ficticios. No se crean cuentas ni se guarda información.'}</p>
+          <p className={s['aside-note']}><ShieldCheck size={18} aria-hidden="true" />{local ? 'Una comunidad para alumnos aprobados por CAI.' : 'Prototipo: utiliza únicamente datos ficticios.'}</p>
         </aside>
 
         <main id="signup-content" tabIndex={-1} className={s.main}>
           <div className={s.topline}>
-            <Link to="/" className={s.link}>← Volver al sitio</Link>
-            {local ? <Link to="/login" className={s.link}>Entrar · Alumnos</Link> : <span>¿Ya tienes acceso? <Link to="/login" className={s.link}>Entrar · Demo</Link></span>}
+            <Link to="/" className={s.backLink}><ArrowLeft size={16} aria-hidden="true" /> Volver al sitio</Link>
+            <div className={s.topActions}><ThemeSelector /><Link to="/login" className={s.loginLink}>{local ? 'Ya tengo cuenta' : 'Entrar · Demo'} <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
           </div>
           <div className={s.card}>
-            {local && !google && <GoogleSignInButton />}
-            {google && <p className={s.hint} style={{ overflowWrap: 'anywhere' }}>Continuaste con {google.email}. <button type="button" className={s.link} onClick={() => { void googleApi.logout().then(() => window.location.assign('/login')).catch(() => window.location.assign('/solicitud-google')) }}>Usar otra cuenta</button></p>}
+            <header className={s.welcome}><span className={s.welcomeLabel}>COMUNIDAD CAI</span><h2>Tu lugar está aquí<span>.</span></h2><p>Cuéntanos un poco de ti. Coordinación revisará tu solicitud antes de activar tu acceso.</p></header>
+            {local && !google && <div className={s.googleEntry}><GoogleSignInButton /></div>}
+            {google && <div className={s.verifiedAccount}><ShieldCheck size={20} aria-hidden="true" /><div><strong>Cuenta de Google verificada</strong><span>{google.email}</span></div><button type="button" className={s.link} onClick={() => { void googleApi.logout().then(() => window.location.assign('/login')).catch(() => window.location.assign('/solicitud-google')) }}>Cambiar</button></div>}
             <SignupForm local={local} google={google} />
           </div>
         </main>

@@ -51,8 +51,10 @@ export function communityReducer(state: CommunityState, action: CommunityAction)
   switch (action.type) {
     case 'achievementTab':
       return { ...state, achievementTab: action.tab }
+    case 'openSpace':
+      return { ...state, section: 'space', spaceMemberId: action.memberId,spaceView:undefined,spaceReview:undefined,focusedPostId: null, focusRequest: state.focusRequest + 1 }
     case 'section':
-      return { ...state, section: action.section, filter: 'recent', focusedPostId: null, focusRequest: state.focusRequest + 1 }
+      return { ...state, section: action.section, spaceMemberId: undefined,spaceView:action.spaceView,spaceReview:action.spaceReview,achievementTab: action.achievementTab ?? state.achievementTab, filter: 'recent', focusedPostId: null, focusRequest: state.focusRequest + 1 }
     case 'filter':
       return { ...state, filter: action.filter, focusedPostId: null }
     case 'mode':

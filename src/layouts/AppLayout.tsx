@@ -1,6 +1,5 @@
 import { Outlet } from 'react-router'
 import { MainNavigation } from '../components/MainNavigation'
-import { PrototypeNotice } from '../components/PrototypeNotice'
 
 export function AppLayout() {
   return (
@@ -11,7 +10,6 @@ export function AppLayout() {
       >
         Saltar al contenido
       </a>
-      <PrototypeNotice />
       <header className="border-b border-slate-300 bg-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -32,7 +30,7 @@ export function AppLayout() {
       </main>
       <footer className="border-t border-slate-300 bg-white px-4 py-5 sm:px-6">
         <p className="mx-auto max-w-5xl text-sm text-slate-600">
-          CAI · Demostración local. No introducir datos personales reales.
+          CAI · El inglés nos conecta.
         </p>
       </footer>
     </div>

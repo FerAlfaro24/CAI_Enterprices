@@ -4,7 +4,7 @@ import { canApprove } from '../state'
 import { Icon } from './ui'
 
 function nextStep(request: AccessRequest, local: boolean) {
-  if (request.status === 'aprobada') return local ? 'Ya aparece en el directorio local de alumnos.' : 'Ya aparece en el directorio de alumnos de la demo.'
+  if (request.status === 'aprobada') return local ? 'Ya aparece en el directorio de alumnos.' : 'Ya aparece en el directorio de alumnos de la demo.'
   if (request.status === 'rechazada') return 'Puedes devolverla a revisión.'
   if (!canApprove(request)) return 'Falta confirmar la autorización del tutor.'
   return 'Comprueba los datos antes de decidir.'

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react'
+import { ArrowRight, CircleAlert, Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { localApi, studentApi, type LocalUser } from '../features/local-access/api'
 import { GoogleSignInButton } from '../features/local-access/GoogleSignInButton'
 import s from '../features/login/login.module.css'
@@ -40,13 +40,13 @@ export function LoginPage({ admin=false,onAdminLogin,message }: {admin?:boolean;
           {message && <p role="status">{message}</p>}
           <form ref={form} onSubmit={(event)=>{void submit(event)}} aria-busy={busy} aria-label={admin?'Acceso de administración':'Acceso de alumnos'} aria-describedby="login-demo-notice">
             <label htmlFor="login-email">Correo electrónico</label>
-            <input id="login-email" name="email" type="email" placeholder="tu.nombre@example.com" autoComplete="off" required maxLength={160} />
+            <input id="login-email" name="email" type="email" placeholder="tu.nombre@example.com" autoComplete="off" required maxLength={160} aria-describedby={error ? 'login-error' : undefined} />
             <label htmlFor="login-password">Contraseña</label>
             <div className={s.password}>
-              <input id="login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="off" placeholder="Tu contraseña" required maxLength={128} />
+              <input id="login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="off" placeholder="Tu contraseña" required maxLength={128} aria-describedby={error ? 'login-error' : undefined} />
               <button type="button" className={s.reveal} onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} aria-controls="login-password">{showPassword ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}</button>
             </div>
-            {error && <p role="alert">{error}</p>}
+            {error && <div id="login-error" role="alert" className={s.loginError}><CircleAlert size={21} aria-hidden="true" /><div><strong>No pudimos iniciar sesión</strong><p>{error}</p></div></div>}
             <button type="submit" className={s.primary} disabled={busy}>{busy?'Entrando…':admin?'Entrar al panel':'Entrar a mi espacio'} <ArrowRight size={18} aria-hidden="true" /></button>
           </form>
           {!admin && <><p className={s.signup}>¿Es tu primera visita? <Link to="/registro">Solicita tu acceso</Link></p><p className={s.footnote}><Link to="/recuperar-acceso">Olvidé mi contraseña</Link></p></>}

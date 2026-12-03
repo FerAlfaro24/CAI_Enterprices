@@ -4,11 +4,15 @@ import { unrestrictedStudent } from './student-restrictions.ts'
 import { HttpError } from './validation.ts'
 import type { AccountEmailStatus } from './contracts.ts'
 
-export type AccountMail = { to: string; kind: 'activation' | 'recovery' | 'google-approved' | 'admin-recovery'; path: string; expiresAt: string }
+export type AccountMail = { to: string; path: string; expiresAt: string } & (
+  | { kind: 'activation' | 'recovery' | 'admin-recovery' }
+  | { kind: 'google-approved'; passwordPath?: string }
+  | { kind: 'request-received'; requestId: string }
+)
 /** Solo el servidor decide destinatario, propósito y enlace. Nunca se registra el token en claro. */
 export type AccountMailDelivery = (message: AccountMail) => Promise<void>
 type Identity = { id: number; email: string; request_revision: number; student_revision: number; password_hash: string | null; google_subject: string | null; restriction_version: number }
-type Job = { id: number; request_id: number; kind: AccountMail['kind']; state: AccountEmailStatus['state']; email_version: string; request_revision: number; student_revision: number; password_version: string | null; google_subject: string | null; restriction_version: number; actor_id: number | null; revision: number; attempts: number; created_at: number; updated_at: number }
+type Job = { id: number; request_id: number; kind: AccountEmailStatus['kind']; state: AccountEmailStatus['state']; email_version: string; request_revision: number; student_revision: number; password_version: string | null; google_subject: string | null; restriction_version: number; actor_id: number | null; revision: number; attempts: number; created_at: number; updated_at: number }
 const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 const iso = (time: number) => new Date(time).toISOString()
 const keyOf = (id: string) => {
@@ -35,7 +39,7 @@ export function accountEmail(db: Database, deliver?: AccountMailDelivery) {
     const now = Date.now()
     db.prepare("UPDATE account_emails SET state='cancelled',revision=revision+1 WHERE request_id=? AND kind=? AND state IN ('pending','sending')").run(person.id, kind)
     // Toda nueva emisión revoca enlaces anteriores del mismo propósito.
-    if (kind === 'activation') db.prepare('DELETE FROM student_invitations WHERE request_id=?').run(person.id)
+    if (kind === 'activation' || kind === 'google-approved') db.prepare('DELETE FROM student_invitations WHERE request_id=?').run(person.id)
     if (kind === 'recovery') db.prepare('DELETE FROM password_resets WHERE request_id=?').run(person.id)
     db.prepare(`INSERT INTO account_emails(request_id,kind,state,email_version,request_revision,student_revision,password_version,google_subject,restriction_version,actor_id,created_at,updated_at)
       VALUES (?,?,'pending',?,?,?,?,?,?,?,?,?)`).run(person.id, kind, person.email, person.request_revision, person.student_revision, person.password_hash, person.google_subject, person.restriction_version, actor, now, now)
@@ -97,14 +101,14 @@ export function accountEmail(db: Database, deliver?: AccountMailDelivery) {
           const token = randomBytes(32).toString('hex'), expiresAt = Date.now() + (job.kind === 'recovery' ? 15 * 60_000 : 24 * 60 * 60_000)
           const path = job.kind === 'google-approved' ? '/login' : `${job.kind === 'activation' ? '/activar' : '/recuperar'}#token=${token}`
           try {
-            await deliver({ to: job.email_version, kind: job.kind, path, expiresAt: iso(expiresAt) })
+            await deliver({ to: job.email_version, kind: job.kind, path, expiresAt: iso(expiresAt), ...(job.kind === 'google-approved' ? { passwordPath: `/activar#token=${token}` } : {}) })
             if (stopped) return
             transaction(db, () => {
               const current = db.prepare('SELECT state FROM account_emails WHERE id=?').get(job.id)
               if (current?.state !== 'sending') return
               if (!unchanged(job) || Date.now() >= expiresAt) { db.prepare("UPDATE account_emails SET state='cancelled',revision=revision+1 WHERE id=?").run(job.id); return }
               // El enlace nace utilizable solo después de la aceptación SMTP y revalidación de permisos.
-              if (job.kind === 'activation') {
+              if (job.kind === 'activation' || job.kind === 'google-approved') {
                 db.prepare('INSERT INTO student_invitations VALUES (?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET token_hash=excluded.token_hash,expires_at=excluded.expires_at,created_by=excluded.created_by').run(job.request_id, digest(token), expiresAt, job.actor_id)
                 db.prepare('UPDATE students SET revision=revision+1 WHERE request_id=?').run(job.request_id)
               } else if (job.kind === 'recovery') {
